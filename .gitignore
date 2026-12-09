@@ -1,0 +1,16 @@
+# Khóa bí mật — TUYỆT ĐỐI không đưa lên Git
+.env
+.env.*
+*.key
+*.pem
+*secret*
+*service_role*
+credentials*
+
+
+
+
+
+
+
+
