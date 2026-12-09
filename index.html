@@ -146,7 +146,7 @@ async function loadAll(){
   DB.facts = await api("facts?location_id=eq." + id + "&select=*&order=section.asc,created_at.asc");
   const profs = await api("profiles?location_id=eq." + id + "&select=*&order=version.desc&limit=1");
   DB.profile = profs && profs.length ? profs[0] : null;
-  DB.sources = await api("sources?select=*&order=created_at.asc");
+  DB.sources = await api("sources?select=*&order=retrieved_at.asc");
   render();
 }
 function sourceName(id){ const s = DB.sources.find(x => x.id === id); return s ? s.title : ""; }
