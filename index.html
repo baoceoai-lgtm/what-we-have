@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WHAT WE HAVE – Chúng ta có gì?</title>
+<meta name="description" content="WHAT WE HAVE – Hiểu thế giới một cách có hệ thống. Hồ sơ tri thức địa lý có kiểm chứng: hiểu nhanh – nhớ lâu – nhận thức toàn diện.">
+<style>
+  :root{
+    --ink:#17263a; --muted:#5b6b80; --line:#dbe3ec; --bg:#f6f8fb; --card:#ffffff;
+    --accent:#0e6e5c; --accent-soft:#e3f2ee;
+    --p1:#8a5a00; --p1-bg:#fdf0d3; --p2:#0e6e5c; --p2-bg:#e3f2ee; --p3:#7a4b8f; --p3-bg:#f0e8f7;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  header{background:linear-gradient(135deg,#0d2f4f,#0e6e5c);color:#fff;padding:34px 20px 26px}
+  .wrap{max-width:960px;margin:0 auto;padding:0 16px}
+  .brand{font-size:15px;letter-spacing:.22em;font-weight:700;opacity:.92}
+  h1{font-size:34px;margin:8px 0 4px;line-height:1.2}
+  .tagline{font-size:17px;opacity:.95;margin:0}
+  .philosophy{margin-top:12px;font-size:14px;opacity:.85}
+  .statusbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}
+  .chip{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--muted)}
+  .chip.ok{color:var(--accent);border-color:var(--accent)}
+  .chip.err{color:#b3261e;border-color:#b3261e}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+  .filters button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer;color:var(--ink)}
+  .filters button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+  section.blk{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:16px 0}
+  section.blk h2{margin:0 0 4px;font-size:21px}
+  section.blk .secsub{color:var(--muted);font-size:13px;margin-bottom:10px}
+  ul.facts{list-style:none;margin:0;padding:0}
+  li.fact{border-top:1px solid var(--line);padding:12px 0}
+  li.fact:first-child{border-top:none}
+  li.fact.locked{background:linear-gradient(90deg,var(--p1-bg),transparent);border-radius:10px;padding:12px}
+  .badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;border-radius:6px;padding:2px 8px;vertical-align:middle;margin-right:8px}
+  .badge.p1{background:var(--p1-bg);color:var(--p1)} .badge.p2{background:var(--p2-bg);color:var(--p2)} .badge.p3{background:var(--p3-bg);color:var(--p3)}
+  .locktag{font-size:11px;font-weight:700;color:var(--p1);border:1px dashed var(--p1);border-radius:6px;padding:2px 8px;margin-left:6px}
+  .facttext{font-size:16px}
+  .factmeta{color:var(--muted);font-size:13px;margin-top:2px}
+  .editbtn{float:right;border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 12px;font-size:13px;cursor:pointer}
+  .editbtn:hover{border-color:var(--accent);color:var(--accent)}
+  .addbtn{margin-top:10px;border:1px dashed var(--accent);color:var(--accent);background:var(--accent-soft);border-radius:10px;padding:8px 14px;font-size:14px;cursor:pointer;width:100%}
+  .remember{counter-reset:rm}
+  .remember li{margin:6px 0}
+  .sources li{margin:6px 0;font-size:15px}
+  footer{color:var(--muted);font-size:13px;padding:22px 0 34px;text-align:center}
+  dialog{border:1px solid var(--line);border-radius:var(--radius);padding:0;max-width:520px;width:calc(100% - 32px)}
+  dialog::backdrop{background:rgba(10,25,40,.45)}
+  .dlg{padding:20px}
+  .dlg h3{margin:0 0 12px;font-size:18px}
+  .dlg label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+  .dlg input,.dlg textarea,.dlg select{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:15px;font-family:inherit}
+  .dlg textarea{min-height:84px;resize:vertical}
+  .row{display:flex;gap:10px}.row>div{flex:1}
+  .dlgactions{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+  .btn{border-radius:10px;padding:9px 18px;font-size:15px;cursor:pointer;border:1px solid var(--line);background:#fff}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:10px;padding:11px 18px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;max-width:92vw;text-align:center}
+  #toast.show{opacity:1}
+  .hidden{display:none!important}
+  @media (max-width:560px){h1{font-size:27px}.editbtn{float:none;margin-top:6px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">WHAT WE HAVE</div>
+    <h1>Hiểu thế giới một cách có hệ thống</h1>
+    <p class="tagline">Hiểu nhanh – Nhớ lâu – Nhận thức toàn diện</p>
+    <p class="philosophy">Mỗi địa phương được trình bày trong một cấu trúc thống nhất 5 phần, đọc trong 3–5 phút, với độ tin cậy ghi rõ theo 3 mức: P1 chủ sở hữu phê duyệt · P2 đã xác minh theo quy tắc · P3 suy luận chưa đủ chứng cứ.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="statusbar">
+    <span class="chip" id="connChip">Đang kết nối dữ liệu…</span>
+    <span class="chip" id="countChip"></span>
+  </div>
+
+  <div id="profileRoot">
+    <p id="loadingMsg">Đang tải hồ sơ Quảng Ngãi…</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">WHAT WE HAVE – Chúng ta có gì? · Dữ liệu được lưu trữ và quản lý trên Supabase · Mọi thay đổi đều được ghi vào lịch sử cập nhật.</div>
+</footer>
+
+<dialog id="editDlg">
+  <form method="dialog" class="dlg" id="editForm">
+    <h3 id="dlgTitle">Sửa thông tin</h3>
+    <label>Nội dung thông tin</label>
+    <textarea id="fText" required></textarea>
+    <div class="row">
+      <div><label>Giá trị số (có thể để trống)</label><input id="fNum" type="number" step="any"></div>
+      <div><label>Đơn vị</label><input id="fUnit" type="text" placeholder="người, km², %..."></div>
+    </div>
+    <div class="row">
+      <div><label>Thời gian</label><input id="fPeriod" type="text" placeholder="2025"></div>
+      <div><label>Mức độ tin cậy</label>
+        <select id="fLevel"><option value="P2">P2 – Đã xác minh</option><option value="P3">P3 – Chưa đủ chứng cứ</option></select>
+      </div>
+    </div>
+    <label id="srcLabel">Nguồn</label>
+    <select id="fSource"></select>
+    <div class="dlgactions">
+      <button class="btn" value="cancel" formnovalidate>Hủy</button>
+      <button class="btn primary" id="saveBtn" value="save">Lưu vào Supabase</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast"></div>
+
+<script>
+const SUPABASE_URL = "https://kqjmmxcfjpmttmksjmky.supabase.co";
+const PUBLISHABLE_KEY = "sb_publishable_1E3QytXOJuYCGnoSr1SBjQ_a9DufCuq";
+const H = { "apikey": PUBLISHABLE_KEY, "Authorization": "Bearer " + PUBLISHABLE_KEY, "Content-Type": "application/json" };
+const SECTIONS = [
+  { n: 1, name: "Diện tích và địa lý" },
+  { n: 2, name: "Dân số" },
+  { n: 3, name: "Kinh tế" },
+  { n: 4, name: "Văn hóa – xã hội" },
+  { n: 5, name: "Đặc điểm nổi bật" }
+];
+let DB = { location: null, facts: [], profile: null, sources: [] };
+let filterMode = "all";
+let editing = null;
+
+const $ = s => document.querySelector(s);
+function esc(s){ return (s ?? "").toString().replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function toast(msg){ const t = $("#toast"); t.textContent = msg; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"), 3200); }
+async function api(path, opts = {}){
+  const res = await fetch(SUPABASE_URL + "/rest/v1/" + path, { headers: H, ...opts });
+  if (!res.ok) throw new Error("Supabase trả lỗi " + res.status);
+  const txt = await res.text();
+  return txt ? JSON.parse(txt) : null;
+}
+async function loadAll(){
+  const locs = await api("locations?slug=eq.quang-ngai&select=*");
+  if (!locs || !locs.length) throw new Error("Không tìm thấy địa phương quang-ngai");
+  DB.location = locs[0];
+  const id = DB.location.id;
+  DB.facts = await api("facts?location_id=eq." + id + "&select=*&order=section.asc,created_at.asc");
+  const profs = await api("profiles?location_id=eq." + id + "&select=*&order=version.desc&limit=1");
+  DB.profile = profs && profs.length ? profs[0] : null;
+  DB.sources = await api("sources?select=*&order=created_at.asc");
+  render();
+}
+function sourceName(id){ const s = DB.sources.find(x => x.id === id); return s ? s.title : ""; }
+function factVisible(f){
+  if (filterMode === "all") return true;
+  if (filterMode === "p1") return f.level === "P1";
+  if (filterMode === "p1p2") return f.level === "P1" || f.level === "P2";
+  if (filterMode === "p2") return f.level === "P2";
+  if (filterMode === "p3") return f.level === "P3";
+  return true;
+}
+function render(){
+  const chip = $("#connChip");
+  chip.textContent = "Đã kết nối Supabase · " + new Date().toLocaleTimeString("vi-VN");
+  chip.classList.add("ok");
+  const c = { P1: 0, P2: 0, P3: 0 };
+  DB.facts.forEach(f => c[f.level]++);
+  $("#countChip").textContent = DB.facts.length + " thông tin · " + c.P1 + " P1 · " + c.P2 + " P2 · " + c.P3 + " P3";
+  let html = "";
+  html += '<section class="blk"><h2>' + esc(DB.profile ? DB.profile.title : "Quảng Ngãi có gì?") + '</h2>';
+  html += '<div class="secsub">Tỉnh Quảng Ngãi · Địa giới hành chính từ 01/7/2025 (sáp nhập Kon Tum và Quảng Ngãi cũ)</div>';
+  html += '<div class="filters" id="filters">'
+    + '<button data-f="all">Tất cả</button>'
+    + '<button data-f="p1">Chỉ P1 chủ sở hữu duyệt</button>'
+    + '<button data-f="p1p2">P1 + P2 đã xác minh</button>'
+    + '<button data-f="p2">Chỉ P2</button>'
+    + '<button data-f="p3">Chỉ P3</button></div></section>';
+  for (const sec of SECTIONS){
+    const items = DB.facts.filter(f => f.section === sec.n && factVisible(f));
+    html += '<section class="blk"><h2>0' + sec.n + ' · ' + esc(sec.name) + '</h2><ul class="facts">';
+    if (!items.length) html += '<li class="fact"><span class="facttext" style="color:var(--muted)">Chưa có thông tin ở mức lọc này.</span></li>';
+    for (const f of items){
+      const locked = f.is_p1_locked === true;
+      html += '<li class="fact' + (locked ? " locked" : "") + '">'
+        + (locked ? "" : '<button class="editbtn" data-edit="' + f.id + '">Sửa</button>')
+        + '<span class="badge ' + f.level.toLowerCase() + '">' + f.level + '</span>'
+        + (locked ? '<span class="locktag">ĐÃ KHÓA P1</span>' : "")
+        + '<span class="facttext">' + esc(f.value_text) + '</span>'
+        + '<div class="factmeta">' + esc(f.period_label || "") + (f.source_id ? ' · Nguồn: ' + esc(sourceName(f.source_id)) : '') + '</div>'
+        + '</li>';
+    }
+    html += '</ul><button class="addbtn" data-add="' + sec.n + '">+ Thêm thông tin mới vào phần này</button></section>';
+  }
+  if (DB.profile && Array.isArray(DB.profile.five_things_to_remember) && DB.profile.five_things_to_remember.length){
+    html += '<section class="blk"><h2>5 điều cần nhớ</h2><ol class="remember">'
+      + DB.profile.five_things_to_remember.map(x => '<li>' + esc(x) + '</li>').join("") + '</ol></section>';
+  }
+  if (DB.sources.length){
+    html += '<section class="blk"><h2>Nguồn dữ liệu</h2><ul class="sources">'
+      + DB.sources.map(s => '<li><strong>' + esc(s.title) + '</strong>' + (s.publisher ? ' — ' + esc(s.publisher) : '') + (s.url ? ' · <a href="' + esc(s.url) + '" target="_blank" rel="noopener">Xem nguồn</a>' : '') + '</li>').join("")
+      + '</ul><div class="secsub">Cập nhật gần nhất: ' + esc(DB.profile ? new Date(DB.profile.updated_at).toLocaleString("vi-VN") : "") + '</div></section>';
+  }
+  $("#profileRoot").innerHTML = html;
+  document.querySelectorAll("#filters button").forEach(b => {
+    if (b.dataset.f === filterMode) b.classList.add("active");
+    b.addEventListener("click", () => { filterMode = b.dataset.f; render(); });
+  });
+  document.querySelectorAll("[data-edit]").forEach(b => b.addEventListener("click", () => openEdit(b.dataset.edit)));
+  document.querySelectorAll("[data-add]").forEach(b => b.addEventListener("click", () => openAdd(parseInt(b.dataset.add, 10))));
+}
+function fillSourceOptions(selected){
+  const sel = $("#fSource");
+  sel.innerHTML = '<option value="">— Không gắn nguồn —</option>' + DB.sources.map(s => '<option value="' + s.id + '">' + esc(s.title) + '</option>').join("");
+  if (selected) sel.value = selected;
+}
+function openEdit(id){
+  const f = DB.facts.find(x => x.id === id);
+  if (!f || f.is_p1_locked) { toast("Thông tin P1 đã khóa — chỉ chủ sở hữu thay đổi qua Supabase."); return; }
+  editing = { mode: "edit", fact: f };
+  $("#dlgTitle").textContent = "Sửa thông tin · Phần 0" + f.section;
+  $("#fText").value = f.value_text || "";
+  $("#fNum").value = (f.value_numeric === null || f.value_numeric === undefined) ? "" : f.value_numeric;
+  $("#fUnit").value = f.unit || "";
+  $("#fPeriod").value = f.period_label || "";
+  $("#fLevel").value = f.level === "P2" ? "P2" : "P3";
+  fillSourceOptions(f.source_id || "");
+  $("#editDlg").showModal();
+}
+function openAdd(section){
+  editing = { mode: "add", section };
+  $("#dlgTitle").textContent = "Thêm thông tin mới · Phần 0" + section;
+  $("#fText").value = ""; $("#fNum").value = ""; $("#fUnit").value = ""; $("#fPeriod").value = "2025"; $("#fLevel").value = "P3";
+  fillSourceOptions("");
+  $("#editDlg").showModal();
+}
+async function logHistory(entityId, action, oldValue, newValue){
+  try {
+    await api("update_history", { method: "POST", headers: { ...H, "Prefer": "return=minimal" },
+      body: JSON.stringify({ entity_table: "facts", entity_id: entityId, action, actor: "web_owner", old_value: oldValue, new_value: newValue }) });
+  } catch(e) { }
+}
+$("#editForm").addEventListener("submit", async (ev) => {
+  if (ev.submitter && ev.submitter.id !== "saveBtn") return;
+  ev.preventDefault();
+  if (!editing) return;
+  const payload = {
+    value_text: $("#fText").value.trim(),
+    value_numeric: $("#fNum").value === "" ? null : Number($("#fNum").value),
+    unit: $("#fUnit").value.trim() || null,
+    period_label: $("#fPeriod").value.trim(),
+    level: $("#fLevel").value,
+    source_id: $("#fSource").value || null
+  };
+  if (!payload.value_text) { toast("Nội dung không được trống."); return; }
+  try {
+    if (editing.mode === "edit"){
+      const f = editing.fact;
+      const oldValue = { value_text: f.value_text, value_numeric: f.value_numeric, unit: f.unit, period_label: f.period_label, level: f.level };
+      const updated = await api("facts?id=eq." + f.id, { method: "PATCH", headers: { ...H, "Prefer": "return=representation" }, body: JSON.stringify(payload) });
+      if (!updated || !updated.length) throw new Error("RLS từ chối");
+      await logHistory(f.id, "web_edit_fact", oldValue, payload);
+      toast("Đã lưu vào Supabase.");
+    } else {
+      const body = { location_id: DB.location.id, section: editing.section,
+        indicator: "custom_" + Date.now(), scope: "provincial_boundary_2025",
+        status: "approved", is_p1_locked: false, ...payload };
+      const created = await api("facts", { method: "POST", headers: { ...H, "Prefer": "return=representation" }, body: JSON.stringify(body) });
+      if (created && created.length) await logHistory(created[0].id, "web_add_fact", null, payload);
+      toast("Đã thêm thông tin vào Supabase.");
+    }
+    $("#editDlg").close();
+    editing = null;
+    await loadAll();
+  } catch(e) {
+    toast("Không lưu được: " + e.message + ". Kiểm tra kết nối rồi thử lại.");
+  }
+});
+loadAll().catch(e => {
+  const chip = $("#connChip");
+  chip.textContent = "Không kết nối được tới Supabase";
+  chip.classList.add("err");
+  $("#loadingMsg").textContent = "Không tải được dữ liệu: " + e.message;
+});
+</script>
+</body>
+</html>
