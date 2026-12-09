@@ -3,77 +3,119 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WHAT WE HAVE – Chúng ta có gì?</title>
-<meta name="description" content="WHAT WE HAVE – Hiểu thế giới một cách có hệ thống. Hồ sơ tri thức địa lý có kiểm chứng: hiểu nhanh – nhớ lâu – nhận thức toàn diện.">
+<title>WHAT WE HAVE – Chúng ta có gì? · Quảng Ngãi</title>
+<meta name="description" content="WHAT WE HAVE – Hiểu thế giới một cách có hệ thống. Hồ sơ Quảng Ngãi: hiểu nhanh – nhớ lâu – nhận thức toàn diện, dữ liệu có kiểm chứng 3 mức P1/P2/P3.">
 <style>
   :root{
-    --ink:#17263a; --muted:#5b6b80; --line:#dbe3ec; --bg:#f6f8fb; --card:#ffffff;
-    --accent:#0e6e5c; --accent-soft:#e3f2ee;
-    --p1:#8a5a00; --p1-bg:#fdf0d3; --p2:#0e6e5c; --p2-bg:#e3f2ee; --p3:#7a4b8f; --p3-bg:#f0e8f7;
-    --radius:14px;
+    --ink:#14232f; --muted:#5d6f7f; --line:#dde5ec; --bg:#f4f7f9; --card:#ffffff;
+    --deep:#0b2e4f; --accent:#0e7a5f; --accent2:#0b2e4f; --accent-soft:#e6f3ef;
+    --p1:#8a5a00; --p1-bg:#fdf0d0; --p2:#0e7a5f; --p2-bg:#e6f3ef; --p3:#7a4b8f; --p3-bg:#f1e9f8;
+    --radius:16px; --shadow:0 6px 24px rgba(11,46,79,.08);
   }
   *{box-sizing:border-box}
-  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
-  header{background:linear-gradient(135deg,#0d2f4f,#0e6e5c);color:#fff;padding:34px 20px 26px}
-  .wrap{max-width:960px;margin:0 auto;padding:0 16px}
-  .brand{font-size:15px;letter-spacing:.22em;font-weight:700;opacity:.92}
-  h1{font-size:34px;margin:8px 0 4px;line-height:1.2}
-  .tagline{font-size:17px;opacity:.95;margin:0}
-  .philosophy{margin-top:12px;font-size:14px;opacity:.85}
-  .statusbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}
-  .chip{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--muted)}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 18px}
+  .hero{position:relative;color:#fff;overflow:hidden;background:var(--deep)}
+  .hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+  .hero .shade{position:absolute;inset:0;background:linear-gradient(100deg,rgba(7,30,52,.88) 30%,rgba(7,30,52,.45) 70%,rgba(7,30,52,.25))}
+  .hero .inner{position:relative;padding:52px 0 40px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.24em;font-size:14px}
+  .brand .dot{width:11px;height:11px;border-radius:3px;background:#39c39a;display:inline-block}
+  .hero h1{font-size:42px;line-height:1.15;margin:16px 0 8px;max-width:640px}
+  .hero .tagline{font-size:19px;margin:0;opacity:.96}
+  .hero .philosophy{margin:14px 0 0;max-width:620px;font-size:14.5px;opacity:.88}
+  .hero .credit{position:relative;font-size:11.5px;opacity:.75;padding:0 0 12px;text-align:right}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:-26px 0 6px;position:relative;z-index:2}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px}
+  .stat .num{font-size:25px;font-weight:800;color:var(--accent2);line-height:1.15}
+  .stat .lbl{font-size:13px;color:var(--muted);margin-top:2px}
+  .statusbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 4px}
+  .chip{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:13px;color:var(--muted)}
   .chip.ok{color:var(--accent);border-color:var(--accent)}
   .chip.err{color:#b3261e;border-color:#b3261e}
-  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
-  .filters button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer;color:var(--ink)}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 2px}
+  .filters button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 15px;font-size:14px;cursor:pointer;color:var(--ink);transition:.15s}
+  .filters button:hover{border-color:var(--accent);color:var(--accent)}
   .filters button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
-  section.blk{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:16px 0}
-  section.blk h2{margin:0 0 4px;font-size:21px}
-  section.blk .secsub{color:var(--muted);font-size:13px;margin-bottom:10px}
+  nav.sections{position:sticky;top:0;z-index:5;background:rgba(244,247,249,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin:14px 0 4px}
+  nav.sections .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+  nav.sections a{white-space:nowrap;text-decoration:none;color:var(--ink);font-size:14px;padding:6px 12px;border-radius:999px}
+  nav.sections a:hover{background:var(--accent-soft);color:var(--accent)}
+  section.blk{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;margin:18px 0;scroll-margin-top:70px}
+  section.blk h2{margin:0 0 4px;font-size:22px;display:flex;align-items:baseline;gap:10px}
+  section.blk h2 .no{color:var(--accent);font-weight:800}
+  .secsub{color:var(--muted);font-size:13.5px;margin-bottom:8px}
   ul.facts{list-style:none;margin:0;padding:0}
-  li.fact{border-top:1px solid var(--line);padding:12px 0}
+  li.fact{border-top:1px solid var(--line);padding:13px 2px}
   li.fact:first-child{border-top:none}
-  li.fact.locked{background:linear-gradient(90deg,var(--p1-bg),transparent);border-radius:10px;padding:12px}
-  .badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;border-radius:6px;padding:2px 8px;vertical-align:middle;margin-right:8px}
+  li.fact:hover{background:#fafcfd}
+  li.fact.locked{background:linear-gradient(90deg,var(--p1-bg),rgba(253,240,208,0));border-radius:12px;padding:13px 12px;border-top:none;margin-top:6px}
+  .badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.05em;border-radius:6px;padding:2px 8px;vertical-align:middle;margin-right:8px}
   .badge.p1{background:var(--p1-bg);color:var(--p1)} .badge.p2{background:var(--p2-bg);color:var(--p2)} .badge.p3{background:var(--p3-bg);color:var(--p3)}
-  .locktag{font-size:11px;font-weight:700;color:var(--p1);border:1px dashed var(--p1);border-radius:6px;padding:2px 8px;margin-left:6px}
+  .locktag{font-size:11px;font-weight:800;color:var(--p1);border:1px dashed var(--p1);border-radius:6px;padding:2px 8px;margin-left:2px}
   .facttext{font-size:16px}
   .factmeta{color:var(--muted);font-size:13px;margin-top:2px}
-  .editbtn{float:right;border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 12px;font-size:13px;cursor:pointer}
+  .editbtn{float:right;border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 13px;font-size:13px;cursor:pointer}
   .editbtn:hover{border-color:var(--accent);color:var(--accent)}
-  .addbtn{margin-top:10px;border:1px dashed var(--accent);color:var(--accent);background:var(--accent-soft);border-radius:10px;padding:8px 14px;font-size:14px;cursor:pointer;width:100%}
-  .remember{counter-reset:rm}
-  .remember li{margin:6px 0}
-  .sources li{margin:6px 0;font-size:15px}
-  footer{color:var(--muted);font-size:13px;padding:22px 0 34px;text-align:center}
-  dialog{border:1px solid var(--line);border-radius:var(--radius);padding:0;max-width:520px;width:calc(100% - 32px)}
-  dialog::backdrop{background:rgba(10,25,40,.45)}
-  .dlg{padding:20px}
-  .dlg h3{margin:0 0 12px;font-size:18px}
-  .dlg label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+  .addbtn{margin-top:12px;border:1px dashed var(--accent);color:var(--accent);background:var(--accent-soft);border-radius:10px;padding:9px 14px;font-size:14px;cursor:pointer;width:100%}
+  .addbtn:hover{background:#d8ece5}
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
+  .gallery figure{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff}
+  .gallery img{width:100%;height:170px;object-fit:cover;display:block}
+  .gallery figcaption{font-size:13px;padding:9px 12px;color:var(--ink)}
+  .gallery figcaption span{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+  .remember{margin:6px 0 0;padding-left:22px}
+  .remember li{margin:8px 0;font-size:16px}
+  .sources{margin:4px 0 0;padding-left:20px}
+  .sources li{margin:7px 0;font-size:15px}
+  .sources a{color:var(--accent)}
+  footer{color:var(--muted);font-size:13px;padding:26px 0 38px;text-align:center}
+  footer .fbrand{font-weight:800;letter-spacing:.2em;color:var(--ink);font-size:13px;margin-bottom:4px}
+  dialog{border:1px solid var(--line);border-radius:var(--radius);padding:0;max-width:540px;width:calc(100% - 32px)}
+  dialog::backdrop{background:rgba(8,28,46,.5)}
+  .dlg{padding:22px}
+  .dlg h3{margin:0 0 10px;font-size:18px}
+  .dlg label{display:block;font-size:13px;color:var(--muted);margin:11px 0 4px}
   .dlg input,.dlg textarea,.dlg select{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:15px;font-family:inherit}
-  .dlg textarea{min-height:84px;resize:vertical}
+  .dlg textarea{min-height:86px;resize:vertical}
   .row{display:flex;gap:10px}.row>div{flex:1}
-  .dlgactions{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+  .dlgactions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
   .btn{border-radius:10px;padding:9px 18px;font-size:15px;cursor:pointer;border:1px solid var(--line);background:#fff}
   .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-  #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:10px;padding:11px 18px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;max-width:92vw;text-align:center}
+  #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:10px;padding:11px 18px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;max-width:92vw;text-align:center;z-index:50}
   #toast.show{opacity:1}
-  .hidden{display:none!important}
-  @media (max-width:560px){h1{font-size:27px}.editbtn{float:none;margin-top:6px}}
+  @media (max-width:720px){
+    .hero h1{font-size:31px}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .gallery{grid-template-columns:1fr}
+    .gallery img{height:190px}
+    .editbtn{float:none;margin:0 0 6px}
+  }
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <div class="brand">WHAT WE HAVE</div>
+
+<header class="hero">
+  <img class="bg" src="assets/ly-son.jpg" alt="Đảo Lý Sơn nhìn từ trên cao">
+  <div class="shade"></div>
+  <div class="wrap inner">
+    <div class="brand"><span class="dot"></span>WHAT WE HAVE</div>
     <h1>Hiểu thế giới một cách có hệ thống</h1>
     <p class="tagline">Hiểu nhanh – Nhớ lâu – Nhận thức toàn diện</p>
-    <p class="philosophy">Mỗi địa phương được trình bày trong một cấu trúc thống nhất 5 phần, đọc trong 3–5 phút, với độ tin cậy ghi rõ theo 3 mức: P1 chủ sở hữu phê duyệt · P2 đã xác minh theo quy tắc · P3 suy luận chưa đủ chứng cứ.</p>
+    <p class="philosophy">Mỗi địa phương được trình bày trong một cấu trúc thống nhất 5 phần, đọc trong 3–5 phút. Độ tin cậy ghi rõ theo 3 mức: <strong>P1</strong> chủ sở hữu phê duyệt · <strong>P2</strong> đã xác minh theo quy tắc · <strong>P3</strong> suy luận chưa đủ chứng cứ.</p>
   </div>
+  <div class="wrap credit">Ảnh nền: Đảo Lý Sơn, Quảng Ngãi — Nguồn ảnh: nguoinoitieng.net</div>
 </header>
 
 <main class="wrap">
+  <div class="stats" id="statsBar">
+    <div class="stat"><div class="num">—</div><div class="lbl">Diện tích tự nhiên</div></div>
+    <div class="stat"><div class="num">—</div><div class="lbl">Dân số</div></div>
+    <div class="stat"><div class="num">—</div><div class="lbl">Tăng trưởng GRDP 2025</div></div>
+    <div class="stat"><div class="num">—</div><div class="lbl">Đơn vị hành chính cấp xã</div></div>
+  </div>
+
   <div class="statusbar">
     <span class="chip" id="connChip">Đang kết nối dữ liệu…</span>
     <span class="chip" id="countChip"></span>
@@ -85,7 +127,10 @@
 </main>
 
 <footer>
-  <div class="wrap">WHAT WE HAVE – Chúng ta có gì? · Dữ liệu được lưu trữ và quản lý trên Supabase · Mọi thay đổi đều được ghi vào lịch sử cập nhật.</div>
+  <div class="wrap">
+    <div class="fbrand">WHAT WE HAVE</div>
+    Chúng ta có gì? · Dữ liệu được lưu trữ và quản lý trên Supabase · Mọi thay đổi đều được ghi vào lịch sử cập nhật.
+  </div>
 </footer>
 
 <dialog id="editDlg">
@@ -103,7 +148,7 @@
         <select id="fLevel"><option value="P2">P2 – Đã xác minh</option><option value="P3">P3 – Chưa đủ chứng cứ</option></select>
       </div>
     </div>
-    <label id="srcLabel">Nguồn</label>
+    <label>Nguồn</label>
     <select id="fSource"></select>
     <div class="dlgactions">
       <button class="btn" value="cancel" formnovalidate>Hủy</button>
@@ -150,6 +195,19 @@ async function loadAll(){
   render();
 }
 function sourceName(id){ const s = DB.sources.find(x => x.id === id); return s ? s.title : ""; }
+function factBy(ind){ return DB.facts.find(f => f.indicator === ind); }
+function fmtNum(v, unit){
+  if (v === null || v === undefined) return "—";
+  return Number(v).toLocaleString("vi-VN", { maximumFractionDigits: 2 }) + (unit ? " " + unit : "");
+}
+function renderStats(){
+  const area = factBy("area_km2"), pop = factBy("population"), grdp = factBy("grdp_growth_2025"), units = factBy("commune_level_units");
+  const nums = document.querySelectorAll("#statsBar .num");
+  if (area) nums[0].textContent = fmtNum(area.value_numeric, "km²");
+  if (pop) nums[1].textContent = fmtNum(pop.value_numeric, "người");
+  if (grdp) nums[2].textContent = fmtNum(grdp.value_numeric, "%");
+  if (units) nums[3].textContent = fmtNum(units.value_numeric, "đơn vị");
+}
 function factVisible(f){
   if (filterMode === "all") return true;
   if (filterMode === "p1") return f.level === "P1";
@@ -159,24 +217,28 @@ function factVisible(f){
   return true;
 }
 function render(){
+  renderStats();
   const chip = $("#connChip");
   chip.textContent = "Đã kết nối Supabase · " + new Date().toLocaleTimeString("vi-VN");
-  chip.classList.add("ok");
+  chip.classList.add("ok"); chip.classList.remove("err");
   const c = { P1: 0, P2: 0, P3: 0 };
   DB.facts.forEach(f => c[f.level]++);
   $("#countChip").textContent = DB.facts.length + " thông tin · " + c.P1 + " P1 · " + c.P2 + " P2 · " + c.P3 + " P3";
   let html = "";
   html += '<section class="blk"><h2>' + esc(DB.profile ? DB.profile.title : "Quảng Ngãi có gì?") + '</h2>';
-  html += '<div class="secsub">Tỉnh Quảng Ngãi · Địa giới hành chính từ 01/7/2025 (sáp nhập Kon Tum và Quảng Ngãi cũ)</div>';
+  html += '<div class="secsub">Tỉnh Quảng Ngãi · Địa giới hành chính từ 01/7/2025 (sáp nhập Kon Tum và Quảng Ngãi cũ theo Nghị quyết 202/2025/QH15)</div>';
   html += '<div class="filters" id="filters">'
     + '<button data-f="all">Tất cả</button>'
     + '<button data-f="p1">Chỉ P1 chủ sở hữu duyệt</button>'
     + '<button data-f="p1p2">P1 + P2 đã xác minh</button>'
     + '<button data-f="p2">Chỉ P2</button>'
     + '<button data-f="p3">Chỉ P3</button></div></section>';
+  html += '<nav class="sections"><div class="wrap" style="padding-left:0;padding-right:0">'
+    + SECTIONS.map(s => '<a href="#phan-' + s.n + '">0' + s.n + ' · ' + esc(s.name) + '</a>').join("")
+    + '<a href="#dieu-can-nho">5 điều cần nhớ</a><a href="#nguon">Nguồn dữ liệu</a></div></nav>';
   for (const sec of SECTIONS){
     const items = DB.facts.filter(f => f.section === sec.n && factVisible(f));
-    html += '<section class="blk"><h2>0' + sec.n + ' · ' + esc(sec.name) + '</h2><ul class="facts">';
+    html += '<section class="blk" id="phan-' + sec.n + '"><h2><span class="no">0' + sec.n + '</span> ' + esc(sec.name) + '</h2><ul class="facts">';
     if (!items.length) html += '<li class="fact"><span class="facttext" style="color:var(--muted)">Chưa có thông tin ở mức lọc này.</span></li>';
     for (const f of items){
       const locked = f.is_p1_locked === true;
@@ -189,13 +251,20 @@ function render(){
         + '</li>';
     }
     html += '</ul><button class="addbtn" data-add="' + sec.n + '">+ Thêm thông tin mới vào phần này</button></section>';
+    if (sec.n === 1){
+      html += '<section class="blk"><h2><span class="no">◆</span> Quảng Ngãi qua hình ảnh</h2><div class="gallery">'
+        + '<figure><img src="assets/ly-son.jpg" alt="Đảo Lý Sơn"><figcaption>Đặc khu Lý Sơn — đảo tiền tiêu trên Biển Đông<span>Nguồn ảnh: nguoinoitieng.net</span></figcaption></figure>'
+        + '<figure><img src="assets/dung-quat.jpg" alt="Khu kinh tế Dung Quất"><figcaption>Khu kinh tế Dung Quất — hạt nhân công nghiệp của tỉnh<span>Nguồn ảnh: Báo Lâm Đồng</span></figcaption></figure>'
+        + '<figure><img src="assets/mang-den.jpg" alt="Rừng thông Măng Đen"><figcaption>Rừng thông Măng Đen — cao nguyên phía tây của tỉnh mới<span>Nguồn ảnh: 190booking.com</span></figcaption></figure>'
+        + '</div></section>';
+    }
   }
   if (DB.profile && Array.isArray(DB.profile.five_things_to_remember) && DB.profile.five_things_to_remember.length){
-    html += '<section class="blk"><h2>5 điều cần nhớ</h2><ol class="remember">'
+    html += '<section class="blk" id="dieu-can-nho"><h2><span class="no">★</span> 5 điều cần nhớ</h2><ol class="remember">'
       + DB.profile.five_things_to_remember.map(x => '<li>' + esc(x) + '</li>').join("") + '</ol></section>';
   }
   if (DB.sources.length){
-    html += '<section class="blk"><h2>Nguồn dữ liệu</h2><ul class="sources">'
+    html += '<section class="blk" id="nguon"><h2><span class="no">§</span> Nguồn dữ liệu</h2><ul class="sources">'
       + DB.sources.map(s => '<li><strong>' + esc(s.title) + '</strong>' + (s.publisher ? ' — ' + esc(s.publisher) : '') + (s.url ? ' · <a href="' + esc(s.url) + '" target="_blank" rel="noopener">Xem nguồn</a>' : '') + '</li>').join("")
       + '</ul><div class="secsub">Cập nhật gần nhất: ' + esc(DB.profile ? new Date(DB.profile.updated_at).toLocaleString("vi-VN") : "") + '</div></section>';
   }
@@ -236,7 +305,7 @@ async function logHistory(entityId, action, oldValue, newValue){
   try {
     await api("update_history", { method: "POST", headers: { ...H, "Prefer": "return=minimal" },
       body: JSON.stringify({ entity_table: "facts", entity_id: entityId, action, actor: "web_owner", old_value: oldValue, new_value: newValue }) });
-  } catch(e) { }
+  } catch(e) { /* lịch sử là phụ trợ, không chặn việc lưu chính */ }
 }
 $("#editForm").addEventListener("submit", async (ev) => {
   if (ev.submitter && ev.submitter.id !== "saveBtn") return;
