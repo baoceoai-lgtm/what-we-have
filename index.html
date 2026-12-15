@@ -119,6 +119,14 @@ li.fact.locked{background:linear-gradient(90deg,var(--p1-bg),rgba(253,240,208,0)
 .maplegend i{display:inline-block;width:14px;height:14px;border:1.5px solid #1f3a4d;border-radius:3px;vertical-align:-2px;margin-right:5px}
 .mapnote{font-size:12.5px;color:var(--muted);margin:4px 0 8px}
 .communesearch{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 13px;font:inherit;font-size:15px;margin:10px 0 4px}
+.herosearch{position:relative}
+.searchwrap2{position:relative}
+.suggest{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 28px rgba(11,46,79,.16);overflow:hidden;z-index:60;text-align:left}
+.suggest button{display:flex;justify-content:space-between;gap:12px;width:100%;border:none;background:#fff;padding:10px 16px;font:inherit;font-size:15px;color:var(--ink);cursor:pointer;text-align:left}
+.suggest button span{color:var(--muted);font-size:13px;white-space:nowrap}
+.suggest button:hover,.suggest button.hl{background:#e6f3ef}
+.searchmsg{color:#b03a2e;font-size:14px;margin:8px 4px 0;text-align:center}
+.searchwrap2 .searchmsg{text-align:left}
 .communegroup{font-weight:800;color:var(--accent2);margin:16px 0 8px}
 .communegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .communegrid a{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:14px;background:#fbfcfd}
@@ -154,7 +162,9 @@ footer .fbrand{font-weight:800;letter-spacing:.2em;color:var(--ink);font-size:13
     <form class="herosearch" id="heroSearchForm" role="search">
       <input id="heroSearch" type="search" placeholder="Tìm xã, phường, đặc khu… (ví dụ: Bình Sơn, Măng Đen, Lý Sơn)" aria-label="Tìm xã, phường, đặc khu theo tên" autocomplete="off">
       <button type="submit">Tìm</button>
+      <div class="suggest" id="heroSuggest" hidden></div>
     </form>
+    <p class="searchmsg" id="heroSearchMsg" hidden></p>
     <nav class="quicklinks" aria-label="Đi nhanh">
       <a href="./">Tổng quan Quảng Ngãi</a>
       <a href="#xa-phuong">96 xã, phường, đặc khu</a>
@@ -259,17 +269,78 @@ let isAdmin = false;
 const $ = s => document.querySelector(s);
 function esc(s){ return (s ?? "").toString().replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 function toast(msg){ const t = $("#toast"); t.textContent = msg; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"), 3400); }
-function applyCommuneQuery(q){
-const cs = $("#communeSearch");
-if (cs){ cs.value = q; cs.dispatchEvent(new Event("input")); }
-const sec = $("#xa-phuong");
-if (sec) sec.scrollIntoView({ behavior: "smooth" });
+function normVN(t){
+return (t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/\s+/g, " ").trim();
 }
+const COMMUNE_NORM = COMMUNES.map(c => ({ c, name: normVN(c[1]), full: normVN(c[0] + " " + c[1]) }));
+function findCommunes(q){
+const nq = normVN(q);
+if (!nq) return [];
+const toks = nq.split(" ");
+return COMMUNE_NORM
+.map(x => {
+let score = -1;
+if (x.name === nq || x.full === nq) score = 0;
+else if (x.name.startsWith(nq)) score = 1;
+else if (x.name.split(" ").some(w => w.startsWith(toks[0])) && toks.every(t => x.full.includes(t))) score = 2;
+else if (toks.every(t => x.full.includes(t))) score = 3;
+return { c: x.c, score };
+})
+.filter(x => x.score >= 0)
+.sort((a, b) => a.score - b.score || a.c[1].localeCompare(b.c[1], "vi"))
+.map(x => x.c);
+}
+function goCommune(c){ location.href = "?xa=" + c[2]; }
+function attachCommuneSearch(input, box, msg){
+if (!input || !box || input.dataset.suggestBound) return;
+input.dataset.suggestBound = "1";
+let items = [], hl = -1;
+const close = () => { box.hidden = true; hl = -1; };
+const paint = () => box.querySelectorAll("button").forEach((b, i) => b.classList.toggle("hl", i === hl));
+const show = () => {
+items = findCommunes(input.value).slice(0, 8);
+hl = items.length ? 0 : -1;
+if (msg) msg.hidden = true;
+if (!items.length){ close(); return; }
+box.innerHTML = items.map(c =>
+'<button type="button" data-slug="' + c[2] + '">' + esc(c[1]) + '<span>' + esc(c[0]) + '</span></button>').join("");
+box.hidden = false;
+paint();
+box.querySelectorAll("button").forEach(b => b.addEventListener("mousedown", ev => {
+ev.preventDefault();
+const c = COMMUNES.find(x => x[2] === b.dataset.slug);
+if (c) goCommune(c);
+}));
+};
+const jump = () => {
+const list = findCommunes(input.value);
+const c = (hl >= 0 && items[hl]) || list[0];
+if (c){ goCommune(c); return true; }
+close();
+if (msg && input.value.trim()){ msg.textContent = "Không thấy xã nào khớp. Thử gõ vài chữ đầu tên xã, không cần dấu."; msg.hidden = false; }
+return false;
+};
+input.addEventListener("input", show);
+input.addEventListener("focus", () => { if (input.value.trim()) show(); });
+input.addEventListener("blur", () => setTimeout(close, 150));
+input.addEventListener("keydown", ev => {
+if (ev.key === "ArrowDown" || ev.key === "ArrowUp"){
+if (box.hidden) show();
+if (items.length){
+ev.preventDefault();
+hl = ev.key === "ArrowDown" ? Math.min(items.length - 1, hl + 1) : Math.max(0, hl - 1);
+paint();
+}
+} else if (ev.key === "Enter"){
+if (!input.form){ ev.preventDefault(); jump(); }
+} else if (ev.key === "Escape"){ close(); }
+});
+return jump;
+}
+const heroJump = attachCommuneSearch($("#heroSearch"), $("#heroSuggest"), $("#heroSearchMsg"));
 $("#heroSearchForm").addEventListener("submit", ev => {
 ev.preventDefault();
-const q = $("#heroSearch").value.trim();
-if (XA_SLUG){ location.href = "/?tim=" + encodeURIComponent(q) + "#xa-phuong"; return; }
-applyCommuneQuery(q);
+if (heroJump) heroJump();
 });
 function authHeaders(extra = {}){
 return { "apikey": PUBLISHABLE_KEY,
@@ -660,17 +731,31 @@ function setupMap96(){
 }
 setupMap96();
 const cs = $("#communeSearch");
-if (cs && !cs.dataset.timApplied){
-cs.dataset.timApplied = "1";
-const tim = new URLSearchParams(location.search).get("tim");
-if (tim){ const hs = $("#heroSearch"); if (hs) hs.value = tim; applyCommuneQuery(tim); }
-}
-if (cs) cs.addEventListener("input", () => {
-const q = cs.value.trim().toLowerCase();
+if (cs && !cs.dataset.suggestBound){
+const wrap = document.createElement("div");
+wrap.className = "searchwrap2";
+cs.parentNode.insertBefore(wrap, cs);
+wrap.appendChild(cs);
+const box = document.createElement("div");
+box.className = "suggest"; box.hidden = true;
+wrap.appendChild(box);
+const msg = document.createElement("p");
+msg.className = "searchmsg"; msg.hidden = true;
+wrap.appendChild(msg);
+attachCommuneSearch(cs, box, msg);
+cs.addEventListener("input", () => {
+const q = normVN(cs.value);
 document.querySelectorAll("[data-commune]").forEach(a => {
-a.style.display = !q || a.dataset.commune.includes(q) ? "" : "none";
+a.style.display = !q || normVN(a.dataset.commune).includes(q) ? "" : "none";
 });
 });
+const tim = new URLSearchParams(location.search).get("tim");
+if (tim){
+const best = findCommunes(tim)[0];
+if (best) location.replace("?xa=" + best[2]);
+else { const hs = $("#heroSearch"); if (hs) hs.value = tim; }
+}
+}
 document.querySelectorAll("#filters button").forEach(b => {
 if (b.dataset.f === filterMode) b.classList.add("active");
 b.addEventListener("click", () => { filterMode = b.dataset.f; render(); });
