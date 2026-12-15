@@ -5,120 +5,114 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>WHAT WE HAVE – Chúng ta có gì? · Quảng Ngãi</title>
 <meta name="description" content="WHAT WE HAVE – Thông tin kinh tế xã hội của địa phương. Hồ sơ Quảng Ngãi: hiểu nhanh – nhớ lâu – nhận thức toàn diện, dữ liệu có kiểm chứng 3 mức P1/P2/P3.">
+<link rel="preconnect" href="https://kqjmmxcfjpmttmksjmky.supabase.co" crossorigin>
+<link rel="dns-prefetch" href="https://kqjmmxcfjpmttmksjmky.supabase.co">
 <style>
-  :root{
-    --ink:#14232f; --muted:#5d6f7f; --line:#dde5ec; --bg:#f4f7f9; --card:#ffffff;
-    --deep:#0b2e4f; --accent:#0e7a5f; --accent2:#0b2e4f; --accent-soft:#e6f3ef;
-    --p1:#8a5a00; --p1-bg:#fdf0d0; --p2:#0e7a5f; --p2-bg:#e6f3ef; --p3:#7a4b8f; --p3-bg:#f1e9f8;
-    --radius:16px; --shadow:0 6px 24px rgba(11,46,79,.08);
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
-  .wrap{max-width:1020px;margin:0 auto;padding:0 18px}
-  /* HERO */
-  .hero{position:relative;color:#fff;overflow:hidden;background:var(--deep)}
-  .hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
-  .hero .shade{position:absolute;inset:0;background:linear-gradient(100deg,rgba(7,30,52,.88) 30%,rgba(7,30,52,.45) 70%,rgba(7,30,52,.25))}
-  .hero .inner{position:relative;padding:52px 0 40px}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.24em;font-size:14px}
-  .brand .dot{width:11px;height:11px;border-radius:3px;background:#39c39a;display:inline-block}
-  .hero h1{font-size:42px;line-height:1.15;margin:16px 0 8px;max-width:640px}
-  .hero .tagline{font-size:19px;margin:0;opacity:.96}
-  .hero .philosophy{margin:14px 0 0;max-width:620px;font-size:14.5px;opacity:.88}
-  .hero .credit{position:relative;font-size:11.5px;opacity:.75;padding:0 0 12px;text-align:right}
-  /* STATS */
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:-26px 0 6px;position:relative;z-index:2}
-  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px}
-  .stat .num{font-size:25px;font-weight:800;color:var(--accent2);line-height:1.15}
-  .stat .lbl{font-size:13px;color:var(--muted);margin-top:2px}
-  /* STATUS + FILTERS */
-  .statusbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 4px}
-  .chip{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:13px;color:var(--muted)}
-  .chip.ok{color:var(--accent);border-color:var(--accent)}
-  .chip.err{color:#b3261e;border-color:#b3261e}
-  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 2px}
-  .filters button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 15px;font-size:14px;cursor:pointer;color:var(--ink);transition:.15s}
-  .filters button:hover{border-color:var(--accent);color:var(--accent)}
-  .filters button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
-  /* NAV */
-  nav.sections{position:sticky;top:0;z-index:5;background:rgba(244,247,249,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin:14px 0 4px}
-  nav.sections .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
-  nav.sections a{white-space:nowrap;text-decoration:none;color:var(--ink);font-size:14px;padding:6px 12px;border-radius:999px}
-  nav.sections a:hover{background:var(--accent-soft);color:var(--accent)}
-  /* BLOCKS */
-  section.blk{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;margin:18px 0;scroll-margin-top:70px}
-  section.blk h2{margin:0 0 4px;font-size:22px;display:flex;align-items:baseline;gap:10px}
-  section.blk h2 .no{color:var(--accent);font-weight:800}
-  .secsub{color:var(--muted);font-size:13.5px;margin-bottom:8px}
-  ul.facts{list-style:none;margin:0;padding:0}
-  li.fact{border-top:1px solid var(--line);padding:13px 2px}
-  li.fact:first-child{border-top:none}
-  li.fact:hover{background:#fafcfd}
-  li.fact.locked{background:linear-gradient(90deg,var(--p1-bg),rgba(253,240,208,0));border-radius:12px;padding:13px 12px;border-top:none;margin-top:6px}
-  .badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.05em;border-radius:6px;padding:2px 8px;vertical-align:middle;margin-right:8px}
-  .badge.p1{background:var(--p1-bg);color:var(--p1)} .badge.p2{background:var(--p2-bg);color:var(--p2)} .badge.p3{background:var(--p3-bg);color:var(--p3)}
-  .locktag{display:inline-block;font-size:11px;font-weight:800;color:var(--p1);border:1px dashed var(--p1);border-radius:6px;padding:2px 8px;margin:0 8px 2px 0;vertical-align:middle;white-space:nowrap}
-  .facttext{font-size:16px}
-  .factmeta{color:var(--muted);font-size:13px;margin-top:2px}
-  .feedback{margin-top:8px}
-  .feedback summary{cursor:pointer;color:var(--muted);font-size:13.5px;width:max-content}
-  .feedback summary:hover{color:var(--accent)}
-  .feedback-list{list-style:none;margin:8px 0;padding:0 0 0 14px;border-left:2px solid var(--line)}
-  .feedback-list li{padding:7px 0;border-top:1px solid #eef2f5}
-  .feedback-list li:first-child{border-top:none}
-  .feedback-meta{color:var(--muted);font-size:12.5px}
-  .feedback-form{display:grid;grid-template-columns:180px 190px 1fr auto;gap:8px;margin:10px 0 4px}
-  .feedback-form input,.feedback-form select,.feedback-form textarea{border:1px solid var(--line);border-radius:9px;padding:8px 10px;font:inherit;font-size:14px;min-width:0}
-  .feedback-form textarea{resize:vertical;min-height:40px}
-  .smallbtn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 12px;font-size:13.5px;cursor:pointer}
-  .smallbtn:hover{border-color:var(--accent);color:var(--accent)}
-  .smallbtn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-  .smallbtn.danger:hover{border-color:#b3261e;color:#b3261e}
-  .adminbox{border-color:var(--accent)}
-  .adminlogin{display:grid;grid-template-columns:1fr 1fr auto auto;gap:8px;margin:12px 0 4px;max-width:760px}
-  .adminlogin input{border:1px solid var(--line);border-radius:9px;padding:8px 10px;font:inherit;font-size:14px;min-width:0}
-  .adminnote{color:var(--muted);font-size:13.5px;margin-top:8px}
-  .adminwarn{color:#b3261e;font-size:14.5px;margin-top:8px}
-  .queueitem{border-top:1px solid var(--line);padding:12px 0}
-  .queueitem:first-of-type{border-top:none}
-  .adminactions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
-  .adminactions select{border:1px solid var(--line);border-radius:9px;padding:7px 9px;font:inherit;font-size:14px}
-  .editform{margin-top:10px;border:1px solid var(--accent);border-radius:12px;padding:12px;background:var(--accent-soft)}
-  .editform label{display:block;font-size:13px;color:var(--muted);margin:8px 0 3px}
-  .editform textarea,.editform input,.editform select{width:100%;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font:inherit;font-size:14px;background:#fff}
-  .editform .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .editbtn{margin-left:8px}
-  /* GALLERY */
-  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
-  .gallery figure{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff}
-  .gallery img{width:100%;height:170px;object-fit:cover;display:block}
-  .gallery figcaption{font-size:13px;padding:9px 12px;color:var(--ink)}
-  .gallery figcaption span{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
-  /* REMEMBER + SOURCES */
-  .remember{margin:6px 0 0;padding-left:22px}
-  .remember li{margin:8px 0;font-size:16px}
-  .sources{margin:4px 0 0;padding-left:20px}
-  .sources li{margin:7px 0;font-size:15px}
-  .sources a{color:var(--accent)}
-  footer{color:var(--muted);font-size:13px;padding:26px 0 38px;text-align:center}
-  footer .fbrand{font-weight:800;letter-spacing:.2em;color:var(--ink);font-size:13px;margin-bottom:4px}
-  #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:10px;padding:11px 18px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;max-width:92vw;text-align:center;z-index:50}
-  #toast.show{opacity:1}
-  @media (max-width:720px){
-    .hero h1{font-size:31px}
-    .stats{grid-template-columns:repeat(2,1fr)}
-    .gallery{grid-template-columns:1fr}
-    .gallery img{height:190px}
-    .feedback-form{grid-template-columns:1fr}
-    .adminlogin{grid-template-columns:1fr}
-  }
-</style>
+:root{
+--ink:#14232f; --muted:#5d6f7f; --line:#dde5ec; --bg:#f4f7f9; --card:#ffffff;
+--deep:#0b2e4f; --accent:#0e7a5f; --accent2:#0b2e4f; --accent-soft:#e6f3ef;
+--p1:#8a5a00; --p1-bg:#fdf0d0; --p2:#0e7a5f; --p2-bg:#e6f3ef; --p3:#7a4b8f; --p3-bg:#f1e9f8;
+--radius:16px; --shadow:0 6px 24px rgba(11,46,79,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.wrap{max-width:1020px;margin:0 auto;padding:0 18px}
+.hero{position:relative;color:#fff;overflow:hidden;background:var(--deep)}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(100deg,rgba(7,30,52,.88) 30%,rgba(7,30,52,.45) 70%,rgba(7,30,52,.25))}
+.hero .inner{position:relative;padding:52px 0 40px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.24em;font-size:14px}
+.brand .dot{width:11px;height:11px;border-radius:3px;background:#39c39a;display:inline-block}
+.hero h1{font-size:42px;line-height:1.15;margin:16px 0 8px;max-width:640px}
+.hero .tagline{font-size:19px;margin:0;opacity:.96}
+.hero .philosophy{margin:14px 0 0;max-width:620px;font-size:14.5px;opacity:.88}
+.hero .credit{position:relative;font-size:11.5px;opacity:.75;padding:0 0 12px;text-align:right}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:-26px 0 6px;position:relative;z-index:2}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px}
+.stat .num{font-size:25px;font-weight:800;color:var(--accent2);line-height:1.15}
+.stat .lbl{font-size:13px;color:var(--muted);margin-top:2px}
+.statusbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 4px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:13px;color:var(--muted)}
+.chip.ok{color:var(--accent);border-color:var(--accent)}
+.chip.err{color:#b3261e;border-color:#b3261e}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 2px}
+.filters button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 15px;font-size:14px;cursor:pointer;color:var(--ink);transition:.15s}
+.filters button:hover{border-color:var(--accent);color:var(--accent)}
+.filters button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+nav.sections{position:sticky;top:0;z-index:5;background:rgba(244,247,249,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin:14px 0 4px}
+nav.sections .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav.sections a{white-space:nowrap;text-decoration:none;color:var(--ink);font-size:14px;padding:6px 12px;border-radius:999px}
+nav.sections a:hover{background:var(--accent-soft);color:var(--accent)}
+section.blk{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;margin:18px 0;scroll-margin-top:70px}
+section.blk h2{margin:0 0 4px;font-size:22px;display:flex;align-items:baseline;gap:10px}
+section.blk h2 .no{color:var(--accent);font-weight:800}
+.secsub{color:var(--muted);font-size:13.5px;margin-bottom:8px}
+ul.facts{list-style:none;margin:0;padding:0}
+li.fact{border-top:1px solid var(--line);padding:13px 2px}
+li.fact:first-child{border-top:none}
+li.fact:hover{background:#fafcfd}
+li.fact.locked{background:linear-gradient(90deg,var(--p1-bg),rgba(253,240,208,0));border-radius:12px;padding:13px 12px;border-top:none;margin-top:6px}
+.badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.05em;border-radius:6px;padding:2px 8px;vertical-align:middle;margin-right:8px}
+.badge.p1{background:var(--p1-bg);color:var(--p1)} .badge.p2{background:var(--p2-bg);color:var(--p2)} .badge.p3{background:var(--p3-bg);color:var(--p3)}
+.locktag{display:inline-block;font-size:11px;font-weight:800;color:var(--p1);border:1px dashed var(--p1);border-radius:6px;padding:2px 8px;margin:0 8px 2px 0;vertical-align:middle;white-space:nowrap}
+.facttext{font-size:16px}
+.factmeta{color:var(--muted);font-size:13px;margin-top:2px}
+.feedback{margin-top:8px}
+.feedback summary{cursor:pointer;color:var(--muted);font-size:13.5px;width:max-content}
+.feedback summary:hover{color:var(--accent)}
+.feedback-list{list-style:none;margin:8px 0;padding:0 0 0 14px;border-left:2px solid var(--line)}
+.feedback-list li{padding:7px 0;border-top:1px solid #eef2f5}
+.feedback-list li:first-child{border-top:none}
+.feedback-meta{color:var(--muted);font-size:12.5px}
+.feedback-form{display:grid;grid-template-columns:180px 190px 1fr auto;gap:8px;margin:10px 0 4px}
+.feedback-form input,.feedback-form select,.feedback-form textarea{border:1px solid var(--line);border-radius:9px;padding:8px 10px;font:inherit;font-size:14px;min-width:0}
+.feedback-form textarea{resize:vertical;min-height:40px}
+.smallbtn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 12px;font-size:13.5px;cursor:pointer}
+.smallbtn:hover{border-color:var(--accent);color:var(--accent)}
+.smallbtn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.smallbtn.danger:hover{border-color:#b3261e;color:#b3261e}
+.adminbox{border-color:var(--accent)}
+.adminlogin{display:grid;grid-template-columns:1fr 1fr auto auto;gap:8px;margin:12px 0 4px;max-width:760px}
+.adminlogin input{border:1px solid var(--line);border-radius:9px;padding:8px 10px;font:inherit;font-size:14px;min-width:0}
+.adminnote{color:var(--muted);font-size:13.5px;margin-top:8px}
+.adminwarn{color:#b3261e;font-size:14.5px;margin-top:8px}
+.queueitem{border-top:1px solid var(--line);padding:12px 0}
+.queueitem:first-of-type{border-top:none}
+.adminactions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.adminactions select{border:1px solid var(--line);border-radius:9px;padding:7px 9px;font:inherit;font-size:14px}
+.editform{margin-top:10px;border:1px solid var(--accent);border-radius:12px;padding:12px;background:var(--accent-soft)}
+.editform label{display:block;font-size:13px;color:var(--muted);margin:8px 0 3px}
+.editform textarea,.editform input,.editform select{width:100%;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font:inherit;font-size:14px;background:#fff}
+.editform .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.editbtn{margin-left:8px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
+.gallery figure{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.gallery img{width:100%;height:170px;object-fit:cover;display:block}
+.gallery figcaption{font-size:13px;padding:9px 12px;color:var(--ink)}
+.gallery figcaption span{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+.remember{margin:6px 0 0;padding-left:22px}
+.remember li{margin:8px 0;font-size:16px}
+.sources{margin:4px 0 0;padding-left:20px}
+.sources li{margin:7px 0;font-size:15px}
+.sources a{color:var(--accent)}
+footer{color:var(--muted);font-size:13px;padding:26px 0 38px;text-align:center}
+footer .fbrand{font-weight:800;letter-spacing:.2em;color:var(--ink);font-size:13px;margin-bottom:4px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:10px;padding:11px 18px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;max-width:92vw;text-align:center;z-index:50}
+#toast.show{opacity:1}
+@media (max-width:720px){
+.hero h1{font-size:31px}
+.stats{grid-template-columns:repeat(2,1fr)}
+.gallery{grid-template-columns:1fr}
+.gallery img{height:190px}
+.feedback-form{grid-template-columns:1fr}
+.adminlogin{grid-template-columns:1fr}
+}</style>
 </head>
 <body>
 
 <header class="hero">
-  <img class="bg" src="assets/ly-son.jpg" alt="Đảo Lý Sơn nhìn từ trên cao">
+  <img class="bg" src="assets/ly-son.webp" alt="Đảo Lý Sơn nhìn từ trên cao" width="768" height="389" fetchpriority="high" decoding="async">
   <div class="shade"></div>
   <div class="wrap inner">
     <div class="brand"><span class="dot"></span>WHAT WE HAVE</div>
@@ -161,17 +155,17 @@
 const SUPABASE_URL = "https://kqjmmxcfjpmttmksjmky.supabase.co";
 const PUBLISHABLE_KEY = "sb_publishable_1E3QytXOJuYCGnoSr1SBjQ_a9DufCuq";
 const SECTIONS = [
-  { n: 1, name: "Diện tích và địa lý" },
-  { n: 2, name: "Dân số" },
-  { n: 3, name: "Kinh tế" },
-  { n: 4, name: "Văn hóa – xã hội" },
-  { n: 5, name: "Đặc điểm nổi bật" }
+{ n: 1, name: "Diện tích và địa lý" },
+{ n: 2, name: "Dân số" },
+{ n: 3, name: "Kinh tế" },
+{ n: 4, name: "Văn hóa – xã hội" },
+{ n: 5, name: "Đặc điểm nổi bật" }
 ];
 const FEEDBACK_CATEGORIES = {
-  bao_sai: "Báo thông tin chưa đúng",
-  bo_sung_nguon: "Bổ sung nguồn",
-  de_nghi_cap_nhat: "Đề nghị cập nhật",
-  khac: "Khác"
+bao_sai: "Báo thông tin chưa đúng",
+bo_sung_nguon: "Bổ sung nguồn",
+de_nghi_cap_nhat: "Đề nghị cập nhật",
+khac: "Khác"
 };
 const FEEDBACK_STATUS = { moi: "Mới", da_tiep_nhan: "Đã tiếp nhận", da_xu_ly: "Đã xử lý" };
 let DB = { location: null, facts: [], queue: [], feedback: [], profile: null, sources: [] };
@@ -179,457 +173,462 @@ let filterMode = "all";
 let session = null;
 let currentUser = null;
 let isAdmin = false;
-
 const $ = s => document.querySelector(s);
 function esc(s){ return (s ?? "").toString().replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 function toast(msg){ const t = $("#toast"); t.textContent = msg; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"), 3400); }
 function authHeaders(extra = {}){
-  return { "apikey": PUBLISHABLE_KEY,
-    "Authorization": "Bearer " + (session ? session.access_token : PUBLISHABLE_KEY),
-    "Content-Type": "application/json", ...extra };
+return { "apikey": PUBLISHABLE_KEY,
+"Authorization": "Bearer " + (session ? session.access_token : PUBLISHABLE_KEY),
+"Content-Type": "application/json", ...extra };
 }
 async function api(path, opts = {}){
-  const res = await fetch(SUPABASE_URL + "/rest/v1/" + path,
-    { ...opts, headers: authHeaders(opts.headers || {}) });
-  if (!res.ok){
-    let detail = "";
-    try { detail = (await res.json()).message || ""; } catch(e) {}
-    throw new Error("Supabase trả lỗi " + res.status + (detail ? ": " + detail : ""));
-  }
-  const txt = await res.text();
-  return txt ? JSON.parse(txt) : null;
+const res = await fetch(SUPABASE_URL + "/rest/v1/" + path,
+{ ...opts, headers: authHeaders(opts.headers || {}) });
+if (!res.ok){
+let detail = "";
+try { detail = (await res.json()).message || ""; } catch(e) {}
+throw new Error("Supabase trả lỗi " + res.status + (detail ? ": " + detail : ""));
+}
+const txt = await res.text();
+return txt ? JSON.parse(txt) : null;
 }
 const SESSION_KEY = "wwh_admin_session";
 function saveSession(data){
-  session = { access_token: data.access_token,
-    refresh_token: data.refresh_token || null,
-    expires_at: Date.now() + Number(data.expires_in || 3600) * 1000 };
-  localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+session = { access_token: data.access_token,
+refresh_token: data.refresh_token || null,
+expires_at: Date.now() + Number(data.expires_in || 3600) * 1000 };
+localStorage.setItem(SESSION_KEY, JSON.stringify(session));
 }
 function clearSession(){
-  session = null; currentUser = null; isAdmin = false;
-  localStorage.removeItem(SESSION_KEY);
+session = null; currentUser = null; isAdmin = false;
+localStorage.removeItem(SESSION_KEY);
 }
 function restoreSession(){
-  try {
-    const saved = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
-    if (saved && saved.access_token) session = saved;
-    else localStorage.removeItem(SESSION_KEY);
-  } catch(e) { localStorage.removeItem(SESSION_KEY); }
+try {
+const saved = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+if (saved && saved.access_token) session = saved;
+else localStorage.removeItem(SESSION_KEY);
+} catch(e) { localStorage.removeItem(SESSION_KEY); }
 }
 async function authRequest(path, body){
-  const res = await fetch(SUPABASE_URL + "/auth/v1/" + path, {
-    method: "POST",
-    headers: { "apikey": PUBLISHABLE_KEY, "Content-Type": "application/json" },
-    body: JSON.stringify(body)
-  });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok){
-    const msg = data.error_description || data.msg || data.message || ("lỗi " + res.status);
-    throw new Error(msg);
-  }
-  return data;
+const res = await fetch(SUPABASE_URL + "/auth/v1/" + path, {
+method: "POST",
+headers: { "apikey": PUBLISHABLE_KEY, "Content-Type": "application/json" },
+body: JSON.stringify(body)
+});
+const data = await res.json().catch(() => ({}));
+if (!res.ok){
+const msg = data.error_description || data.msg || data.message || ("lỗi " + res.status);
+throw new Error(msg);
+}
+return data;
 }
 async function ensureFreshSession(){
-  if (!session || session.expires_at > Date.now() + 30000) return;
-  if (!session.refresh_token){ clearSession(); return; }
-  try {
-    const data = await authRequest("token?grant_type=refresh_token",
-      { refresh_token: session.refresh_token });
-    saveSession(data);
-  } catch(e) { clearSession(); }
+if (!session || session.expires_at > Date.now() + 30000) return;
+if (!session.refresh_token){ clearSession(); return; }
+try {
+const data = await authRequest("token?grant_type=refresh_token",
+{ refresh_token: session.refresh_token });
+saveSession(data);
+} catch(e) { clearSession(); }
 }
 function authErrorVi(e){
-  const m = (e && e.message) || "";
-  if (/invalid login credentials/i.test(m)) return "Email hoặc mật khẩu chưa đúng.";
-  if (/already registered|already exists/i.test(m)) return "Email này đã có tài khoản, hãy đăng nhập.";
-  if (/password/i.test(m) && /least|short|weak/i.test(m)) return "Mật khẩu quá ngắn, hãy đặt mật khẩu dài hơn.";
-  if (/email not confirmed/i.test(m)) return "Email chưa được xác nhận. Hãy kiểm tra hộp thư để xác nhận rồi đăng nhập lại.";
-  return m || "Không thực hiện được, thử lại sau.";
+const m = (e && e.message) || "";
+if (/invalid login credentials/i.test(m)) return "Email hoặc mật khẩu chưa đúng.";
+if (/already registered|already exists/i.test(m)) return "Email này đã có tài khoản, hãy đăng nhập.";
+if (/password/i.test(m) && /least|short|weak/i.test(m)) return "Mật khẩu quá ngắn, hãy đặt mật khẩu dài hơn.";
+if (/email not confirmed/i.test(m)) return "Email chưa được xác nhận. Hãy kiểm tra hộp thư để xác nhận rồi đăng nhập lại.";
+return m || "Không thực hiện được, thử lại sau.";
 }
 async function adminSignIn(email, password){
-  const data = await authRequest("token?grant_type=password", { email, password });
-  saveSession(data);
-  await loadAll();
-  toast(isAdmin ? "Đã đăng nhập quản trị." : "Tài khoản này không có quyền quản trị.");
+const data = await authRequest("token?grant_type=password", { email, password });
+saveSession(data);
+await loadAll();
+toast(isAdmin ? "Đã đăng nhập quản trị." : "Tài khoản này không có quyền quản trị.");
 }
 async function adminSignUp(email, password){
-  const data = await authRequest("signup", { email, password });
-  if (data.access_token){
-    saveSession(data);
-    await loadAll();
-    toast(isAdmin ? "Đã tạo tài khoản và đăng nhập quản trị."
-      : "Đã tạo tài khoản. Tài khoản này không có quyền quản trị.");
-  } else {
-    toast("Đã đăng ký. Hãy kiểm tra email để xác nhận tài khoản, rồi đăng nhập.");
-  }
+const data = await authRequest("signup", { email, password });
+if (data.access_token){
+saveSession(data);
+await loadAll();
+toast(isAdmin ? "Đã tạo tài khoản và đăng nhập quản trị."
+: "Đã tạo tài khoản. Tài khoản này không có quyền quản trị.");
+} else {
+toast("Đã đăng ký. Hãy kiểm tra email để xác nhận tài khoản, rồi đăng nhập.");
+}
 }
 async function adminSignOut(){
-  try { await fetch(SUPABASE_URL + "/auth/v1/logout", { method: "POST", headers: authHeaders() }); } catch(e) {}
-  clearSession();
-  await loadAll();
-  toast("Đã đăng xuất quản trị.");
+try { await fetch(SUPABASE_URL + "/auth/v1/logout", { method: "POST", headers: authHeaders() }); } catch(e) {}
+clearSession();
+await loadAll();
+toast("Đã đăng xuất quản trị.");
 }
 async function loadIdentity(){
-  currentUser = null; isAdmin = false;
-  if (!session) return;
-  const res = await fetch(SUPABASE_URL + "/auth/v1/user", { headers: authHeaders() });
-  if (!res.ok){ clearSession(); return; }
-  currentUser = await res.json();
-  isAdmin = await api("rpc/is_admin", { method: "POST", body: "{}" }) === true;
+currentUser = null; isAdmin = false;
+if (!session) return;
+const res = await fetch(SUPABASE_URL + "/auth/v1/user", { headers: authHeaders() });
+if (!res.ok){ clearSession(); return; }
+currentUser = await res.json();
+isAdmin = await api("rpc/is_admin", { method: "POST", body: "{}" }) === true;
 }
 async function loadAll(){
-  restoreSession();
-  await ensureFreshSession();
-  const locs = await api("locations?slug=eq.quang-ngai&select=*");
-  if (!locs || !locs.length) throw new Error("Không tìm thấy địa phương quang-ngai");
-  DB.location = locs[0];
-  const id = DB.location.id;
-  DB.facts = await api("facts?location_id=eq." + id + "&status=eq.approved&select=*&order=section.asc,created_at.asc");
-  DB.feedback = await api("feedback?select=*&order=created_at.asc");
-  const profs = await api("profiles?location_id=eq." + id + "&select=*&order=version.desc&limit=1");
-  DB.profile = profs && profs.length ? profs[0] : null;
-  DB.sources = await api("sources?select=*&order=retrieved_at.asc");
-  await loadIdentity();
-  DB.queue = isAdmin
-    ? await api("facts?location_id=eq." + id + "&status=in.(draft,pending_review)&select=*&order=created_at.asc")
-    : [];
-  render();
+restoreSession();
+await ensureFreshSession();
+const FACT_COLS = "id,section,indicator,value_text,value_numeric,unit,period_label,level,status,source_id,is_p1_locked,created_at";
+const [locs, feedback, sources] = await Promise.all([
+api("locations?slug=eq.quang-ngai&select=id"),
+api("feedback?select=id,fact_id,reader_name,category,content,status,created_at&order=created_at.asc"),
+api("sources?select=id,title,publisher,url&order=retrieved_at.asc")
+]);
+if (!locs || !locs.length) throw new Error("Không tìm thấy địa phương quang-ngai");
+DB.location = locs[0];
+DB.feedback = feedback;
+DB.sources = sources;
+const id = DB.location.id;
+const [facts, profs] = await Promise.all([
+api("facts?location_id=eq." + id + "&status=eq.approved&select=" + FACT_COLS + "&order=section.asc,created_at.asc"),
+api("profiles?location_id=eq." + id + "&select=title,five_things_to_remember,updated_at&order=version.desc&limit=1")
+]);
+DB.facts = facts;
+DB.profile = profs && profs.length ? profs[0] : null;
+await loadIdentity();
+DB.queue = isAdmin
+? await api("facts?location_id=eq." + id + "&status=in.(draft,pending_review)&select=" + FACT_COLS + "&order=created_at.asc")
+: [];
+render();
 }
 function sourceName(id){ const s = DB.sources.find(x => x.id === id); return s ? s.title : ""; }
 function factBy(ind){ return DB.facts.find(f => f.indicator === ind); }
 function feedbackFor(factId){ return DB.feedback.filter(x => x.fact_id === factId); }
 function fmtNum(v, unit){
-  if (v === null || v === undefined) return "—";
-  return Number(v).toLocaleString("vi-VN", { maximumFractionDigits: 2 }) + (unit ? " " + unit : "");
+if (v === null || v === undefined) return "—";
+return Number(v).toLocaleString("vi-VN", { maximumFractionDigits: 2 }) + (unit ? " " + unit : "");
 }
 function renderStats(){
-  const area = factBy("area_km2"), pop = factBy("population"), grdp = factBy("grdp_growth_2025"), units = factBy("commune_level_units");
-  const nums = document.querySelectorAll("#statsBar .num");
-  if (area) nums[0].textContent = fmtNum(area.value_numeric, "km²");
-  if (pop) nums[1].textContent = fmtNum(pop.value_numeric, "người");
-  if (grdp) nums[2].textContent = fmtNum(grdp.value_numeric, "%");
-  if (units) nums[3].textContent = fmtNum(units.value_numeric, "đơn vị");
+const area = factBy("area_km2"), pop = factBy("population"), grdp = factBy("grdp_growth_2025"), units = factBy("commune_level_units");
+const nums = document.querySelectorAll("#statsBar .num");
+if (area) nums[0].textContent = fmtNum(area.value_numeric, "km²");
+if (pop) nums[1].textContent = fmtNum(pop.value_numeric, "người");
+if (grdp) nums[2].textContent = fmtNum(grdp.value_numeric, "%");
+if (units) nums[3].textContent = fmtNum(units.value_numeric, "đơn vị");
 }
 function factVisible(f){
-  if (filterMode === "all") return true;
-  if (filterMode === "p1") return f.level === "P1";
-  if (filterMode === "p1p2") return f.level === "P1" || f.level === "P2";
-  if (filterMode === "p2") return f.level === "P2";
-  if (filterMode === "p3") return f.level === "P3";
-  return true;
+if (filterMode === "all") return true;
+if (filterMode === "p1") return f.level === "P1";
+if (filterMode === "p1p2") return f.level === "P1" || f.level === "P2";
+if (filterMode === "p2") return f.level === "P2";
+if (filterMode === "p3") return f.level === "P3";
+return true;
 }
 function feedbackHtml(f){
-  const items = feedbackFor(f.id);
-  let html = '<details class="feedback"><summary>Phản hồi từ người đọc (' + items.length + ')</summary>';
-  if (items.length){
-    html += '<ul class="feedback-list">' + items.map(x =>
-      '<li><div>' + esc(x.content) + '</div><div class="feedback-meta">'
-      + esc(x.reader_name) + ' · ' + esc(FEEDBACK_CATEGORIES[x.category] || x.category)
-      + ' · ' + esc(new Date(x.created_at).toLocaleString("vi-VN"))
-      + (isAdmin ? ' · ' + esc(FEEDBACK_STATUS[x.status] || x.status) : '')
-      + '</div></li>').join("") + '</ul>';
-  } else {
-    html += '<div class="feedback-meta" style="margin-top:8px">Chưa có phản hồi.</div>';
-  }
-  html += '<form class="feedback-form" data-feedback-form="' + f.id + '">'
-    + '<input name="reader_name" maxlength="80" required placeholder="Tên của bạn" aria-label="Tên của bạn">'
-    + '<select name="category" aria-label="Loại phản hồi">'
-    + Object.entries(FEEDBACK_CATEGORIES).map(([v,label]) => '<option value="' + v + '">' + esc(label) + '</option>').join("")
-    + '</select>'
-    + '<textarea name="content" maxlength="2000" required placeholder="Nội dung phản hồi" aria-label="Nội dung phản hồi"></textarea>'
-    + '<button class="smallbtn primary" type="submit">Gửi phản hồi</button></form></details>';
-  return html;
+const items = feedbackFor(f.id);
+let html = '<details class="feedback"><summary>Phản hồi từ người đọc (' + items.length + ')</summary>';
+if (items.length){
+html += '<ul class="feedback-list">' + items.map(x =>
+'<li><div>' + esc(x.content) + '</div><div class="feedback-meta">'
++ esc(x.reader_name) + ' · ' + esc(FEEDBACK_CATEGORIES[x.category] || x.category)
++ ' · ' + esc(new Date(x.created_at).toLocaleString("vi-VN"))
++ (isAdmin ? ' · ' + esc(FEEDBACK_STATUS[x.status] || x.status) : '')
++ '</div></li>').join("") + '</ul>';
+} else {
+html += '<div class="feedback-meta" style="margin-top:8px">Chưa có phản hồi.</div>';
+}
+html += '<form class="feedback-form" data-feedback-form="' + f.id + '">'
++ '<input name="reader_name" maxlength="80" required placeholder="Tên của bạn" aria-label="Tên của bạn">'
++ '<select name="category" aria-label="Loại phản hồi">'
++ Object.entries(FEEDBACK_CATEGORIES).map(([v,label]) => '<option value="' + v + '">' + esc(label) + '</option>').join("")
++ '</select>'
++ '<textarea name="content" maxlength="2000" required placeholder="Nội dung phản hồi" aria-label="Nội dung phản hồi"></textarea>'
++ '<button class="smallbtn primary" type="submit">Gửi phản hồi</button></form></details>';
+return html;
 }
 function adminMode(){ return new URLSearchParams(location.search).has("admin"); }
 const FACT_STATUS = { approved: "Đã công khai", draft: "Bản nháp", pending_review: "Chờ duyệt", rejected: "Đã từ chối" };
 function adminEditHtml(f){
-  if (!isAdmin) return "";
-  const locked = f.is_p1_locked === true;
-  const num = (f.value_numeric === null || f.value_numeric === undefined) ? "" : f.value_numeric;
-  return (locked ? '<div class="adminnote">P1 do chủ sở hữu duyệt — chỉ tài khoản quản trị sửa được thông tin này.</div>' : "")
-    + '<button class="smallbtn editbtn" type="button" data-edit-fact="' + f.id + '">Sửa</button>'
-    + '<form class="editform" id="editform-' + f.id + '" data-edit-form="' + f.id + '" hidden>'
-    + '<label>Nội dung thông tin<textarea name="value_text" rows="3">' + esc(f.value_text || "") + '</textarea></label>'
-    + '<div class="row"><label>Giá trị số<input name="value_numeric" type="number" step="any" value="' + esc(num) + '"></label>'
-    + '<label>Đơn vị<input name="unit" value="' + esc(f.unit || "") + '"></label></div>'
-    + '<div class="row"><label>Kỳ / giai đoạn<input name="period_label" required value="' + esc(f.period_label || "") + '"></label>'
-    + '<label>Mức xác minh<select name="level">'
-    + (locked
-        ? '<option value="P1" selected>P1 – Chủ sở hữu duyệt (cố định)</option>'
-        : '<option value="P2"' + (f.level === "P2" ? " selected" : "") + '>P2 – Đã xác minh</option>'
-          + '<option value="P3"' + (f.level === "P3" ? " selected" : "") + '>P3 – Chưa đủ chứng cứ</option>')
-    + '</select></label></div>'
-    + '<label>Trạng thái<select name="status">'
-    + Object.entries(FACT_STATUS).map(([v,label]) =>
-        '<option value="' + v + '"' + (f.status === v ? " selected" : "") + '>' + esc(label) + '</option>').join("")
-    + '</select></label>'
-    + '<div class="adminnote">Đổi trạng thái khỏi "Đã công khai" sẽ ẩn thông tin khỏi trang người đọc.</div>'
-    + '<div class="adminactions"><button class="smallbtn primary" type="submit">Lưu thay đổi</button>'
-    + '<button class="smallbtn" type="button" data-edit-cancel="' + f.id + '">Hủy</button></div></form>';
+if (!isAdmin) return "";
+const locked = f.is_p1_locked === true;
+const num = (f.value_numeric === null || f.value_numeric === undefined) ? "" : f.value_numeric;
+return (locked ? '<div class="adminnote">P1 do chủ sở hữu duyệt — chỉ tài khoản quản trị sửa được thông tin này.</div>' : "")
++ '<button class="smallbtn editbtn" type="button" data-edit-fact="' + f.id + '">Sửa</button>'
++ '<form class="editform" id="editform-' + f.id + '" data-edit-form="' + f.id + '" hidden>'
++ '<label>Nội dung thông tin<textarea name="value_text" rows="3">' + esc(f.value_text || "") + '</textarea></label>'
++ '<div class="row"><label>Giá trị số<input name="value_numeric" type="number" step="any" value="' + esc(num) + '"></label>'
++ '<label>Đơn vị<input name="unit" value="' + esc(f.unit || "") + '"></label></div>'
++ '<div class="row"><label>Kỳ / giai đoạn<input name="period_label" required value="' + esc(f.period_label || "") + '"></label>'
++ '<label>Mức xác minh<select name="level">'
++ (locked
+? '<option value="P1" selected>P1 – Chủ sở hữu duyệt (cố định)</option>'
+: '<option value="P2"' + (f.level === "P2" ? " selected" : "") + '>P2 – Đã xác minh</option>'
++ '<option value="P3"' + (f.level === "P3" ? " selected" : "") + '>P3 – Chưa đủ chứng cứ</option>')
++ '</select></label></div>'
++ '<label>Trạng thái<select name="status">'
++ Object.entries(FACT_STATUS).map(([v,label]) =>
+'<option value="' + v + '"' + (f.status === v ? " selected" : "") + '>' + esc(label) + '</option>').join("")
++ '</select></label>'
++ '<div class="adminnote">Đổi trạng thái khỏi "Đã công khai" sẽ ẩn thông tin khỏi trang người đọc.</div>'
++ '<div class="adminactions"><button class="smallbtn primary" type="submit">Lưu thay đổi</button>'
++ '<button class="smallbtn" type="button" data-edit-cancel="' + f.id + '">Hủy</button></div></form>';
 }
 function adminHtml(){
-  if (!session){
-    if (!adminMode()) return "";
-    return '<section class="blk adminbox" id="quan-tri"><h2><span class="no">§</span> Quản trị</h2>'
-      + '<div class="secsub">Đăng nhập bằng email và mật khẩu quản trị. Lần đầu chưa có tài khoản thì bấm "Đăng ký tài khoản quản trị".</div>'
-      + '<form class="adminlogin" id="adminLoginForm">'
-      + '<input name="email" type="email" required autocomplete="username" placeholder="Email quản trị" aria-label="Email quản trị">'
-      + '<input name="password" type="password" required autocomplete="current-password" placeholder="Mật khẩu" aria-label="Mật khẩu">'
-      + '<button class="smallbtn primary" type="submit" data-auth-action="signin">Đăng nhập</button>'
-      + '<button class="smallbtn" type="submit" data-auth-action="signup">Đăng ký tài khoản quản trị</button>'
-      + '</form>'
-      + '<div class="adminnote">Chỉ tài khoản được cấp quyền quản trị mới duyệt được thông tin và xử lý phản hồi.</div></section>';
-  }
-  if (!isAdmin){
-    return '<section class="blk adminbox" id="quan-tri"><h2><span class="no">§</span> Quản trị</h2>'
-      + '<div class="adminwarn">Tài khoản này không có quyền quản trị'
-      + (currentUser && currentUser.email ? ' (' + esc(currentUser.email) + ')' : '')
-      + '. Hãy đăng xuất và đăng nhập bằng email quản trị.</div></section>';
-  }
-  let html = '<section class="blk adminbox" id="quan-tri"><h2><span class="no">§</span> Quản trị</h2>'
-    + '<div class="secsub">Thông tin mới do AI thu thập nằm ở hàng đợi này; duyệt xong mới hiện với người đọc.</div>'
-    + '<h3>Thông tin chờ duyệt (' + DB.queue.length + ')</h3>';
-  if (!DB.queue.length) html += '<p class="secsub">Không có thông tin chờ duyệt.</p>';
-  for (const f of DB.queue){
-    html += '<div class="queueitem"><span class="badge ' + f.level.toLowerCase() + '">' + f.level + '</span>'
-      + '<span class="facttext">' + esc(f.value_text) + '</span>'
-      + '<div class="factmeta">Phần 0' + f.section + ' · ' + esc(f.period_label || "")
-      + (f.source_id ? ' · Nguồn: ' + esc(sourceName(f.source_id)) : '') + '</div>'
-      + '<div class="adminactions"><label>Mức khi duyệt <select id="level-' + f.id + '">'
-      + '<option value="P2"' + (f.level === "P2" ? " selected" : "") + '>P2 – Đã xác minh</option>'
-      + '<option value="P3"' + (f.level === "P3" ? " selected" : "") + '>P3 – Chưa đủ chứng cứ</option></select></label>'
-      + '<button class="smallbtn primary" data-approve="' + f.id + '">Duyệt</button>'
-      + '<button class="smallbtn danger" data-reject="' + f.id + '">Từ chối</button></div>'
-      + adminEditHtml(f) + '</div>';
-  }
-  const recent = [...DB.feedback].reverse();
-  html += '<h3 style="margin-top:22px">Phản hồi từ người đọc (' + recent.length + ')</h3>';
-  if (!recent.length) html += '<p class="secsub">Chưa có phản hồi.</p>';
-  for (const x of recent){
-    const fact = DB.facts.find(f => f.id === x.fact_id);
-    html += '<div class="queueitem"><div>' + esc(x.content) + '</div>'
-      + '<div class="feedback-meta">' + esc(x.reader_name) + ' · '
-      + esc(FEEDBACK_CATEGORIES[x.category] || x.category) + ' · '
-      + esc(new Date(x.created_at).toLocaleString("vi-VN"))
-      + (fact ? ' · Về thông tin: ' + esc(fact.value_text) : '') + '</div>'
-      + '<div class="adminactions"><select id="feedback-status-' + x.id + '">'
-      + Object.entries(FEEDBACK_STATUS).map(([v,label]) =>
-          '<option value="' + v + '"' + (x.status === v ? " selected" : "") + '>' + esc(label) + '</option>').join("")
-      + '</select><button class="smallbtn" data-feedback-save="' + x.id + '">Lưu trạng thái</button>'
-      + '<button class="smallbtn danger" data-feedback-delete="' + x.id + '">Xóa phản hồi</button></div></div>';
-  }
-  return html + '</section>';
+if (!session){
+if (!adminMode()) return "";
+return '<section class="blk adminbox" id="quan-tri"><h2><span class="no">§</span> Quản trị</h2>'
++ '<div class="secsub">Đăng nhập bằng email và mật khẩu quản trị. Lần đầu chưa có tài khoản thì bấm "Đăng ký tài khoản quản trị".</div>'
++ '<form class="adminlogin" id="adminLoginForm">'
++ '<input name="email" type="email" required autocomplete="username" placeholder="Email quản trị" aria-label="Email quản trị">'
++ '<input name="password" type="password" required autocomplete="current-password" placeholder="Mật khẩu" aria-label="Mật khẩu">'
++ '<button class="smallbtn primary" type="submit" data-auth-action="signin">Đăng nhập</button>'
++ '<button class="smallbtn" type="submit" data-auth-action="signup">Đăng ký tài khoản quản trị</button>'
++ '</form>'
++ '<div class="adminnote">Chỉ tài khoản được cấp quyền quản trị mới duyệt được thông tin và xử lý phản hồi.</div></section>';
+}
+if (!isAdmin){
+return '<section class="blk adminbox" id="quan-tri"><h2><span class="no">§</span> Quản trị</h2>'
++ '<div class="adminwarn">Tài khoản này không có quyền quản trị'
++ (currentUser && currentUser.email ? ' (' + esc(currentUser.email) + ')' : '')
++ '. Hãy đăng xuất và đăng nhập bằng email quản trị.</div></section>';
+}
+let html = '<section class="blk adminbox" id="quan-tri"><h2><span class="no">§</span> Quản trị</h2>'
++ '<div class="secsub">Thông tin mới do AI thu thập nằm ở hàng đợi này; duyệt xong mới hiện với người đọc.</div>'
++ '<h3>Thông tin chờ duyệt (' + DB.queue.length + ')</h3>';
+if (!DB.queue.length) html += '<p class="secsub">Không có thông tin chờ duyệt.</p>';
+for (const f of DB.queue){
+html += '<div class="queueitem"><span class="badge ' + f.level.toLowerCase() + '">' + f.level + '</span>'
++ '<span class="facttext">' + esc(f.value_text) + '</span>'
++ '<div class="factmeta">Phần 0' + f.section + ' · ' + esc(f.period_label || "")
++ (f.source_id ? ' · Nguồn: ' + esc(sourceName(f.source_id)) : '') + '</div>'
++ '<div class="adminactions"><label>Mức khi duyệt <select id="level-' + f.id + '">'
++ '<option value="P2"' + (f.level === "P2" ? " selected" : "") + '>P2 – Đã xác minh</option>'
++ '<option value="P3"' + (f.level === "P3" ? " selected" : "") + '>P3 – Chưa đủ chứng cứ</option></select></label>'
++ '<button class="smallbtn primary" data-approve="' + f.id + '">Duyệt</button>'
++ '<button class="smallbtn danger" data-reject="' + f.id + '">Từ chối</button></div>'
++ adminEditHtml(f) + '</div>';
+}
+const recent = [...DB.feedback].reverse();
+html += '<h3 style="margin-top:22px">Phản hồi từ người đọc (' + recent.length + ')</h3>';
+if (!recent.length) html += '<p class="secsub">Chưa có phản hồi.</p>';
+for (const x of recent){
+const fact = DB.facts.find(f => f.id === x.fact_id);
+html += '<div class="queueitem"><div>' + esc(x.content) + '</div>'
++ '<div class="feedback-meta">' + esc(x.reader_name) + ' · '
++ esc(FEEDBACK_CATEGORIES[x.category] || x.category) + ' · '
++ esc(new Date(x.created_at).toLocaleString("vi-VN"))
++ (fact ? ' · Về thông tin: ' + esc(fact.value_text) : '') + '</div>'
++ '<div class="adminactions"><select id="feedback-status-' + x.id + '">'
++ Object.entries(FEEDBACK_STATUS).map(([v,label]) =>
+'<option value="' + v + '"' + (x.status === v ? " selected" : "") + '>' + esc(label) + '</option>').join("")
++ '</select><button class="smallbtn" data-feedback-save="' + x.id + '">Lưu trạng thái</button>'
++ '<button class="smallbtn danger" data-feedback-delete="' + x.id + '">Xóa phản hồi</button></div></div>';
+}
+return html + '</section>';
 }
 function render(){
-  renderStats();
-  const chip = $("#connChip");
-  chip.textContent = "Đã kết nối Supabase · " + new Date().toLocaleTimeString("vi-VN");
-  chip.classList.add("ok"); chip.classList.remove("err");
-  const c = { P1: 0, P2: 0, P3: 0 };
-  DB.facts.forEach(f => c[f.level]++);
-  $("#countChip").textContent = DB.facts.length + " thông tin · " + c.P1 + " P1 · " + c.P2 + " P2 · " + c.P3 + " P3";
-  const adminBtn = $("#adminBtn");
-  adminBtn.hidden = !(session || adminMode());
-  adminBtn.textContent = session ? (isAdmin ? "Quản trị · Đăng xuất" : "Đăng xuất") : "Quản trị";
-  let html = adminHtml();
-  html += '<section class="blk"><h2>' + esc(DB.profile ? DB.profile.title : "Quảng Ngãi có gì?") + '</h2>';
-  html += '<div class="secsub">Tỉnh Quảng Ngãi · Địa giới hành chính từ 01/7/2025 (sáp nhập Kon Tum và Quảng Ngãi cũ theo Nghị quyết 202/2025/QH15)</div>';
-  html += '<div class="filters" id="filters">'
-    + '<button data-f="all">Tất cả</button>'
-    + '<button data-f="p1">Chỉ P1 chủ sở hữu duyệt</button>'
-    + '<button data-f="p1p2">P1 + P2 đã xác minh</button>'
-    + '<button data-f="p2">Chỉ P2</button>'
-    + '<button data-f="p3">Chỉ P3</button></div></section>';
-  html += '<nav class="sections"><div class="wrap" style="padding-left:0;padding-right:0">'
-    + SECTIONS.map(s => '<a href="#phan-' + s.n + '">0' + s.n + ' · ' + esc(s.name) + '</a>').join("")
-    + '<a href="#dieu-can-nho">5 điều cần nhớ</a><a href="#nguon">Nguồn dữ liệu</a></div></nav>';
-  for (const sec of SECTIONS){
-    const items = DB.facts.filter(f => f.section === sec.n && factVisible(f));
-    html += '<section class="blk" id="phan-' + sec.n + '"><h2><span class="no">0' + sec.n + '</span> ' + esc(sec.name) + '</h2><ul class="facts">';
-    if (!items.length) html += '<li class="fact"><span class="facttext" style="color:var(--muted)">Chưa có thông tin ở mức lọc này.</span></li>';
-    for (const f of items){
-      const locked = f.is_p1_locked === true;
-      html += '<li class="fact' + (locked ? " locked" : "") + '">'
-        + '<span class="badge ' + f.level.toLowerCase() + '">' + f.level + '</span>'
-        + (locked ? '<span class="locktag">ĐÃ KHÓA P1</span>' : "")
-        + '<span class="facttext">' + esc(f.value_text) + '</span>'
-        + '<div class="factmeta">' + esc(f.period_label || "") + (f.source_id ? ' · Nguồn: ' + esc(sourceName(f.source_id)) : '') + '</div>'
-        + adminEditHtml(f)
-        + feedbackHtml(f)
-        + '</li>';
-    }
-    html += '</ul></section>';
-    if (sec.n === 1){
-      html += '<section class="blk"><h2><span class="no">◆</span> Quảng Ngãi qua hình ảnh</h2><div class="gallery">'
-        + '<figure><img src="assets/ly-son.jpg" alt="Đảo Lý Sơn"><figcaption>Đặc khu Lý Sơn — đảo tiền tiêu trên Biển Đông<span>Nguồn ảnh: nguoinoitieng.net</span></figcaption></figure>'
-        + '<figure><img src="assets/dung-quat.jpg" alt="Khu kinh tế Dung Quất"><figcaption>Khu kinh tế Dung Quất — hạt nhân công nghiệp của tỉnh<span>Nguồn ảnh: Báo Lâm Đồng</span></figcaption></figure>'
-        + '<figure><img src="assets/mang-den.jpg" alt="Rừng thông Măng Đen"><figcaption>Rừng thông Măng Đen — cao nguyên phía tây của tỉnh mới<span>Nguồn ảnh: 190booking.com</span></figcaption></figure>'
-        + '</div></section>';
-    }
-  }
-  if (DB.profile && Array.isArray(DB.profile.five_things_to_remember) && DB.profile.five_things_to_remember.length){
-    html += '<section class="blk" id="dieu-can-nho"><h2><span class="no">★</span> 5 điều cần nhớ</h2><ol class="remember">'
-      + DB.profile.five_things_to_remember.map(x => '<li>' + esc(x) + '</li>').join("") + '</ol></section>';
-  }
-  if (DB.sources.length){
-    html += '<section class="blk" id="nguon"><h2><span class="no">§</span> Nguồn dữ liệu</h2><ul class="sources">'
-      + DB.sources.map(s => '<li><strong>' + esc(s.title) + '</strong>' + (s.publisher ? ' — ' + esc(s.publisher) : '') + (s.url ? ' · <a href="' + esc(s.url) + '" target="_blank" rel="noopener">Xem nguồn</a>' : '') + '</li>').join("")
-      + '</ul><div class="secsub">Cập nhật gần nhất: ' + esc(DB.profile ? new Date(DB.profile.updated_at).toLocaleString("vi-VN") : "") + '</div></section>';
-  }
-  $("#profileRoot").innerHTML = html;
-  document.querySelectorAll("#filters button").forEach(b => {
-    if (b.dataset.f === filterMode) b.classList.add("active");
-    b.addEventListener("click", () => { filterMode = b.dataset.f; render(); });
-  });
-  const loginForm = $("#adminLoginForm");
-  if (loginForm) loginForm.addEventListener("submit", async ev => {
-    ev.preventDefault();
-    const data = new FormData(loginForm);
-    const email = String(data.get("email") || "").trim();
-    const password = String(data.get("password") || "");
-    const action = ev.submitter && ev.submitter.dataset ? ev.submitter.dataset.authAction : "signin";
-    if (!email || !password){ toast("Vui lòng nhập email và mật khẩu."); return; }
-    try {
-      if (action === "signup") await adminSignUp(email, password);
-      else await adminSignIn(email, password);
-    } catch(e) { toast(authErrorVi(e)); }
-  });
-  document.querySelectorAll("[data-feedback-form]").forEach(form =>
-    form.addEventListener("submit", ev => submitFeedback(ev, form)));
-  document.querySelectorAll("[data-approve]").forEach(b =>
-    b.addEventListener("click", () => reviewFact(b.dataset.approve, "approved")));
-  document.querySelectorAll("[data-reject]").forEach(b =>
-    b.addEventListener("click", () => reviewFact(b.dataset.reject, "rejected")));
-  document.querySelectorAll("[data-feedback-save]").forEach(b =>
-    b.addEventListener("click", () => saveFeedbackStatus(b.dataset.feedbackSave)));
-  document.querySelectorAll("[data-feedback-delete]").forEach(b =>
-    b.addEventListener("click", () => deleteFeedback(b.dataset.feedbackDelete)));
-  document.querySelectorAll("[data-edit-fact]").forEach(b =>
-    b.addEventListener("click", () => {
-      const form = document.getElementById("editform-" + b.dataset.editFact);
-      if (form) form.hidden = !form.hidden;
-    }));
-  document.querySelectorAll("[data-edit-cancel]").forEach(b =>
-    b.addEventListener("click", () => {
-      const form = document.getElementById("editform-" + b.dataset.editCancel);
-      if (form) form.hidden = true;
-    }));
-  document.querySelectorAll("[data-edit-form]").forEach(form =>
-    form.addEventListener("submit", ev => saveFactEdit(ev, form)));
+renderStats();
+const chip = $("#connChip");
+chip.textContent = "Đã kết nối Supabase · " + new Date().toLocaleTimeString("vi-VN");
+chip.classList.add("ok"); chip.classList.remove("err");
+const c = { P1: 0, P2: 0, P3: 0 };
+DB.facts.forEach(f => c[f.level]++);
+$("#countChip").textContent = DB.facts.length + " thông tin · " + c.P1 + " P1 · " + c.P2 + " P2 · " + c.P3 + " P3";
+const adminBtn = $("#adminBtn");
+adminBtn.hidden = !(session || adminMode());
+adminBtn.textContent = session ? (isAdmin ? "Quản trị · Đăng xuất" : "Đăng xuất") : "Quản trị";
+let html = adminHtml();
+html += '<section class="blk"><h2>' + esc(DB.profile ? DB.profile.title : "Quảng Ngãi có gì?") + '</h2>';
+html += '<div class="secsub">Tỉnh Quảng Ngãi · Địa giới hành chính từ 01/7/2025 (sáp nhập Kon Tum và Quảng Ngãi cũ theo Nghị quyết 202/2025/QH15)</div>';
+html += '<div class="filters" id="filters">'
++ '<button data-f="all">Tất cả</button>'
++ '<button data-f="p1">Chỉ P1 chủ sở hữu duyệt</button>'
++ '<button data-f="p1p2">P1 + P2 đã xác minh</button>'
++ '<button data-f="p2">Chỉ P2</button>'
++ '<button data-f="p3">Chỉ P3</button></div></section>';
+html += '<nav class="sections"><div class="wrap" style="padding-left:0;padding-right:0">'
++ SECTIONS.map(s => '<a href="#phan-' + s.n + '">0' + s.n + ' · ' + esc(s.name) + '</a>').join("")
++ '<a href="#dieu-can-nho">5 điều cần nhớ</a><a href="#nguon">Nguồn dữ liệu</a></div></nav>';
+for (const sec of SECTIONS){
+const items = DB.facts.filter(f => f.section === sec.n && factVisible(f));
+html += '<section class="blk" id="phan-' + sec.n + '"><h2><span class="no">0' + sec.n + '</span> ' + esc(sec.name) + '</h2><ul class="facts">';
+if (!items.length) html += '<li class="fact"><span class="facttext" style="color:var(--muted)">Chưa có thông tin ở mức lọc này.</span></li>';
+for (const f of items){
+const locked = f.is_p1_locked === true;
+html += '<li class="fact' + (locked ? " locked" : "") + '">'
++ '<span class="badge ' + f.level.toLowerCase() + '">' + f.level + '</span>'
++ (locked ? '<span class="locktag">ĐÃ KHÓA P1</span>' : "")
++ '<span class="facttext">' + esc(f.value_text) + '</span>'
++ '<div class="factmeta">' + esc(f.period_label || "") + (f.source_id ? ' · Nguồn: ' + esc(sourceName(f.source_id)) : '') + '</div>'
++ adminEditHtml(f)
++ feedbackHtml(f)
++ '</li>';
+}
+html += '</ul></section>';
+if (sec.n === 1){
+html += '<section class="blk"><h2><span class="no">◆</span> Quảng Ngãi qua hình ảnh</h2><div class="gallery">'
++ '<figure><img src="assets/ly-son.webp" alt="Đảo Lý Sơn" width="768" height="389" loading="lazy" decoding="async"><figcaption>Đặc khu Lý Sơn — đảo tiền tiêu trên Biển Đông<span>Nguồn ảnh: nguoinoitieng.net</span></figcaption></figure>'
++ '<figure><img src="assets/dung-quat.webp" alt="Khu kinh tế Dung Quất" width="720" height="439" loading="lazy" decoding="async"><figcaption>Khu kinh tế Dung Quất — hạt nhân công nghiệp của tỉnh<span>Nguồn ảnh: Báo Lâm Đồng</span></figcaption></figure>'
++ '<figure><img src="assets/mang-den.webp" alt="Rừng thông Măng Đen" width="720" height="405" loading="lazy" decoding="async"><figcaption>Rừng thông Măng Đen — cao nguyên phía tây của tỉnh mới<span>Nguồn ảnh: 190booking.com</span></figcaption></figure>'
++ '</div></section>';
+}
+}
+if (DB.profile && Array.isArray(DB.profile.five_things_to_remember) && DB.profile.five_things_to_remember.length){
+html += '<section class="blk" id="dieu-can-nho"><h2><span class="no">★</span> 5 điều cần nhớ</h2><ol class="remember">'
++ DB.profile.five_things_to_remember.map(x => '<li>' + esc(x) + '</li>').join("") + '</ol></section>';
+}
+if (DB.sources.length){
+html += '<section class="blk" id="nguon"><h2><span class="no">§</span> Nguồn dữ liệu</h2><ul class="sources">'
++ DB.sources.map(s => '<li><strong>' + esc(s.title) + '</strong>' + (s.publisher ? ' — ' + esc(s.publisher) : '') + (s.url ? ' · <a href="' + esc(s.url) + '" target="_blank" rel="noopener">Xem nguồn</a>' : '') + '</li>').join("")
++ '</ul><div class="secsub">Cập nhật gần nhất: ' + esc(DB.profile ? new Date(DB.profile.updated_at).toLocaleString("vi-VN") : "") + '</div></section>';
+}
+$("#profileRoot").innerHTML = html;
+document.querySelectorAll("#filters button").forEach(b => {
+if (b.dataset.f === filterMode) b.classList.add("active");
+b.addEventListener("click", () => { filterMode = b.dataset.f; render(); });
+});
+const loginForm = $("#adminLoginForm");
+if (loginForm) loginForm.addEventListener("submit", async ev => {
+ev.preventDefault();
+const data = new FormData(loginForm);
+const email = String(data.get("email") || "").trim();
+const password = String(data.get("password") || "");
+const action = ev.submitter && ev.submitter.dataset ? ev.submitter.dataset.authAction : "signin";
+if (!email || !password){ toast("Vui lòng nhập email và mật khẩu."); return; }
+try {
+if (action === "signup") await adminSignUp(email, password);
+else await adminSignIn(email, password);
+} catch(e) { toast(authErrorVi(e)); }
+});
+document.querySelectorAll("[data-feedback-form]").forEach(form =>
+form.addEventListener("submit", ev => submitFeedback(ev, form)));
+document.querySelectorAll("[data-approve]").forEach(b =>
+b.addEventListener("click", () => reviewFact(b.dataset.approve, "approved")));
+document.querySelectorAll("[data-reject]").forEach(b =>
+b.addEventListener("click", () => reviewFact(b.dataset.reject, "rejected")));
+document.querySelectorAll("[data-feedback-save]").forEach(b =>
+b.addEventListener("click", () => saveFeedbackStatus(b.dataset.feedbackSave)));
+document.querySelectorAll("[data-feedback-delete]").forEach(b =>
+b.addEventListener("click", () => deleteFeedback(b.dataset.feedbackDelete)));
+document.querySelectorAll("[data-edit-fact]").forEach(b =>
+b.addEventListener("click", () => {
+const form = document.getElementById("editform-" + b.dataset.editFact);
+if (form) form.hidden = !form.hidden;
+}));
+document.querySelectorAll("[data-edit-cancel]").forEach(b =>
+b.addEventListener("click", () => {
+const form = document.getElementById("editform-" + b.dataset.editCancel);
+if (form) form.hidden = true;
+}));
+document.querySelectorAll("[data-edit-form]").forEach(form =>
+form.addEventListener("submit", ev => saveFactEdit(ev, form)));
 }
 async function submitFeedback(ev, form){
-  ev.preventDefault();
-  const data = new FormData(form);
-  const body = {
-    fact_id: form.dataset.feedbackForm,
-    reader_name: String(data.get("reader_name") || "").trim(),
-    category: String(data.get("category") || "khac"),
-    content: String(data.get("content") || "").trim(),
-    status: "moi"
-  };
-  if (!body.reader_name || !body.content){ toast("Vui lòng nhập tên và nội dung phản hồi."); return; }
-  try {
-    const created = await api("feedback", { method: "POST",
-      headers: { "Prefer": "return=representation" }, body: JSON.stringify(body) });
-    if (created && created.length) DB.feedback.push(created[0]);
-    render();
-    toast("Đã gửi phản hồi.");
-  } catch(e) { toast("Không gửi được phản hồi: " + e.message); }
+ev.preventDefault();
+const data = new FormData(form);
+const body = {
+fact_id: form.dataset.feedbackForm,
+reader_name: String(data.get("reader_name") || "").trim(),
+category: String(data.get("category") || "khac"),
+content: String(data.get("content") || "").trim(),
+status: "moi"
+};
+if (!body.reader_name || !body.content){ toast("Vui lòng nhập tên và nội dung phản hồi."); return; }
+try {
+const created = await api("feedback", { method: "POST",
+headers: { "Prefer": "return=representation" }, body: JSON.stringify(body) });
+if (created && created.length) DB.feedback.push(created[0]);
+render();
+toast("Đã gửi phản hồi.");
+} catch(e) { toast("Không gửi được phản hồi: " + e.message); }
 }
 async function logHistory(entityId, action, oldValue, newValue){
-  const actor = "admin:" + ((currentUser && currentUser.email) || "unknown");
-  await api("update_history", { method: "POST", headers: { "Prefer": "return=minimal" },
-    body: JSON.stringify({ entity_table: "facts", entity_id: entityId, action, actor,
-      old_value: oldValue, new_value: newValue }) });
+const actor = "admin:" + ((currentUser && currentUser.email) || "unknown");
+await api("update_history", { method: "POST", headers: { "Prefer": "return=minimal" },
+body: JSON.stringify({ entity_table: "facts", entity_id: entityId, action, actor,
+old_value: oldValue, new_value: newValue }) });
 }
 async function reviewFact(id, status){
-  const fact = DB.queue.find(f => f.id === id);
-  if (!fact || !isAdmin) return;
-  const level = status === "approved" ? document.getElementById("level-" + id).value : fact.level;
-  try {
-    const updated = await api("facts?id=eq." + id, { method: "PATCH",
-      headers: { "Prefer": "return=representation" },
-      body: JSON.stringify({ status, level }) });
-    if (!updated || !updated.length) throw new Error("Không có quyền quản trị");
-    await logHistory(id, status === "approved" ? "admin_approve_fact" : "admin_reject_fact",
-      { status: fact.status, level: fact.level }, { status, level });
-    toast(status === "approved" ? "Đã duyệt thông tin." : "Đã từ chối thông tin.");
-    await loadAll();
-  } catch(e) { toast("Không xử lý được: " + e.message); }
+const fact = DB.queue.find(f => f.id === id);
+if (!fact || !isAdmin) return;
+const level = status === "approved" ? document.getElementById("level-" + id).value : fact.level;
+try {
+const updated = await api("facts?id=eq." + id, { method: "PATCH",
+headers: { "Prefer": "return=representation" },
+body: JSON.stringify({ status, level }) });
+if (!updated || !updated.length) throw new Error("Không có quyền quản trị");
+await logHistory(id, status === "approved" ? "admin_approve_fact" : "admin_reject_fact",
+{ status: fact.status, level: fact.level }, { status, level });
+toast(status === "approved" ? "Đã duyệt thông tin." : "Đã từ chối thông tin.");
+await loadAll();
+} catch(e) { toast("Không xử lý được: " + e.message); }
 }
 async function saveFactEdit(ev, form){
-  ev.preventDefault();
-  if (!isAdmin){ toast("Chỉ tài khoản quản trị mới sửa được thông tin."); return; }
-  const id = form.dataset.editForm;
-  const fact = DB.facts.find(f => f.id === id) || DB.queue.find(f => f.id === id);
-  if (!fact){ toast("Không tìm thấy thông tin cần sửa."); return; }
-  const locked = fact.is_p1_locked === true;
-  const data = new FormData(form);
-  const numRaw = String(data.get("value_numeric") || "").trim();
-  const valueNumeric = numRaw === "" ? null : Number(numRaw.replace(",", "."));
-  if (numRaw !== "" && Number.isNaN(valueNumeric)){ toast("Giá trị số chưa hợp lệ."); return; }
-  const period = String(data.get("period_label") || "").trim();
-  if (!period){ toast("Vui lòng nhập kỳ / giai đoạn."); return; }
-  const level = locked ? "P1" : String(data.get("level") || "P3");
-  if (!locked && level !== "P2" && level !== "P3"){ toast("Mức xác minh chỉ chọn P2 hoặc P3."); return; }
-  const patch = {
-    value_text: String(data.get("value_text") || "").trim() || null,
-    value_numeric: valueNumeric,
-    unit: String(data.get("unit") || "").trim() || null,
-    period_label: period,
-    level,
-    status: String(data.get("status") || fact.status),
-    updated_at: new Date().toISOString()
-  };
-  if (locked) patch.is_p1_locked = true;
-  try {
-    const updated = await api("facts?id=eq." + id, { method: "PATCH",
-      headers: { "Prefer": "return=representation" }, body: JSON.stringify(patch) });
-    if (!updated || !updated.length) throw new Error("Không có quyền quản trị");
-    await logHistory(id, locked ? "admin_update_p1_fact" : "admin_update_fact",
-      { value_text: fact.value_text, value_numeric: fact.value_numeric, unit: fact.unit,
-        period_label: fact.period_label, level: fact.level, status: fact.status },
-      patch);
-    toast("Đã lưu thông tin.");
-    await loadAll();
-  } catch(e) { toast("Không lưu được thông tin: " + e.message); }
+ev.preventDefault();
+if (!isAdmin){ toast("Chỉ tài khoản quản trị mới sửa được thông tin."); return; }
+const id = form.dataset.editForm;
+const fact = DB.facts.find(f => f.id === id) || DB.queue.find(f => f.id === id);
+if (!fact){ toast("Không tìm thấy thông tin cần sửa."); return; }
+const locked = fact.is_p1_locked === true;
+const data = new FormData(form);
+const numRaw = String(data.get("value_numeric") || "").trim();
+const valueNumeric = numRaw === "" ? null : Number(numRaw.replace(",", "."));
+if (numRaw !== "" && Number.isNaN(valueNumeric)){ toast("Giá trị số chưa hợp lệ."); return; }
+const period = String(data.get("period_label") || "").trim();
+if (!period){ toast("Vui lòng nhập kỳ / giai đoạn."); return; }
+const level = locked ? "P1" : String(data.get("level") || "P3");
+if (!locked && level !== "P2" && level !== "P3"){ toast("Mức xác minh chỉ chọn P2 hoặc P3."); return; }
+const patch = {
+value_text: String(data.get("value_text") || "").trim() || null,
+value_numeric: valueNumeric,
+unit: String(data.get("unit") || "").trim() || null,
+period_label: period,
+level,
+status: String(data.get("status") || fact.status),
+updated_at: new Date().toISOString()
+};
+if (locked) patch.is_p1_locked = true;
+try {
+const updated = await api("facts?id=eq." + id, { method: "PATCH",
+headers: { "Prefer": "return=representation" }, body: JSON.stringify(patch) });
+if (!updated || !updated.length) throw new Error("Không có quyền quản trị");
+await logHistory(id, locked ? "admin_update_p1_fact" : "admin_update_fact",
+{ value_text: fact.value_text, value_numeric: fact.value_numeric, unit: fact.unit,
+period_label: fact.period_label, level: fact.level, status: fact.status },
+patch);
+toast("Đã lưu thông tin.");
+await loadAll();
+} catch(e) { toast("Không lưu được thông tin: " + e.message); }
 }
 async function saveFeedbackStatus(id){
-  if (!isAdmin) return;
-  const status = document.getElementById("feedback-status-" + id).value;
-  try {
-    const updated = await api("feedback?id=eq." + id, { method: "PATCH",
-      headers: { "Prefer": "return=representation" }, body: JSON.stringify({ status }) });
-    if (!updated || !updated.length) throw new Error("Không có quyền quản trị");
-    toast("Đã lưu trạng thái phản hồi.");
-    await loadAll();
-  } catch(e) { toast("Không lưu được: " + e.message); }
+if (!isAdmin) return;
+const status = document.getElementById("feedback-status-" + id).value;
+try {
+const updated = await api("feedback?id=eq." + id, { method: "PATCH",
+headers: { "Prefer": "return=representation" }, body: JSON.stringify({ status }) });
+if (!updated || !updated.length) throw new Error("Không có quyền quản trị");
+toast("Đã lưu trạng thái phản hồi.");
+await loadAll();
+} catch(e) { toast("Không lưu được: " + e.message); }
 }
 async function deleteFeedback(id){
-  if (!isAdmin || !confirm("Xóa phản hồi này?")) return;
-  try {
-    await api("feedback?id=eq." + id, { method: "DELETE", headers: { "Prefer": "return=minimal" } });
-    toast("Đã xóa phản hồi.");
-    await loadAll();
-  } catch(e) { toast("Không xóa được: " + e.message); }
+if (!isAdmin || !confirm("Xóa phản hồi này?")) return;
+try {
+await api("feedback?id=eq." + id, { method: "DELETE", headers: { "Prefer": "return=minimal" } });
+toast("Đã xóa phản hồi.");
+await loadAll();
+} catch(e) { toast("Không xóa được: " + e.message); }
 }
 $("#adminBtn").addEventListener("click", async () => {
-  if (session){ await adminSignOut(); return; }
-  const box = $("#quan-tri");
-  if (box){
-    box.scrollIntoView({ behavior: "smooth" });
-    const emailInput = document.querySelector('#adminLoginForm input[name="email"]');
-    if (emailInput) emailInput.focus();
-  }
+if (session){ await adminSignOut(); return; }
+const box = $("#quan-tri");
+if (box){
+box.scrollIntoView({ behavior: "smooth" });
+const emailInput = document.querySelector('#adminLoginForm input[name="email"]');
+if (emailInput) emailInput.focus();
+}
 });
 loadAll().catch(e => {
-  const chip = $("#connChip");
-  chip.textContent = "Không kết nối được tới Supabase";
-  chip.classList.add("err");
-  $("#loadingMsg").textContent = "Không tải được dữ liệu: " + e.message;
-});
-
-</script>
+const chip = $("#connChip");
+chip.textContent = "Không kết nối được tới Supabase";
+chip.classList.add("err");
+$("#loadingMsg").textContent = "Không tải được dữ liệu: " + e.message;
+});</script>
 </body>
 </html>
