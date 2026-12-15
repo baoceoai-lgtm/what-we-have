@@ -488,7 +488,7 @@ function renderStats(){
 const area = factBy("area_km2"), pop = factBy("population"), grdp = factBy("grdp_growth_2025"), units = factBy("commune_level_units");
 if (XA_SLUG){
 const lbls = document.querySelectorAll("#statsBar .lbl");
-lbls[0].textContent = "Diện tích tự nhiên"; lbls[1].textContent = "Dân số 2025";
+lbls[0].textContent = "Diện tích tự nhiên"; lbls[1].textContent = "Dân số 31/12/2024";
 lbls[2].textContent = "Loại đơn vị"; lbls[3].textContent = "Thuộc tỉnh";
 const n = document.querySelectorAll("#statsBar .num");
 n[0].textContent = area ? fmtNum(area.value_numeric, "km²") : "Đang cập nhật";
