@@ -345,18 +345,21 @@ function adminMode(){ return new URLSearchParams(location.search).has("admin"); 
 const FACT_STATUS = { approved: "Đã công khai", draft: "Bản nháp", pending_review: "Chờ duyệt", rejected: "Đã từ chối" };
 function adminEditHtml(f){
   if (!isAdmin) return "";
-  if (f.is_p1_locked === true)
-    return '<div class="adminnote">P1 đã khóa — quản trị không sửa thông tin này qua web.</div>';
+  const locked = f.is_p1_locked === true;
   const num = (f.value_numeric === null || f.value_numeric === undefined) ? "" : f.value_numeric;
-  return '<button class="smallbtn editbtn" type="button" data-edit-fact="' + f.id + '">Sửa</button>'
+  return (locked ? '<div class="adminnote">P1 do chủ sở hữu duyệt — chỉ tài khoản quản trị sửa được thông tin này.</div>' : "")
+    + '<button class="smallbtn editbtn" type="button" data-edit-fact="' + f.id + '">Sửa</button>'
     + '<form class="editform" id="editform-' + f.id + '" data-edit-form="' + f.id + '" hidden>'
     + '<label>Nội dung thông tin<textarea name="value_text" rows="3">' + esc(f.value_text || "") + '</textarea></label>'
     + '<div class="row"><label>Giá trị số<input name="value_numeric" type="number" step="any" value="' + esc(num) + '"></label>'
     + '<label>Đơn vị<input name="unit" value="' + esc(f.unit || "") + '"></label></div>'
     + '<div class="row"><label>Kỳ / giai đoạn<input name="period_label" required value="' + esc(f.period_label || "") + '"></label>'
     + '<label>Mức xác minh<select name="level">'
-    + '<option value="P2"' + (f.level === "P2" ? " selected" : "") + '>P2 – Đã xác minh</option>'
-    + '<option value="P3"' + (f.level === "P3" ? " selected" : "") + '>P3 – Chưa đủ chứng cứ</option></select></label></div>'
+    + (locked
+        ? '<option value="P1" selected>P1 – Chủ sở hữu duyệt (cố định)</option>'
+        : '<option value="P2"' + (f.level === "P2" ? " selected" : "") + '>P2 – Đã xác minh</option>'
+          + '<option value="P3"' + (f.level === "P3" ? " selected" : "") + '>P3 – Chưa đủ chứng cứ</option>')
+    + '</select></label></div>'
     + '<label>Trạng thái<select name="status">'
     + Object.entries(FACT_STATUS).map(([v,label]) =>
         '<option value="' + v + '"' + (f.status === v ? " selected" : "") + '>' + esc(label) + '</option>').join("")
@@ -561,15 +564,15 @@ async function saveFactEdit(ev, form){
   const id = form.dataset.editForm;
   const fact = DB.facts.find(f => f.id === id) || DB.queue.find(f => f.id === id);
   if (!fact){ toast("Không tìm thấy thông tin cần sửa."); return; }
-  if (fact.is_p1_locked === true){ toast("Thông tin P1 đã khóa, không sửa qua web."); return; }
+  const locked = fact.is_p1_locked === true;
   const data = new FormData(form);
   const numRaw = String(data.get("value_numeric") || "").trim();
   const valueNumeric = numRaw === "" ? null : Number(numRaw.replace(",", "."));
   if (numRaw !== "" && Number.isNaN(valueNumeric)){ toast("Giá trị số chưa hợp lệ."); return; }
   const period = String(data.get("period_label") || "").trim();
   if (!period){ toast("Vui lòng nhập kỳ / giai đoạn."); return; }
-  const level = String(data.get("level") || "P3");
-  if (level !== "P2" && level !== "P3"){ toast("Mức xác minh chỉ chọn P2 hoặc P3."); return; }
+  const level = locked ? "P1" : String(data.get("level") || "P3");
+  if (!locked && level !== "P2" && level !== "P3"){ toast("Mức xác minh chỉ chọn P2 hoặc P3."); return; }
   const patch = {
     value_text: String(data.get("value_text") || "").trim() || null,
     value_numeric: valueNumeric,
@@ -579,11 +582,12 @@ async function saveFactEdit(ev, form){
     status: String(data.get("status") || fact.status),
     updated_at: new Date().toISOString()
   };
+  if (locked) patch.is_p1_locked = true;
   try {
-    const updated = await api("facts?id=eq." + id + "&is_p1_locked=eq.false", { method: "PATCH",
+    const updated = await api("facts?id=eq." + id, { method: "PATCH",
       headers: { "Prefer": "return=representation" }, body: JSON.stringify(patch) });
-    if (!updated || !updated.length) throw new Error("Không có quyền quản trị hoặc thông tin đã bị khóa");
-    await logHistory(id, "admin_update_fact",
+    if (!updated || !updated.length) throw new Error("Không có quyền quản trị");
+    await logHistory(id, locked ? "admin_update_p1_fact" : "admin_update_fact",
       { value_text: fact.value_text, value_numeric: fact.value_numeric, unit: fact.unit,
         period_label: fact.period_label, level: fact.level, status: fact.status },
       patch);
