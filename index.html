@@ -73,6 +73,18 @@ li.fact.locked{background:linear-gradient(90deg,var(--p1-bg),rgba(253,240,208,0)
 .locktag{display:inline-block;font-size:11px;font-weight:800;color:var(--p1);border:1px dashed var(--p1);border-radius:6px;padding:2px 8px;margin:0 8px 2px 0;vertical-align:middle;white-space:nowrap}
 .facttext{font-size:16px}
 .factmeta{color:var(--muted);font-size:13px;margin-top:2px}
+.fold{scroll-margin-top:56px}
+.fold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;font-size:19px;font-weight:800;color:var(--deep);padding:6px 0}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::before{content:"▸";color:var(--accent);font-size:17px;transition:transform .15s}
+.fold[open]>summary::before{transform:rotate(90deg)}
+.fold>summary:hover{color:var(--accent)}
+.fold>summary .no{color:var(--accent)}
+.fold>summary .hint{margin-left:auto;font-size:12.5px;font-weight:600;color:var(--muted);white-space:nowrap}
+.fold[open]>summary .hint{display:none}
+section.blk.foldblk{padding:10px 22px}
+.fold.sub{border-top:1px solid var(--line);margin-top:6px}
+.fold.sub>summary{font-size:17px;padding:12px 0}
 .feedback{margin-top:8px}
 .feedback summary{cursor:pointer;color:var(--muted);font-size:13.5px;width:max-content}
 .feedback summary:hover{color:var(--accent)}
@@ -176,8 +188,8 @@ section.blk{padding:16px}
     <p class="searchmsg" id="heroSearchMsg" hidden></p>
     <nav class="quicklinks" aria-label="Đi nhanh">
       <a href="./">Tổng quan Quảng Ngãi</a>
-      <a href="#xa-phuong">96 xã, phường, đặc khu</a>
-      <a href="#xa-phuong">Bản đồ</a>
+      <a href="./#danh-sach-xa">96 xã, phường, đặc khu</a>
+      <a href="./#ban-do">Bản đồ</a>
     </nav>
     <p class="philosophy">Mỗi địa phương 5 phần thống nhất, đọc 3–5 phút · <strong>P1</strong> chủ sở hữu duyệt · <strong>P2</strong> đã xác minh · <strong>P3</strong> chưa đủ chứng cứ</p>
   </div>
@@ -203,8 +215,8 @@ section.blk{padding:16px}
 
 <!-- Bảng dự án lớn Quảng Ngãi (cập nhật 15/12/2026): render() chèn vào trong mục 03 Kinh tế -->
 <template id="bangDuAnLonTpl">
-<details class="duanlon" open style="background:#fbfcfd;border:1px solid #dde5ec;border-radius:16px;padding:20px 22px;margin:18px 0 0;font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;color:#14232f">
-  <summary style="cursor:pointer;font-size:22px;font-weight:800;color:#0b2e4f">Các dự án lớn đang triển khai trên địa bàn tỉnh</summary>
+<details class="duanlon fold" id="bang-du-an-lon" style="background:#fbfcfd;border:1px solid #dde5ec;border-radius:16px;padding:12px 18px;margin:18px 0 0;font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;color:#14232f">
+  <summary>Bảng dự án lớn Quảng Ngãi<span class="hint">Bấm để mở</span></summary>
   <p style="color:#5d6f7f;font-size:13.5px;margin:6px 0 12px">Bảng dữ liệu nhanh · Cập nhật 15/12/2026 · Vốn bố trí năm 2027 theo từng dự án: Chưa công bố</p>
   <div style="overflow-x:auto;-webkit-overflow-scrolling:touch">
   <table style="border-collapse:collapse;width:100%;min-width:760px;font-size:14.5px;line-height:1.45">
@@ -638,7 +650,7 @@ html += '<div class="filters" id="filters">'
 html += '<nav class="sections"><div class="wrap" style="padding-left:0;padding-right:0">'
 + SECTIONS.map(s => '<a href="#phan-' + s.n + '">0' + s.n + ' · ' + esc(s.name) + '</a>').join("")
 + '<a href="#dieu-can-nho">5 điều cần nhớ</a><a href="#nguon">Nguồn dữ liệu</a>'
-+ (XA_SLUG ? '' : '<a href="#xa-phuong">96 xã, phường</a>') + '</div></nav>';
++ (XA_SLUG ? '' : '<a href="#danh-sach-xa">96 xã, phường</a><a href="#ban-do">Bản đồ</a>') + '</div></nav>';
 for (const sec of SECTIONS){
 const items = DB.facts.filter(f => f.section === sec.n && factVisible(f));
 html += '<section class="blk" id="phan-' + sec.n + '"><h2><span class="no">0' + sec.n + '</span> ' + esc(sec.name) + '</h2><ul class="facts">';
@@ -661,11 +673,11 @@ if (tpl) html += tpl.innerHTML;
 }
 html += '</section>';
 if (sec.n === 1 && !XA_SLUG){
-html += '<section class="blk"><h2><span class="no">◆</span> Quảng Ngãi qua hình ảnh</h2><div class="gallery">'
+html += '<section class="blk foldblk"><details class="fold" id="hinh-anh"><summary><span class="no">◆</span> Quảng Ngãi qua hình ảnh<span class="hint">Bấm để mở</span></summary><div class="gallery">'
 + '<figure><img src="assets/ly-son.webp" alt="Đảo Lý Sơn" width="768" height="389" loading="lazy" decoding="async"><figcaption>Đặc khu Lý Sơn — đảo tiền tiêu trên Biển Đông<span>Nguồn ảnh: nguoinoitieng.net</span></figcaption></figure>'
 + '<figure><img src="assets/dung-quat.webp" alt="Khu kinh tế Dung Quất" width="720" height="439" loading="lazy" decoding="async"><figcaption>Khu kinh tế Dung Quất — hạt nhân công nghiệp của tỉnh<span>Nguồn ảnh: Báo Lâm Đồng</span></figcaption></figure>'
 + '<figure><img src="assets/mang-den.webp" alt="Rừng thông Măng Đen" width="720" height="405" loading="lazy" decoding="async"><figcaption>Rừng thông Măng Đen — cao nguyên phía tây của tỉnh mới<span>Nguồn ảnh: 190booking.com</span></figcaption></figure>'
-+ '</div></section>';
++ '</div></details></section>';
 }
 }
 if (DB.profile && Array.isArray(DB.profile.five_things_to_remember) && DB.profile.five_things_to_remember.length){
@@ -674,26 +686,32 @@ html += '<section class="blk" id="dieu-can-nho"><h2><span class="no">★</span> 
 }
 const shownSources = XA_SLUG ? DB.sources.filter(s => DB.facts.some(f => f.source_id === s.id)) : DB.sources;
 if (shownSources.length){
-html += '<section class="blk" id="nguon"><h2><span class="no">§</span> Nguồn dữ liệu</h2><ul class="sources">'
+html += '<section class="blk foldblk" id="nguon"><details class="fold" id="nguon-chi-tiet"><summary><span class="no">§</span> Nguồn dữ liệu<span class="hint">Bấm để mở</span></summary><ul class="sources">'
 + shownSources.map(s => '<li><strong>' + esc(s.title) + '</strong>' + (s.publisher ? ' — ' + esc(s.publisher) : '') + (s.url ? ' · <a href="' + esc(s.url) + '" target="_blank" rel="noopener">Xem nguồn</a>' : '') + '</li>').join("")
-+ '</ul><div class="secsub">Cập nhật gần nhất: ' + esc(DB.profile ? new Date(DB.profile.updated_at).toLocaleString("vi-VN") : "") + '</div></section>';
++ '</ul><div class="secsub">Cập nhật gần nhất: ' + esc(DB.profile ? new Date(DB.profile.updated_at).toLocaleString("vi-VN") : "") + '</div></details></section>';
 }
 if (!XA_SLUG){
 const grp = (code, label) => '<div class="communegroup">' + label + '</div><div class="communegrid">'
 + COMMUNES.filter(c => c[3] === code).map(c =>
 '<a href="?xa=' + c[2] + '" data-commune="' + esc((c[0] + " " + c[1]).toLowerCase()) + '">' + esc(c[1]) + '<span>' + esc(c[0]) + '</span></a>').join("") + '</div>';
-html += '<section class="blk" id="xa-phuong"><h2><span class="no">▦</span> 96 xã, phường, đặc khu</h2>'
-+ '<div class="secsub">86 xã · 9 phường · 1 đặc khu (Nghị quyết 1677/NQ-UBTVQH15, từ 01/7/2025). Bấm vào từng xã, phường trên bản đồ hoặc tên bên dưới để xem hồ sơ.</div>'
+html += '<section class="blk foldblk" id="xa-phuong"><h2><span class="no">▦</span> 96 xã, phường, đặc khu</h2>'
++ '<div class="secsub">86 xã · 9 phường · 1 đặc khu (Nghị quyết 1677/NQ-UBTVQH15, từ 01/7/2025).</div>'
++ '<details class="fold sub" id="ban-do"><summary>Bản đồ 96 xã, phường, đặc khu<span class="hint">Bấm để mở</span></summary>'
 + '<div class="mapwrap" id="map96"><div class="maptools"><button type="button" id="mapZoomIn" aria-label="Phóng to bản đồ">+</button><button type="button" id="mapZoomOut" aria-label="Thu nhỏ bản đồ">−</button><button type="button" id="mapZoomReset" aria-label="Xem toàn tỉnh">⌂</button><button type="button" id="mapRoads" aria-pressed="true" title="Hiện hoặc ẩn quốc lộ, tỉnh lộ">Hiện đường</button></div><div id="map96Body" style="padding:28px;text-align:center;color:var(--muted)">Đang tải bản đồ 96 xã, phường…</div></div>'
 + '<div class="maplegend"><span><i style="background:linear-gradient(90deg,#a8d8b9 0 25%,#f9e79f 25% 50%,#aed6f1 50% 75%,#d2b4de 75%)"></i>Mỗi xã một màu, khác màu xã kề bên</span><span><i style="background:#f9c5d5;border:2.5px solid #6c3483"></i>Phường (viền tím đậm)</span><span><i style="background:#5aa9e6"></i>Đặc khu Lý Sơn</span><span id="legendQL"><i style="background:#c0392b;height:4px;border-radius:2px"></i>Quốc lộ, cao tốc</span><span id="legendDT"><i style="background:#e67e22;height:3px;border-radius:2px"></i>Tỉnh lộ</span><span>Phía Đông là Quảng Ngãi cũ, phía Tây là Kon Tum cũ</span></div>'
 + '<div class="mapnote">Ranh giới cấp xã tô đậm, ranh giới tỉnh đậm hơn; đủ tên 96 xã, phường, đặc khu. Bấm vào xã để mở hồ sơ. Dữ liệu ranh giới: bản đồ tham chiếu đơn vị hành chính Việt Nam của Nhà xuất bản Tài nguyên – Môi trường và Bản đồ Việt Nam (sapnhap.bando.com.vn), qua bộ dữ liệu mở vietnamese-provinces-database (MIT). Đường giao thông: © OpenStreetMap contributors (ODbL), qua OpenFreeMap. Đã đơn giản hóa để tải nhanh; chỉ để tham khảo, không thay hồ sơ địa giới chính thức.</div>'
++ '</details>'
++ '<details class="fold sub" id="danh-sach-xa"><summary>Danh sách 96 xã, phường, đặc khu<span class="hint">Bấm để mở</span></summary>'
 + '<input class="communesearch" id="communeSearch" type="search" placeholder="Tìm xã, phường theo tên…" aria-label="Tìm xã, phường theo tên">'
 + grp("QN", "Khu vực Quảng Ngãi cũ (56 đơn vị)") + grp("KT", "Khu vực Kon Tum cũ (40 đơn vị)")
-+ '</section>';
++ '</details></section>';
 }
+const openFolds = [...document.querySelectorAll("details.fold[open]")].map(d => d.id).filter(Boolean);
 $("#profileRoot").innerHTML = html;
+openFolds.forEach(id => { const d = document.getElementById(id); if (d) d.open = true; });
+openFoldTarget(location.hash, false);
 
-let map96Loaded=false, map96View=null, mapRoadsOn=true;
+let map96SvgText=null, map96Loading=false, map96View=null, mapRoadsOn=true;
 function applyMapRoads(){
   const g=$("#lopDuong"); if(g) g.style.display=mapRoadsOn?"":"none";
   const btn=$("#mapRoads"); if(btn) btn.setAttribute("aria-pressed",String(mapRoadsOn));
@@ -702,13 +720,17 @@ function applyMapRoads(){
 function setupMap96(){
   const roadsBtn=$("#mapRoads");
   if(roadsBtn&&!roadsBtn.dataset.bound){roadsBtn.dataset.bound="1";roadsBtn.onclick=()=>{mapRoadsOn=!mapRoadsOn;applyMapRoads();};}
-  const body=$("#map96Body"); if(!body||map96Loaded) return;
+  const body=$("#map96Body"); if(!body) return;
   const load=async()=>{
-    if(map96Loaded) return; map96Loaded=true;
+    if(map96Loading||$("#banDo96")) return; map96Loading=true;
     try{
-      const r=await fetch("assets/ban-do-quang-ngai-96-xa.svg");
-      if(!r.ok) throw new Error(r.status);
-      body.outerHTML=await r.text();
+      if(!map96SvgText){
+        const r=await fetch("assets/ban-do-quang-ngai-96-xa.svg");
+        if(!r.ok) throw new Error(r.status);
+        map96SvgText=await r.text();
+      }
+      const b0=$("#map96Body"); if(!b0) return;
+      b0.outerHTML=map96SvgText;
       const svg=$("#banDo96"); if(!svg) return;
       applyMapRoads();
       map96View=[0,0,1160,1000];
@@ -777,7 +799,8 @@ function setupMap96(){
         if(pointers.size===0) drag=null;
       };
       ["pointerup","pointercancel","pointerleave"].forEach(ev=>svg.addEventListener(ev,endPointer));
-    }catch(e){ const b=$("#map96Body"); if(b)b.textContent="Chưa tải được bản đồ, vui lòng chọn xã, phường ở danh sách bên dưới."; map96Loaded=false; }
+    }catch(e){ const b=$("#map96Body"); if(b)b.textContent="Chưa tải được bản đồ, vui lòng chọn xã, phường ở danh sách bên dưới."; }
+    finally{ map96Loading=false; }
   };
   if("IntersectionObserver" in window){
     const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();load();}},{rootMargin:"400px"});
@@ -947,6 +970,28 @@ toast("Đã xóa phản hồi.");
 await loadAll();
 } catch(e) { toast("Không xóa được: " + e.message); }
 }
+function openFoldTarget(hash, scroll){
+if (!hash || hash.length < 2) return false;
+let el = null;
+try { el = document.getElementById(decodeURIComponent(hash.slice(1))); } catch(e) { return false; }
+if (!el) return false;
+let node = el;
+while (node){ if (node.tagName === "DETAILS") node.open = true; node = node.parentElement; }
+const inner = el.querySelector ? el.querySelector(":scope > details.fold") : null;
+if (inner) inner.open = true;
+if (scroll) el.scrollIntoView({ behavior: "smooth" });
+return true;
+}
+document.addEventListener("click", ev => {
+const a = ev.target.closest ? ev.target.closest('a[href*="#"]') : null;
+if (!a) return;
+const url = new URL(a.href, location.href);
+if (url.origin !== location.origin || url.pathname !== location.pathname || url.search !== location.search) return;
+if (openFoldTarget(url.hash, true)){
+ev.preventDefault();
+history.pushState(null, "", url.hash);
+}
+});
 $("#adminBtn").addEventListener("click", async () => {
 if (session){ await adminSignOut(); return; }
 const box = $("#quan-tri");
