@@ -107,6 +107,9 @@ li.fact.locked{background:linear-gradient(90deg,var(--p1-bg),rgba(253,240,208,0)
 .mapwrap .xa:hover path,.mapwrap .xa:focus path{fill:#ff8c42}
 .maptools{position:absolute;top:10px;left:10px;display:flex;gap:6px;z-index:2}
 .maptools button{width:36px;height:36px;border:1px solid var(--line);border-radius:9px;background:#fff;font-size:18px;font-weight:800;color:var(--accent2);cursor:pointer}
+.maptools #mapRoads{width:auto;padding:0 12px;font-size:13px}
+.maptools #mapRoads[aria-pressed="false"]{opacity:.55;text-decoration:line-through}
+.maplegend .off{opacity:.4}
 .maplegend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--muted);margin:8px 0 2px}
 .maplegend i{display:inline-block;width:14px;height:14px;border:1.5px solid #1f3a4d;border-radius:3px;vertical-align:-2px;margin-right:5px}
 .mapnote{font-size:12.5px;color:var(--muted);margin:4px 0 8px}
@@ -577,17 +580,24 @@ const grp = (code, label) => '<div class="communegroup">' + label + '</div><div 
 '<a href="?xa=' + c[2] + '" data-commune="' + esc((c[0] + " " + c[1]).toLowerCase()) + '">' + esc(c[1]) + '<span>' + esc(c[0]) + '</span></a>').join("") + '</div>';
 html += '<section class="blk" id="xa-phuong"><h2><span class="no">▦</span> 96 xã, phường, đặc khu</h2>'
 + '<div class="secsub">86 xã · 9 phường · 1 đặc khu (Nghị quyết 1677/NQ-UBTVQH15, từ 01/7/2025). Bấm vào từng xã, phường trên bản đồ hoặc tên bên dưới để xem hồ sơ.</div>'
-+ '<div class="mapwrap" id="map96"><div class="maptools"><button type="button" id="mapZoomIn" aria-label="Phóng to bản đồ">+</button><button type="button" id="mapZoomOut" aria-label="Thu nhỏ bản đồ">−</button><button type="button" id="mapZoomReset" aria-label="Xem toàn tỉnh">⌂</button></div><div id="map96Body" style="padding:28px;text-align:center;color:var(--muted)">Đang tải bản đồ 96 xã, phường…</div></div>'
-+ '<div class="maplegend"><span><i style="background:#bfe3d0"></i>Phía Đông (Quảng Ngãi cũ)</span><span><i style="background:#f6dfae"></i>Phía Tây (Kon Tum cũ)</span><span><i style="background:#7fc8a9"></i>Phường phía Đông</span><span><i style="background:#f0b35e"></i>Phường phía Tây</span><span><i style="background:#5aa9e6"></i>Đặc khu Lý Sơn</span></div>'
-+ '<div class="mapnote">Ranh giới cấp xã tô đậm, ranh giới tỉnh đậm hơn. Di chuột hoặc chạm để xem tên, bấm để mở hồ sơ. Dữ liệu ranh giới: bản đồ tham chiếu đơn vị hành chính Việt Nam của Nhà xuất bản Tài nguyên – Môi trường và Bản đồ Việt Nam (sapnhap.bando.com.vn), qua bộ dữ liệu mở vietnamese-provinces-database (MIT), đã đơn giản hóa để tải nhanh; chỉ để tham khảo, không thay hồ sơ địa giới chính thức.</div>'
++ '<div class="mapwrap" id="map96"><div class="maptools"><button type="button" id="mapZoomIn" aria-label="Phóng to bản đồ">+</button><button type="button" id="mapZoomOut" aria-label="Thu nhỏ bản đồ">−</button><button type="button" id="mapZoomReset" aria-label="Xem toàn tỉnh">⌂</button><button type="button" id="mapRoads" aria-pressed="true" title="Hiện hoặc ẩn quốc lộ, tỉnh lộ">Hiện đường</button></div><div id="map96Body" style="padding:28px;text-align:center;color:var(--muted)">Đang tải bản đồ 96 xã, phường…</div></div>'
++ '<div class="maplegend"><span><i style="background:linear-gradient(90deg,#a8d8b9 0 25%,#f9e79f 25% 50%,#aed6f1 50% 75%,#d2b4de 75%)"></i>Mỗi xã một màu, khác màu xã kề bên</span><span><i style="background:#f9c5d5;border:2.5px solid #6c3483"></i>Phường (viền tím đậm)</span><span><i style="background:#5aa9e6"></i>Đặc khu Lý Sơn</span><span id="legendQL"><i style="background:#c0392b;height:4px;border-radius:2px"></i>Quốc lộ, cao tốc</span><span id="legendDT"><i style="background:#e67e22;height:3px;border-radius:2px"></i>Tỉnh lộ</span><span>Phía Đông là Quảng Ngãi cũ, phía Tây là Kon Tum cũ</span></div>'
++ '<div class="mapnote">Ranh giới cấp xã tô đậm, ranh giới tỉnh đậm hơn; tên xã lớn hiện sẵn, phóng to để xem tên các xã còn lại. Bấm vào xã để mở hồ sơ. Dữ liệu ranh giới: bản đồ tham chiếu đơn vị hành chính Việt Nam của Nhà xuất bản Tài nguyên – Môi trường và Bản đồ Việt Nam (sapnhap.bando.com.vn), qua bộ dữ liệu mở vietnamese-provinces-database (MIT). Đường giao thông: © OpenStreetMap contributors (ODbL), qua OpenFreeMap. Đã đơn giản hóa để tải nhanh; chỉ để tham khảo, không thay hồ sơ địa giới chính thức.</div>'
 + '<input class="communesearch" id="communeSearch" type="search" placeholder="Tìm xã, phường theo tên…" aria-label="Tìm xã, phường theo tên">'
 + grp("QN", "Khu vực Quảng Ngãi cũ (56 đơn vị)") + grp("KT", "Khu vực Kon Tum cũ (40 đơn vị)")
 + '</section>';
 }
 $("#profileRoot").innerHTML = html;
 
-let map96Loaded=false, map96View=null;
+let map96Loaded=false, map96View=null, mapRoadsOn=true;
+function applyMapRoads(){
+  const g=$("#lopDuong"); if(g) g.style.display=mapRoadsOn?"":"none";
+  const btn=$("#mapRoads"); if(btn) btn.setAttribute("aria-pressed",String(mapRoadsOn));
+  ["#legendQL","#legendDT"].forEach(s=>{const el=$(s); if(el) el.classList.toggle("off",!mapRoadsOn);});
+}
 function setupMap96(){
+  const roadsBtn=$("#mapRoads");
+  if(roadsBtn&&!roadsBtn.dataset.bound){roadsBtn.dataset.bound="1";roadsBtn.onclick=()=>{mapRoadsOn=!mapRoadsOn;applyMapRoads();};}
   const body=$("#map96Body"); if(!body||map96Loaded) return;
   const load=async()=>{
     if(map96Loaded) return; map96Loaded=true;
@@ -596,8 +606,9 @@ function setupMap96(){
       if(!r.ok) throw new Error(r.status);
       body.outerHTML=await r.text();
       const svg=$("#banDo96"); if(!svg) return;
+      applyMapRoads();
       map96View=[0,0,1160,1000];
-      const apply=()=>svg.setAttribute("viewBox",map96View.join(" "));
+      const apply=()=>{svg.setAttribute("viewBox",map96View.join(" "));svg.dataset.z=map96View[2]>680?1:map96View[2]>415?2:3;};
       const zoom=f=>{
         const[cx,cy]=[map96View[0]+map96View[2]/2,map96View[1]+map96View[3]/2];
         let w=Math.min(1160,Math.max(145,map96View[2]*f)); let h=w*1000/1160;
