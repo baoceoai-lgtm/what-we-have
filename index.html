@@ -84,6 +84,11 @@
   .queueitem:first-of-type{border-top:none}
   .adminactions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
   .adminactions select{border:1px solid var(--line);border-radius:9px;padding:7px 9px;font:inherit;font-size:14px}
+  .editform{margin-top:10px;border:1px solid var(--accent);border-radius:12px;padding:12px;background:var(--accent-soft)}
+  .editform label{display:block;font-size:13px;color:var(--muted);margin:8px 0 3px}
+  .editform textarea,.editform input,.editform select{width:100%;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font:inherit;font-size:14px;background:#fff}
+  .editform .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .editbtn{margin-left:8px}
   /* GALLERY */
   .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
   .gallery figure{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff}
@@ -337,6 +342,29 @@ function feedbackHtml(f){
   return html;
 }
 function adminMode(){ return new URLSearchParams(location.search).has("admin"); }
+const FACT_STATUS = { approved: "Đã công khai", draft: "Bản nháp", pending_review: "Chờ duyệt", rejected: "Đã từ chối" };
+function adminEditHtml(f){
+  if (!isAdmin) return "";
+  if (f.is_p1_locked === true)
+    return '<div class="adminnote">P1 đã khóa — quản trị không sửa thông tin này qua web.</div>';
+  const num = (f.value_numeric === null || f.value_numeric === undefined) ? "" : f.value_numeric;
+  return '<button class="smallbtn editbtn" type="button" data-edit-fact="' + f.id + '">Sửa</button>'
+    + '<form class="editform" id="editform-' + f.id + '" data-edit-form="' + f.id + '" hidden>'
+    + '<label>Nội dung thông tin<textarea name="value_text" rows="3">' + esc(f.value_text || "") + '</textarea></label>'
+    + '<div class="row"><label>Giá trị số<input name="value_numeric" type="number" step="any" value="' + esc(num) + '"></label>'
+    + '<label>Đơn vị<input name="unit" value="' + esc(f.unit || "") + '"></label></div>'
+    + '<div class="row"><label>Kỳ / giai đoạn<input name="period_label" required value="' + esc(f.period_label || "") + '"></label>'
+    + '<label>Mức xác minh<select name="level">'
+    + '<option value="P2"' + (f.level === "P2" ? " selected" : "") + '>P2 – Đã xác minh</option>'
+    + '<option value="P3"' + (f.level === "P3" ? " selected" : "") + '>P3 – Chưa đủ chứng cứ</option></select></label></div>'
+    + '<label>Trạng thái<select name="status">'
+    + Object.entries(FACT_STATUS).map(([v,label]) =>
+        '<option value="' + v + '"' + (f.status === v ? " selected" : "") + '>' + esc(label) + '</option>').join("")
+    + '</select></label>'
+    + '<div class="adminnote">Đổi trạng thái khỏi "Đã công khai" sẽ ẩn thông tin khỏi trang người đọc.</div>'
+    + '<div class="adminactions"><button class="smallbtn primary" type="submit">Lưu thay đổi</button>'
+    + '<button class="smallbtn" type="button" data-edit-cancel="' + f.id + '">Hủy</button></div></form>';
+}
 function adminHtml(){
   if (!session){
     if (!adminMode()) return "";
@@ -369,7 +397,8 @@ function adminHtml(){
       + '<option value="P2"' + (f.level === "P2" ? " selected" : "") + '>P2 – Đã xác minh</option>'
       + '<option value="P3"' + (f.level === "P3" ? " selected" : "") + '>P3 – Chưa đủ chứng cứ</option></select></label>'
       + '<button class="smallbtn primary" data-approve="' + f.id + '">Duyệt</button>'
-      + '<button class="smallbtn danger" data-reject="' + f.id + '">Từ chối</button></div></div>';
+      + '<button class="smallbtn danger" data-reject="' + f.id + '">Từ chối</button></div>'
+      + adminEditHtml(f) + '</div>';
   }
   const recent = [...DB.feedback].reverse();
   html += '<h3 style="margin-top:22px">Phản hồi từ người đọc (' + recent.length + ')</h3>';
@@ -423,6 +452,7 @@ function render(){
         + (locked ? '<span class="locktag">ĐÃ KHÓA P1</span>' : "")
         + '<span class="facttext">' + esc(f.value_text) + '</span>'
         + '<div class="factmeta">' + esc(f.period_label || "") + (f.source_id ? ' · Nguồn: ' + esc(sourceName(f.source_id)) : '') + '</div>'
+        + adminEditHtml(f)
         + feedbackHtml(f)
         + '</li>';
     }
@@ -472,6 +502,18 @@ function render(){
     b.addEventListener("click", () => saveFeedbackStatus(b.dataset.feedbackSave)));
   document.querySelectorAll("[data-feedback-delete]").forEach(b =>
     b.addEventListener("click", () => deleteFeedback(b.dataset.feedbackDelete)));
+  document.querySelectorAll("[data-edit-fact]").forEach(b =>
+    b.addEventListener("click", () => {
+      const form = document.getElementById("editform-" + b.dataset.editFact);
+      if (form) form.hidden = !form.hidden;
+    }));
+  document.querySelectorAll("[data-edit-cancel]").forEach(b =>
+    b.addEventListener("click", () => {
+      const form = document.getElementById("editform-" + b.dataset.editCancel);
+      if (form) form.hidden = true;
+    }));
+  document.querySelectorAll("[data-edit-form]").forEach(form =>
+    form.addEventListener("submit", ev => saveFactEdit(ev, form)));
 }
 async function submitFeedback(ev, form){
   ev.preventDefault();
@@ -512,6 +554,42 @@ async function reviewFact(id, status){
     toast(status === "approved" ? "Đã duyệt thông tin." : "Đã từ chối thông tin.");
     await loadAll();
   } catch(e) { toast("Không xử lý được: " + e.message); }
+}
+async function saveFactEdit(ev, form){
+  ev.preventDefault();
+  if (!isAdmin){ toast("Chỉ tài khoản quản trị mới sửa được thông tin."); return; }
+  const id = form.dataset.editForm;
+  const fact = DB.facts.find(f => f.id === id) || DB.queue.find(f => f.id === id);
+  if (!fact){ toast("Không tìm thấy thông tin cần sửa."); return; }
+  if (fact.is_p1_locked === true){ toast("Thông tin P1 đã khóa, không sửa qua web."); return; }
+  const data = new FormData(form);
+  const numRaw = String(data.get("value_numeric") || "").trim();
+  const valueNumeric = numRaw === "" ? null : Number(numRaw.replace(",", "."));
+  if (numRaw !== "" && Number.isNaN(valueNumeric)){ toast("Giá trị số chưa hợp lệ."); return; }
+  const period = String(data.get("period_label") || "").trim();
+  if (!period){ toast("Vui lòng nhập kỳ / giai đoạn."); return; }
+  const level = String(data.get("level") || "P3");
+  if (level !== "P2" && level !== "P3"){ toast("Mức xác minh chỉ chọn P2 hoặc P3."); return; }
+  const patch = {
+    value_text: String(data.get("value_text") || "").trim() || null,
+    value_numeric: valueNumeric,
+    unit: String(data.get("unit") || "").trim() || null,
+    period_label: period,
+    level,
+    status: String(data.get("status") || fact.status),
+    updated_at: new Date().toISOString()
+  };
+  try {
+    const updated = await api("facts?id=eq." + id + "&is_p1_locked=eq.false", { method: "PATCH",
+      headers: { "Prefer": "return=representation" }, body: JSON.stringify(patch) });
+    if (!updated || !updated.length) throw new Error("Không có quyền quản trị hoặc thông tin đã bị khóa");
+    await logHistory(id, "admin_update_fact",
+      { value_text: fact.value_text, value_numeric: fact.value_numeric, unit: fact.unit,
+        period_label: fact.period_label, level: fact.level, status: fact.status },
+      patch);
+    toast("Đã lưu thông tin.");
+    await loadAll();
+  } catch(e) { toast("Không lưu được thông tin: " + e.message); }
 }
 async function saveFeedbackStatus(id){
   if (!isAdmin) return;
