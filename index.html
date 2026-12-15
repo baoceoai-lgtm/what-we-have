@@ -151,8 +151,9 @@ footer .fbrand{font-weight:800;letter-spacing:.2em;color:var(--ink);font-size:13
     <p id="loadingMsg">Đang tải hồ sơ Quảng Ngãi…</p>
   </div>
 
-<!-- Bảng dự án lớn Quảng Ngãi — fragment gắn vào trang Chúng ta có gì? (chungtacogi.vn), cập nhật 15/12/2026 -->
-<details class="duanlon" open style="background:#ffffff;border:1px solid #dde5ec;border-radius:16px;padding:20px 22px;margin:18px 0;font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;color:#14232f">
+<!-- Bảng dự án lớn Quảng Ngãi (cập nhật 15/12/2026): render() chèn vào trong mục 03 Kinh tế -->
+<template id="bangDuAnLonTpl">
+<details class="duanlon" open style="background:#fbfcfd;border:1px solid #dde5ec;border-radius:16px;padding:20px 22px;margin:18px 0 0;font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;color:#14232f">
   <summary style="cursor:pointer;font-size:22px;font-weight:800;color:#0b2e4f">Các dự án lớn đang triển khai trên địa bàn tỉnh</summary>
   <p style="color:#5d6f7f;font-size:13.5px;margin:6px 0 12px">Bảng dữ liệu nhanh · Cập nhật 15/12/2026 · Vốn bố trí năm 2027 theo từng dự án: Chưa công bố</p>
   <div style="overflow-x:auto;-webkit-overflow-scrolling:touch">
@@ -187,6 +188,7 @@ footer .fbrand{font-weight:800;letter-spacing:.2em;color:var(--ink);font-size:13
   </ul>
 </details>
 <style>.duanlon tbody tr:nth-child(even){background:#f4f7f9}.duanlon tbody td{padding:9px 12px;border-top:1px solid #dde5ec;vertical-align:top}.duanlon tbody tr:hover{background:#e6f3ef}</style>
+</template>
 </main>
 
 <footer>
@@ -507,7 +509,12 @@ html += '<li class="fact' + (locked ? " locked" : "") + '">'
 + feedbackHtml(f)
 + '</li>';
 }
-html += '</ul></section>';
+html += '</ul>';
+if (sec.n === 3){
+const tpl = document.getElementById("bangDuAnLonTpl");
+if (tpl) html += tpl.innerHTML;
+}
+html += '</section>';
 if (sec.n === 1){
 html += '<section class="blk"><h2><span class="no">◆</span> Quảng Ngãi qua hình ảnh</h2><div class="gallery">'
 + '<figure><img src="assets/ly-son.webp" alt="Đảo Lý Sơn" width="768" height="389" loading="lazy" decoding="async"><figcaption>Đặc khu Lý Sơn — đảo tiền tiêu trên Biển Đông<span>Nguồn ảnh: nguoinoitieng.net</span></figcaption></figure>'
