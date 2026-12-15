@@ -107,7 +107,8 @@ li.fact.locked{background:linear-gradient(90deg,var(--p1-bg),rgba(253,240,208,0)
 .gallery figcaption{font-size:13px;padding:9px 12px;color:var(--ink)}
 .gallery figcaption span{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
 .mapwrap{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#e8f2f7;margin:12px 0 4px;position:relative}
-.mapwrap svg{width:100%;height:auto;display:block}
+.mapwrap svg{width:100%;height:auto;display:block;touch-action:pan-y;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+.mapwrap svg a{-webkit-user-drag:none}
 .mapwrap .xa{cursor:pointer}
 .mapwrap .xa:hover path,.mapwrap .xa:focus path{fill:#ff8c42}
 .maptools{position:absolute;top:10px;left:10px;display:flex;gap:6px;z-index:2}
@@ -712,16 +713,62 @@ function setupMap96(){
       const zi=$("#mapZoomIn"),zo=$("#mapZoomOut"),zr=$("#mapZoomReset");
       if(zi)zi.onclick=()=>zoom(0.6); if(zo)zo.onclick=()=>zoom(1/0.6);
       if(zr)zr.onclick=()=>{map96View=[0,0,1160,1000];apply();};
-      let drag=null;
-      svg.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,v:[...map96View]};});
+      /* Cuộn dọc trang luôn được ưu tiên: touch-action:pan-y (CSS) để trình duyệt
+         cuộn trang khi vuốt dọc trên bản đồ; không gắn wheel handler.
+         Kéo bản đồ chỉ khi đã phóng to và kéo ngang/chủ đích; chụm hai ngón để phóng. */
+      const pointers=new Map(); let drag=null, pinch=null, suppressClick=false;
+      svg.addEventListener("dragstart",e=>e.preventDefault());
+      svg.addEventListener("click",e=>{
+        if(suppressClick){suppressClick=false;e.preventDefault();e.stopPropagation();}
+      },true);
+      svg.addEventListener("pointerdown",e=>{
+        if(pointers.size===0) suppressClick=false;
+        pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+        if(pointers.size===2){
+          const p=[...pointers.values()];
+          pinch={d:Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y),v:[...map96View],
+                 cx:(p[0].x+p[1].x)/2,cy:(p[0].y+p[1].y)/2};
+          drag=null; suppressClick=true;
+        } else if(pointers.size===1){
+          drag={x:e.clientX,y:e.clientY,v:[...map96View],pan:false,dead:false};
+        }
+      });
       svg.addEventListener("pointermove",e=>{
-        if(!drag||map96View[2]>=1160) return;
+        if(!pointers.has(e.pointerId)) return;
+        pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+        if(pinch&&pointers.size===2){
+          const p=[...pointers.values()];
+          const d=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);
+          if(d<10||pinch.d<10) return;
+          const r=svg.getBoundingClientRect();
+          const w=Math.min(1160,Math.max(145,pinch.v[2]*pinch.d/d)), h=w*1000/1160;
+          const fx=((pinch.cx-r.left)/r.width), fy=((pinch.cy-r.top)/r.height);
+          const ax=pinch.v[0]+fx*pinch.v[2], ay=pinch.v[1]+fy*pinch.v[3];
+          map96View=[Math.max(0,Math.min(1160-w,ax-fx*w)),
+                     Math.max(0,Math.min(1000-h,ay-fy*h)),w,h];
+          apply(); return;
+        }
+        if(!drag||drag.dead) return;
+        const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
+        if(Math.hypot(dx,dy)>8) suppressClick=true;
+        if(!drag.pan){
+          if(Math.hypot(dx,dy)<=6) return;
+          /* Vuốt/kéo dọc là cuộn trang, không bắt làm kéo bản đồ.
+             Ở mức toàn cảnh cũng không kéo bản đồ. */
+          if(Math.abs(dy)>=Math.abs(dx)||map96View[2]>=1160){drag.dead=true;return;}
+          drag.pan=true;
+        }
         const k=map96View[2]/svg.clientWidth;
-        map96View[0]=Math.max(0,Math.min(1160-map96View[2],drag.v[0]-(e.clientX-drag.x)*k));
-        map96View[1]=Math.max(0,Math.min(1000-map96View[3],drag.v[1]-(e.clientY-drag.y)*k));
+        map96View[0]=Math.max(0,Math.min(1160-map96View[2],drag.v[0]-dx*k));
+        map96View[1]=Math.max(0,Math.min(1000-map96View[3],drag.v[1]-dy*k));
         apply();
       });
-      ["pointerup","pointerleave"].forEach(ev=>svg.addEventListener(ev,()=>drag=null));
+      const endPointer=e=>{
+        pointers.delete(e.pointerId);
+        if(pointers.size<2) pinch=null;
+        if(pointers.size===0) drag=null;
+      };
+      ["pointerup","pointercancel","pointerleave"].forEach(ev=>svg.addEventListener(ev,endPointer));
     }catch(e){ const b=$("#map96Body"); if(b)b.textContent="Chưa tải được bản đồ, vui lòng chọn xã, phường ở danh sách bên dưới."; map96Loaded=false; }
   };
   if("IntersectionObserver" in window){
