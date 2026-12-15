@@ -82,6 +82,7 @@ li.fact.locked{background:linear-gradient(90deg,var(--p1-bg),rgba(253,240,208,0)
 .fold>summary .no{color:var(--accent)}
 .fold>summary .hint{margin-left:auto;font-size:12.5px;font-weight:600;color:var(--muted);white-space:nowrap}
 .fold[open]>summary .hint{display:none}
+.fold:not([open])>*:not(summary){display:none!important}
 section.blk.foldblk{padding:10px 22px}
 .fold.sub{border-top:1px solid var(--line);margin-top:6px}
 .fold.sub>summary{font-size:17px;padding:12px 0}
