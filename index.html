@@ -101,6 +101,13 @@ li.fact.locked{background:linear-gradient(90deg,var(--p1-bg),rgba(253,240,208,0)
 .gallery img{width:100%;height:170px;object-fit:cover;display:block}
 .gallery figcaption{font-size:13px;padding:9px 12px;color:var(--ink)}
 .gallery figcaption span{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+.communesearch{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 13px;font:inherit;font-size:15px;margin:10px 0 4px}
+.communegroup{font-weight:800;color:var(--accent2);margin:16px 0 8px}
+.communegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.communegrid a{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:14px;background:#fbfcfd}
+.communegrid a:hover{border-color:var(--accent);color:var(--accent)}
+.communegrid a span{color:var(--muted);font-size:12px;display:block}
+@media (max-width:720px){.communegrid{grid-template-columns:repeat(2,1fr)}}
 .remember{margin:6px 0 0;padding-left:22px}
 .remember li{margin:8px 0;font-size:16px}
 .sources{margin:4px 0 0;padding-left:20px}
@@ -210,6 +217,9 @@ const SECTIONS = [
 { n: 4, name: "Văn hóa – xã hội" },
 { n: 5, name: "Đặc điểm nổi bật" }
 ];
+const COMMUNES=[["Phường", "Cẩm Thành", "cam-thanh", "QN"], ["Phường", "Đăk Bla", "dak-bla", "KT"], ["Phường", "Đăk Cấm", "dak-cam", "KT"], ["Phường", "Đức Phổ", "duc-pho", "QN"], ["Phường", "Kon Tum", "kon-tum", "KT"], ["Phường", "Nghĩa Lộ", "nghia-lo", "QN"], ["Phường", "Sa Huỳnh", "sa-huynh", "QN"], ["Phường", "Trà Câu", "tra-cau", "QN"], ["Phường", "Trương Quang Trọng", "truong-quang-trong", "QN"], ["Xã", "An Phú", "an-phu", "QN"], ["Xã", "Ba Dinh", "ba-dinh", "QN"], ["Xã", "Ba Động", "ba-dong", "QN"], ["Xã", "Ba Gia", "ba-gia", "QN"], ["Xã", "Ba Tô", "ba-to", "QN"], ["Xã", "Ba Tơ", "ba-to-2", "QN"], ["Xã", "Ba Vinh", "ba-vinh", "QN"], ["Xã", "Ba Vì", "ba-vi", "QN"], ["Xã", "Ba Xa", "ba-xa", "QN"], ["Xã", "Bình Chương", "binh-chuong", "QN"], ["Xã", "Bình Minh", "binh-minh", "QN"], ["Xã", "Bình Sơn", "binh-son", "QN"], ["Xã", "Bờ Y", "bo-y", "KT"], ["Xã", "Cà Đam", "ca-dam", "QN"], ["Xã", "Dục Nông", "duc-nong", "KT"], ["Xã", "Đăk Hà", "dak-ha", "KT"], ["Xã", "Đăk Kôi", "dak-koi", "KT"], ["Xã", "Đăk Long", "dak-long", "KT"], ["Xã", "Đăk Mar", "dak-mar", "KT"], ["Xã", "Đăk Môn", "dak-mon", "KT"], ["Xã", "Đăk Pék", "dak-pek", "KT"], ["Xã", "Đăk Plô", "dak-plo", "KT"], ["Xã", "Đăk Pxi", "dak-pxi", "KT"], ["Xã", "Đăk Rơ Wa", "dak-ro-wa", "KT"], ["Xã", "Đăk Rve", "dak-rve", "KT"], ["Xã", "Đăk Sao", "dak-sao", "KT"], ["Xã", "Đăk Tô", "dak-to", "KT"], ["Xã", "Đăk Tờ Kan", "dak-to-kan", "KT"], ["Xã", "Đăk Ui", "dak-ui", "KT"], ["Xã", "Đặng Thùy Trâm", "dang-thuy-tram", "QN"], ["Xã", "Đình Cương", "dinh-cuong", "QN"], ["Xã", "Đông Sơn", "dong-son", "QN"], ["Xã", "Đông Trà Bồng", "dong-tra-bong", "QN"], ["Xã", "Ia Chim", "ia-chim", "KT"], ["Xã", "Ia Đal", "ia-dal", "KT"], ["Xã", "Ia Tơi", "ia-toi", "KT"], ["Xã", "Khánh Cường", "khanh-cuong", "QN"], ["Xã", "Kon Braih", "kon-braih", "KT"], ["Xã", "Kon Đào", "kon-dao", "KT"], ["Xã", "Kon Plông", "kon-plong", "KT"], ["Xã", "Lân Phong", "lan-phong", "QN"], ["Xã", "Long Phụng", "long-phung", "QN"], ["Xã", "Măng Bút", "mang-but", "KT"], ["Xã", "Măng Đen", "mang-den", "KT"], ["Xã", "Măng Ri", "mang-ri", "KT"], ["Xã", "Minh Long", "minh-long", "QN"], ["Xã", "Mỏ Cày", "mo-cay", "QN"], ["Xã", "Mô Rai", "mo-rai", "KT"], ["Xã", "Mộ Đức", "mo-duc", "QN"], ["Xã", "Nghĩa Giang", "nghia-giang", "QN"], ["Xã", "Nghĩa Hành", "nghia-hanh", "QN"], ["Xã", "Ngọc Linh", "ngoc-linh", "KT"], ["Xã", "Ngọk Bay", "ngok-bay", "KT"], ["Xã", "Ngọk Réo", "ngok-reo", "KT"], ["Xã", "Ngọk Tụ", "ngok-tu", "KT"], ["Xã", "Nguyễn Nghiêm", "nguyen-nghiem", "QN"], ["Xã", "Phước Giang", "phuoc-giang", "QN"], ["Xã", "Rờ Kơi", "ro-koi", "KT"], ["Xã", "Sa Bình", "sa-binh", "KT"], ["Xã", "Sa Loong", "sa-loong", "KT"], ["Xã", "Sa Thầy", "sa-thay", "KT"], ["Xã", "Sơn Hà", "son-ha", "QN"], ["Xã", "Sơn Hạ", "son-ha-2", "QN"], ["Xã", "Sơn Kỳ", "son-ky", "QN"], ["Xã", "Sơn Linh", "son-linh", "QN"], ["Xã", "Sơn Mai", "son-mai", "QN"], ["Xã", "Sơn Tây", "son-tay", "QN"], ["Xã", "Sơn Tây Hạ", "son-tay-ha", "QN"], ["Xã", "Sơn Tây Thượng", "son-tay-thuong", "QN"], ["Xã", "Sơn Thủy", "son-thuy", "QN"], ["Xã", "Sơn Tịnh", "son-tinh", "QN"], ["Xã", "Tây Trà", "tay-tra", "QN"], ["Xã", "Tây Trà Bồng", "tay-tra-bong", "QN"], ["Xã", "Thanh Bồng", "thanh-bong", "QN"], ["Xã", "Thiện Tín", "thien-tin", "QN"], ["Xã", "Thọ Phong", "tho-phong", "QN"], ["Xã", "Tịnh Khê", "tinh-khe", "QN"], ["Xã", "Trà Bồng", "tra-bong", "QN"], ["Xã", "Trà Giang", "tra-giang", "QN"], ["Xã", "Trường Giang", "truong-giang", "QN"], ["Xã", "Tu Mơ Rông", "tu-mo-rong", "KT"], ["Xã", "Tư Nghĩa", "tu-nghia", "QN"], ["Xã", "Vạn Tường", "van-tuong", "QN"], ["Xã", "Vệ Giang", "ve-giang", "QN"], ["Xã", "Xốp", "xop", "KT"], ["Xã", "Ya Ly", "ya-ly", "KT"], ["Đặc khu", "Lý Sơn", "ly-son", "QN"]];
+const XA_SLUG = new URLSearchParams(location.search).get("xa");
+const XA_INFO = XA_SLUG ? COMMUNES.find(c => c[2] === XA_SLUG) : null;
 const FEEDBACK_CATEGORIES = {
 bao_sai: "Báo thông tin chưa đúng",
 bo_sung_nguon: "Bổ sung nguồn",
@@ -325,11 +335,16 @@ restoreSession();
 await ensureFreshSession();
 const FACT_COLS = "id,section,indicator,value_text,value_numeric,unit,period_label,level,status,source_id,is_p1_locked,created_at";
 const [locs, feedback, sources] = await Promise.all([
-api("locations?slug=eq.quang-ngai&select=id"),
+api("locations?slug=eq." + encodeURIComponent(XA_SLUG || "quang-ngai") + "&select=id,name,slug"),
 api("feedback?select=id,fact_id,reader_name,category,content,status,created_at&order=created_at.asc"),
 api("sources?select=id,title,publisher,url&order=retrieved_at.asc")
 ]);
-if (!locs || !locs.length) throw new Error("Không tìm thấy địa phương quang-ngai");
+if (!locs || !locs.length){
+if (!XA_SLUG) throw new Error("Không tìm thấy địa phương quang-ngai");
+DB.location = { id: null, slug: XA_SLUG, name: XA_INFO ? XA_INFO[0] + " " + XA_INFO[1] : XA_SLUG };
+DB.facts = []; DB.profile = null; DB.queue = [];
+await loadIdentity(); render(); return;
+}
 DB.location = locs[0];
 DB.feedback = feedback;
 DB.sources = sources;
@@ -355,6 +370,16 @@ return Number(v).toLocaleString("vi-VN", { maximumFractionDigits: 2 }) + (unit ?
 }
 function renderStats(){
 const area = factBy("area_km2"), pop = factBy("population"), grdp = factBy("grdp_growth_2025"), units = factBy("commune_level_units");
+if (XA_SLUG){
+const lbls = document.querySelectorAll("#statsBar .lbl");
+lbls[0].textContent = "Diện tích tự nhiên"; lbls[1].textContent = "Dân số 2025";
+lbls[2].textContent = "Loại đơn vị"; lbls[3].textContent = "Thuộc tỉnh";
+const n = document.querySelectorAll("#statsBar .num");
+n[0].textContent = area ? fmtNum(area.value_numeric, "km²") : "Đang cập nhật";
+n[1].textContent = pop ? fmtNum(pop.value_numeric, "người") : "Đang cập nhật";
+n[2].textContent = XA_INFO ? XA_INFO[0] : "—"; n[3].textContent = "Quảng Ngãi";
+return;
+}
 const nums = document.querySelectorAll("#statsBar .num");
 if (area) nums[0].textContent = fmtNum(area.value_numeric, "km²");
 if (pop) nums[1].textContent = fmtNum(pop.value_numeric, "người");
@@ -483,8 +508,11 @@ const adminBtn = $("#adminBtn");
 adminBtn.hidden = !(session || adminMode());
 adminBtn.textContent = session ? (isAdmin ? "Quản trị · Đăng xuất" : "Đăng xuất") : "Quản trị";
 let html = adminHtml();
-html += '<section class="blk"><h2>' + esc(DB.profile ? DB.profile.title : "Quảng Ngãi có gì?") + '</h2>';
-html += '<div class="secsub">Tỉnh Quảng Ngãi · Địa giới hành chính từ 01/7/2025 (sáp nhập Kon Tum và Quảng Ngãi cũ theo Nghị quyết 202/2025/QH15)</div>';
+const locName = DB.location && DB.location.name ? DB.location.name : "Quảng Ngãi";
+html += '<section class="blk"><h2>' + esc(DB.profile ? DB.profile.title : (XA_SLUG ? locName + " có gì?" : "Quảng Ngãi có gì?")) + '</h2>';
+html += XA_SLUG
+? '<div class="secsub">' + esc(locName) + ' · Tỉnh Quảng Ngãi · Địa giới hành chính từ 01/7/2025 (Nghị quyết 1677/NQ-UBTVQH15) · <a href="./">← Tổng quan tỉnh Quảng Ngãi</a></div>'
+: '<div class="secsub">Tỉnh Quảng Ngãi · Địa giới hành chính từ 01/7/2025 (sáp nhập Kon Tum và Quảng Ngãi cũ theo Nghị quyết 202/2025/QH15)</div>';
 html += '<div class="filters" id="filters">'
 + '<button data-f="all">Tất cả</button>'
 + '<button data-f="p1">Chỉ P1 chủ sở hữu duyệt</button>'
@@ -493,11 +521,12 @@ html += '<div class="filters" id="filters">'
 + '<button data-f="p3">Chỉ P3</button></div></section>';
 html += '<nav class="sections"><div class="wrap" style="padding-left:0;padding-right:0">'
 + SECTIONS.map(s => '<a href="#phan-' + s.n + '">0' + s.n + ' · ' + esc(s.name) + '</a>').join("")
-+ '<a href="#dieu-can-nho">5 điều cần nhớ</a><a href="#nguon">Nguồn dữ liệu</a></div></nav>';
++ '<a href="#dieu-can-nho">5 điều cần nhớ</a><a href="#nguon">Nguồn dữ liệu</a>'
++ (XA_SLUG ? '' : '<a href="#xa-phuong">96 xã, phường</a>') + '</div></nav>';
 for (const sec of SECTIONS){
 const items = DB.facts.filter(f => f.section === sec.n && factVisible(f));
 html += '<section class="blk" id="phan-' + sec.n + '"><h2><span class="no">0' + sec.n + '</span> ' + esc(sec.name) + '</h2><ul class="facts">';
-if (!items.length) html += '<li class="fact"><span class="facttext" style="color:var(--muted)">Chưa có thông tin ở mức lọc này.</span></li>';
+if (!items.length) html += '<li class="fact"><span class="facttext" style="color:var(--muted)">' + (XA_SLUG && filterMode === "all" ? "Đang cập nhật dữ liệu." : "Chưa có thông tin ở mức lọc này.") + '</span></li>';
 for (const f of items){
 const locked = f.is_p1_locked === true;
 html += '<li class="fact' + (locked ? " locked" : "") + '">'
@@ -510,12 +539,12 @@ html += '<li class="fact' + (locked ? " locked" : "") + '">'
 + '</li>';
 }
 html += '</ul>';
-if (sec.n === 3){
+if (sec.n === 3 && !XA_SLUG){
 const tpl = document.getElementById("bangDuAnLonTpl");
 if (tpl) html += tpl.innerHTML;
 }
 html += '</section>';
-if (sec.n === 1){
+if (sec.n === 1 && !XA_SLUG){
 html += '<section class="blk"><h2><span class="no">◆</span> Quảng Ngãi qua hình ảnh</h2><div class="gallery">'
 + '<figure><img src="assets/ly-son.webp" alt="Đảo Lý Sơn" width="768" height="389" loading="lazy" decoding="async"><figcaption>Đặc khu Lý Sơn — đảo tiền tiêu trên Biển Đông<span>Nguồn ảnh: nguoinoitieng.net</span></figcaption></figure>'
 + '<figure><img src="assets/dung-quat.webp" alt="Khu kinh tế Dung Quất" width="720" height="439" loading="lazy" decoding="async"><figcaption>Khu kinh tế Dung Quất — hạt nhân công nghiệp của tỉnh<span>Nguồn ảnh: Báo Lâm Đồng</span></figcaption></figure>'
@@ -527,12 +556,30 @@ if (DB.profile && Array.isArray(DB.profile.five_things_to_remember) && DB.profil
 html += '<section class="blk" id="dieu-can-nho"><h2><span class="no">★</span> 5 điều cần nhớ</h2><ol class="remember">'
 + DB.profile.five_things_to_remember.map(x => '<li>' + esc(x) + '</li>').join("") + '</ol></section>';
 }
-if (DB.sources.length){
+const shownSources = XA_SLUG ? DB.sources.filter(s => DB.facts.some(f => f.source_id === s.id)) : DB.sources;
+if (shownSources.length){
 html += '<section class="blk" id="nguon"><h2><span class="no">§</span> Nguồn dữ liệu</h2><ul class="sources">'
-+ DB.sources.map(s => '<li><strong>' + esc(s.title) + '</strong>' + (s.publisher ? ' — ' + esc(s.publisher) : '') + (s.url ? ' · <a href="' + esc(s.url) + '" target="_blank" rel="noopener">Xem nguồn</a>' : '') + '</li>').join("")
++ shownSources.map(s => '<li><strong>' + esc(s.title) + '</strong>' + (s.publisher ? ' — ' + esc(s.publisher) : '') + (s.url ? ' · <a href="' + esc(s.url) + '" target="_blank" rel="noopener">Xem nguồn</a>' : '') + '</li>').join("")
 + '</ul><div class="secsub">Cập nhật gần nhất: ' + esc(DB.profile ? new Date(DB.profile.updated_at).toLocaleString("vi-VN") : "") + '</div></section>';
 }
+if (!XA_SLUG){
+const grp = (code, label) => '<div class="communegroup">' + label + '</div><div class="communegrid">'
++ COMMUNES.filter(c => c[3] === code).map(c =>
+'<a href="?xa=' + c[2] + '" data-commune="' + esc((c[0] + " " + c[1]).toLowerCase()) + '">' + esc(c[1]) + '<span>' + esc(c[0]) + '</span></a>').join("") + '</div>';
+html += '<section class="blk" id="xa-phuong"><h2><span class="no">▦</span> 96 xã, phường, đặc khu</h2>'
++ '<div class="secsub">86 xã · 9 phường · 1 đặc khu (Nghị quyết 1677/NQ-UBTVQH15, từ 01/7/2025). Bấm tên để xem hồ sơ từng xã, phường.</div>'
++ '<input class="communesearch" id="communeSearch" type="search" placeholder="Tìm xã, phường theo tên…" aria-label="Tìm xã, phường theo tên">'
++ grp("QN", "Khu vực Quảng Ngãi cũ (56 đơn vị)") + grp("KT", "Khu vực Kon Tum cũ (40 đơn vị)")
++ '</section>';
+}
 $("#profileRoot").innerHTML = html;
+const cs = $("#communeSearch");
+if (cs) cs.addEventListener("input", () => {
+const q = cs.value.trim().toLowerCase();
+document.querySelectorAll("[data-commune]").forEach(a => {
+a.style.display = !q || a.dataset.commune.includes(q) ? "" : "none";
+});
+});
 document.querySelectorAll("#filters button").forEach(b => {
 if (b.dataset.f === filterMode) b.classList.add("active");
 b.addEventListener("click", () => { filterMode = b.dataset.f; render(); });
