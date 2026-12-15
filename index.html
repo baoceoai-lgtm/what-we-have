@@ -28,17 +28,22 @@
 html{scroll-behavior:smooth}
 body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
 .wrap{max-width:1020px;margin:0 auto;padding:0 18px}
-.hero{position:relative;color:#fff;overflow:hidden;background:var(--deep)}
-.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.8}
-.hero .shade{position:absolute;inset:0;background:linear-gradient(100deg,rgba(7,30,52,.88) 30%,rgba(7,30,52,.45) 70%,rgba(7,30,52,.25))}
-.hero .inner{position:relative;padding:52px 0 40px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.24em;font-size:14px}
-.brand .dot{width:11px;height:11px;border-radius:3px;background:#39c39a;display:inline-block}
-.hero h1{font-size:42px;line-height:1.15;margin:16px 0 8px;max-width:640px}
-.hero .tagline{font-size:19px;margin:0;opacity:.96}
-.hero .philosophy{margin:14px 0 0;max-width:620px;font-size:14.5px;opacity:.88}
-.hero .credit{position:relative;font-size:11.5px;opacity:.75;padding:0 0 12px;text-align:right}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:-26px 0 6px;position:relative;z-index:2}
+.hero{background:#fff;border-bottom:1px solid var(--line);text-align:center}
+.hero .inner{padding:30px 0 24px}
+.brand{display:flex;align-items:center;justify-content:center;gap:9px;font-weight:800;letter-spacing:.14em;font-size:26px;color:var(--deep)}
+.brand .dot{width:12px;height:12px;border-radius:3px;background:#39c39a;display:inline-block}
+.hero h1{font-size:19px;font-weight:600;line-height:1.35;margin:8px auto 2px;color:var(--ink)}
+.hero .tagline{font-size:14.5px;margin:0;color:var(--accent);font-weight:600}
+.herosearch{max-width:580px;margin:18px auto 0;display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:4px 8px 4px 20px;background:#fff;box-shadow:0 1px 6px rgba(11,46,79,.10)}
+.herosearch:focus-within{box-shadow:0 2px 10px rgba(11,46,79,.18);border-color:#c4d2de}
+.herosearch input{flex:1;min-width:0;border:none;outline:none;font:inherit;font-size:16px;padding:9px 0;background:transparent;color:var(--ink)}
+.herosearch button{border:none;background:var(--accent);color:#fff;border-radius:999px;padding:9px 20px;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
+.herosearch button:hover{background:#0a654e}
+.hero .quicklinks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 0}
+.hero .quicklinks a{text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 15px;font-size:13.5px}
+.hero .quicklinks a:hover{border-color:var(--accent);color:var(--accent)}
+.hero .philosophy{margin:14px auto 0;max-width:640px;font-size:13px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 6px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px}
 .stat .num{font-size:25px;font-weight:800;color:var(--accent2);line-height:1.15}
 .stat .lbl{font-size:13px;color:var(--muted);margin-top:2px}
@@ -130,7 +135,8 @@ footer .fbrand{font-weight:800;letter-spacing:.2em;color:var(--ink);font-size:13
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:10px;padding:11px 18px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;max-width:92vw;text-align:center;z-index:50}
 #toast.show{opacity:1}
 @media (max-width:720px){
-.hero h1{font-size:31px}
+.brand{font-size:21px}
+.hero .inner{padding:22px 0 18px}
 .stats{grid-template-columns:repeat(2,1fr)}
 .gallery{grid-template-columns:1fr}
 .gallery img{height:190px}
@@ -141,15 +147,21 @@ footer .fbrand{font-weight:800;letter-spacing:.2em;color:var(--ink);font-size:13
 <body>
 
 <header class="hero">
-  <img class="bg" src="assets/banner-dung-quat-v2.webp" srcset="assets/banner-dung-quat-v2-960.webp 960w, assets/banner-dung-quat-v2.webp 1920w" sizes="100vw" alt="Khu kinh tế Dung Quất, Quảng Ngãi: nhà máy lọc dầu, khu liên hợp thép Hòa Phát và cảng biển lúc chạng vạng" width="1920" height="720" fetchpriority="high" decoding="async">
-  <div class="shade"></div>
   <div class="wrap inner">
     <div class="brand"><span class="dot"></span>CHÚNG TA CÓ GÌ?</div>
     <h1>Thông tin kinh tế xã hội của địa phương</h1>
     <p class="tagline">Hiểu nhanh – Nhớ lâu – Nhận thức toàn diện</p>
-    <p class="philosophy">Mỗi địa phương được trình bày trong một cấu trúc thống nhất 5 phần, đọc trong 3–5 phút. Độ tin cậy ghi rõ theo 3 mức: <strong>P1</strong> chủ sở hữu phê duyệt · <strong>P2</strong> đã xác minh theo quy tắc · <strong>P3</strong> suy luận chưa đủ chứng cứ.</p>
+    <form class="herosearch" id="heroSearchForm" role="search">
+      <input id="heroSearch" type="search" placeholder="Tìm xã, phường, đặc khu… (ví dụ: Bình Sơn, Măng Đen, Lý Sơn)" aria-label="Tìm xã, phường, đặc khu theo tên" autocomplete="off">
+      <button type="submit">Tìm</button>
+    </form>
+    <nav class="quicklinks" aria-label="Đi nhanh">
+      <a href="#phan-1">Tổng quan Quảng Ngãi</a>
+      <a href="#xa-phuong">96 xã, phường, đặc khu</a>
+      <a href="#xa-phuong">Bản đồ</a>
+    </nav>
+    <p class="philosophy">Mỗi địa phương trình bày thống nhất 5 phần, đọc trong 3–5 phút. Độ tin cậy: <strong>P1</strong> chủ sở hữu phê duyệt · <strong>P2</strong> đã xác minh · <strong>P3</strong> chưa đủ chứng cứ.</p>
   </div>
-  <div class="wrap credit">Ảnh nền ghép: Khu kinh tế Dung Quất — Nguồn ảnh: Kinh tế Môi trường, Báo Đầu tư, Tuổi Trẻ</div>
 </header>
 
 <main class="wrap">
@@ -247,6 +259,18 @@ let isAdmin = false;
 const $ = s => document.querySelector(s);
 function esc(s){ return (s ?? "").toString().replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 function toast(msg){ const t = $("#toast"); t.textContent = msg; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"), 3400); }
+function applyCommuneQuery(q){
+const cs = $("#communeSearch");
+if (cs){ cs.value = q; cs.dispatchEvent(new Event("input")); }
+const sec = $("#xa-phuong");
+if (sec) sec.scrollIntoView({ behavior: "smooth" });
+}
+$("#heroSearchForm").addEventListener("submit", ev => {
+ev.preventDefault();
+const q = $("#heroSearch").value.trim();
+if (XA_SLUG){ location.href = "/?tim=" + encodeURIComponent(q) + "#xa-phuong"; return; }
+applyCommuneQuery(q);
+});
 function authHeaders(extra = {}){
 return { "apikey": PUBLISHABLE_KEY,
 "Authorization": "Bearer " + (session ? session.access_token : PUBLISHABLE_KEY),
@@ -582,7 +606,7 @@ html += '<section class="blk" id="xa-phuong"><h2><span class="no">▦</span> 96 
 + '<div class="secsub">86 xã · 9 phường · 1 đặc khu (Nghị quyết 1677/NQ-UBTVQH15, từ 01/7/2025). Bấm vào từng xã, phường trên bản đồ hoặc tên bên dưới để xem hồ sơ.</div>'
 + '<div class="mapwrap" id="map96"><div class="maptools"><button type="button" id="mapZoomIn" aria-label="Phóng to bản đồ">+</button><button type="button" id="mapZoomOut" aria-label="Thu nhỏ bản đồ">−</button><button type="button" id="mapZoomReset" aria-label="Xem toàn tỉnh">⌂</button><button type="button" id="mapRoads" aria-pressed="true" title="Hiện hoặc ẩn quốc lộ, tỉnh lộ">Hiện đường</button></div><div id="map96Body" style="padding:28px;text-align:center;color:var(--muted)">Đang tải bản đồ 96 xã, phường…</div></div>'
 + '<div class="maplegend"><span><i style="background:linear-gradient(90deg,#a8d8b9 0 25%,#f9e79f 25% 50%,#aed6f1 50% 75%,#d2b4de 75%)"></i>Mỗi xã một màu, khác màu xã kề bên</span><span><i style="background:#f9c5d5;border:2.5px solid #6c3483"></i>Phường (viền tím đậm)</span><span><i style="background:#5aa9e6"></i>Đặc khu Lý Sơn</span><span id="legendQL"><i style="background:#c0392b;height:4px;border-radius:2px"></i>Quốc lộ, cao tốc</span><span id="legendDT"><i style="background:#e67e22;height:3px;border-radius:2px"></i>Tỉnh lộ</span><span>Phía Đông là Quảng Ngãi cũ, phía Tây là Kon Tum cũ</span></div>'
-+ '<div class="mapnote">Ranh giới cấp xã tô đậm, ranh giới tỉnh đậm hơn; tên xã lớn hiện sẵn, phóng to để xem tên các xã còn lại. Bấm vào xã để mở hồ sơ. Dữ liệu ranh giới: bản đồ tham chiếu đơn vị hành chính Việt Nam của Nhà xuất bản Tài nguyên – Môi trường và Bản đồ Việt Nam (sapnhap.bando.com.vn), qua bộ dữ liệu mở vietnamese-provinces-database (MIT). Đường giao thông: © OpenStreetMap contributors (ODbL), qua OpenFreeMap. Đã đơn giản hóa để tải nhanh; chỉ để tham khảo, không thay hồ sơ địa giới chính thức.</div>'
++ '<div class="mapnote">Ranh giới cấp xã tô đậm, ranh giới tỉnh đậm hơn; đủ tên 96 xã, phường, đặc khu. Bấm vào xã để mở hồ sơ. Dữ liệu ranh giới: bản đồ tham chiếu đơn vị hành chính Việt Nam của Nhà xuất bản Tài nguyên – Môi trường và Bản đồ Việt Nam (sapnhap.bando.com.vn), qua bộ dữ liệu mở vietnamese-provinces-database (MIT). Đường giao thông: © OpenStreetMap contributors (ODbL), qua OpenFreeMap. Đã đơn giản hóa để tải nhanh; chỉ để tham khảo, không thay hồ sơ địa giới chính thức.</div>'
 + '<input class="communesearch" id="communeSearch" type="search" placeholder="Tìm xã, phường theo tên…" aria-label="Tìm xã, phường theo tên">'
 + grp("QN", "Khu vực Quảng Ngãi cũ (56 đơn vị)") + grp("KT", "Khu vực Kon Tum cũ (40 đơn vị)")
 + '</section>';
@@ -636,6 +660,11 @@ function setupMap96(){
 }
 setupMap96();
 const cs = $("#communeSearch");
+if (cs && !cs.dataset.timApplied){
+cs.dataset.timApplied = "1";
+const tim = new URLSearchParams(location.search).get("tim");
+if (tim){ const hs = $("#heroSearch"); if (hs) hs.value = tim; applyCommuneQuery(tim); }
+}
 if (cs) cs.addEventListener("input", () => {
 const q = cs.value.trim().toLowerCase();
 document.querySelectorAll("[data-commune]").forEach(a => {
