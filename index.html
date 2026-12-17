@@ -482,7 +482,7 @@ const FACT_COLS = "id,section,indicator,value_text,value_numeric,unit,period_lab
 const [locs, feedback, sources] = await Promise.all([
 api("locations?slug=eq." + encodeURIComponent(XA_SLUG || "quang-ngai") + "&select=id,name,slug"),
 api("feedback?select=id,fact_id,reader_name,category,content,status,created_at&order=created_at.asc"),
-api("sources?select=id,title,publisher,url&order=retrieved_at.asc")
+api("sources?select=id,title,publisher,url&order=retrieved_at.asc&limit=5000")
 ]);
 if (!locs || !locs.length){
 if (!XA_SLUG) throw new Error("Không tìm thấy địa phương quang-ngai");
