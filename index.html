@@ -107,8 +107,13 @@ section.blk.foldblk{padding:10px 22px}
 .croptable tr.cropgroup td{background:var(--accent-soft);font-weight:700;color:var(--deep)}
 .croptable tr.cropseason td:first-child{padding-left:30px}
 .croptable .cropnote{color:var(--muted);font-size:12.5px;margin-top:3px;max-width:340px}
-.feedback{margin-top:8px}
-.feedback summary{cursor:pointer;color:var(--muted);font-size:13.5px;width:max-content}
+.feedback{display:inline-block;vertical-align:middle;margin:0 6px 0 0}
+.feedback[open]{display:block;margin-top:8px}
+.feedback summary{list-style:none;border:1px solid var(--line);border-radius:999px;padding:1px 9px;background:var(--surface,#fff)}
+.feedback summary::-webkit-details-marker{display:none}
+.commune-map img{max-width:100%;height:auto;display:block;border-radius:10px}
+.cropsource{color:var(--muted);font-size:13.5px;margin:8px 2px 0}
+.feedback summary{cursor:pointer;color:var(--muted);font-size:12px;width:max-content}
 .feedback summary:hover{color:var(--accent)}
 .feedback-list{list-style:none;margin:8px 0;padding:0 0 0 14px;border-left:2px solid var(--line)}
 .feedback-list li{padding:7px 0;border-top:1px solid #eef2f5}
@@ -549,7 +554,7 @@ return true;
 }
 function feedbackHtml(f){
 const items = feedbackFor(f.id);
-let html = '<details class="feedback"><summary>Phản hồi từ người đọc (' + items.length + ')</summary>';
+let html = '<details class="feedback"><summary title="Phản hồi từ người đọc">Phản hồi (' + items.length + ')</summary>';
 if (items.length){
 html += '<ul class="feedback-list">' + items.map(x =>
 '<li><div>' + esc(x.content) + '</div><div class="feedback-meta">'
@@ -682,10 +687,10 @@ const sourceUrl = source && /^https?:\/\//i.test(source.url || "") ? source.url 
 const detail = [p.field ? "Lĩnh vực: " + p.field : "", ...p.details].filter(Boolean).join(" · ");
 html += '<tr><td><div class="projectname">' + esc(p.name) + '</div>'
 + (detail ? '<div class="projectdetail">' + esc(detail) + '</div>' : "")
-+ adminEditHtml(f) + feedbackHtml(f) + '</td>'
++ adminEditHtml(f) + '</td>'
 + '<td>' + esc(p.investment) + '</td>'
 + '<td>' + esc(p.status || "Chưa công bố") + '</td>'
-+ '<td><span class="badge ' + f.level.toLowerCase() + '">' + esc(f.level) + '</span></td>'
++ '<td><span class="badge ' + f.level.toLowerCase() + '">' + esc(f.level) + '</span>' + feedbackHtml(f) + '</td>'
 + '<td class="projectsource">' + (source
 ? (sourceUrl ? '<a href="' + esc(sourceUrl) + '" target="_blank" rel="noopener">' + esc(source.title) + '</a>' : esc(source.title))
 : "Chưa công bố")
@@ -731,10 +736,10 @@ for (const { f, e } of rows){
 const source = DB.sources.find(s => s.id === f.source_id);
 const sourceUrl = source && /^https?:\/\//i.test(source.url || "") ? source.url : "";
 html += '<tr><td><span class="badge ' + f.level.toLowerCase() + '">' + esc(f.level) + '</span>'
-+ '<span class="projectname">' + esc(e.name) + '</span>'
++ feedbackHtml(f) + '<span class="projectname">' + esc(e.name) + '</span>'
 + (e.type ? '<div class="projectdetail">' + esc(e.type) + '</div>' : "")
 + (source ? '<div class="projectdetail projectsource">Nguồn: ' + (sourceUrl ? '<a href="' + esc(sourceUrl) + '" target="_blank" rel="noopener">' + esc(source.title) + '</a>' : esc(source.title)) + '</div>' : "")
-+ adminEditHtml(f) + feedbackHtml(f) + '</td>'
++ adminEditHtml(f) + '</td>'
 + '<td>' + esc(e.owner) + '</td>'
 + '<td>' + esc(e.capacity) + '</td>'
 + '<td class="energy-note">' + (e.label ? '<span class="energy-label">' + esc(e.label) + '.</span> ' : "") + esc(e.note) + '</td></tr>';
@@ -766,7 +771,7 @@ function cropTableHtml(cropFacts){
 if (!cropFacts.length) return "";
 const rows = cropFacts.map(f => ({ f, c: parseCropFact(f) })).sort((a, b) =>
 (CROP_ORDER.indexOf(a.f.indicator) - CROP_ORDER.indexOf(b.f.indicator)));
-let html = '<details class="fold projectfold" id="cay-trong-dia-ban"><summary>Cây trồng trên địa bàn (' + rows.length + ')<span class="hint">Bấm để mở</span></summary>'
+let html = '<details class="fold projectfold" id="cay-trong-dia-ban"><summary>Cây trồng trên địa bàn (' + rows.length + ') <span class="badge p1">P1</span><span class="hint">Bấm để mở</span></summary>'
 + '<p class="projectnote">Diện tích, năng suất, sản lượng năm 2025 (sơ bộ) theo Niên giám thống kê tỉnh Quảng Ngãi; chỉ hiện cây có số liệu của địa bàn này. Cây lâu năm: diện tích là diện tích hiện có, diện tích cho sản phẩm ghi dưới tên cây, năng suất là số tính toán (sản lượng / diện tích cho sản phẩm).</p>'
 + '<div class="projecttablewrap"><table class="projecttable croptable"><thead><tr>'
 + '<th>Cây trồng</th><th class="num">Diện tích (ha)</th><th class="num">Năng suất (tạ/ha)</th><th class="num">Sản lượng (tấn)</th>'
@@ -777,19 +782,33 @@ if (c.group && c.group !== lastGroup){
 lastGroup = c.group;
 html += '<tr class="cropgroup"><td colspan="4">' + esc(c.group === "Cây hàng năm" ? "I. Cây hàng năm" : "II. Cây lâu năm") + '</td></tr>';
 }
-const source = DB.sources.find(s => s.id === f.source_id);
 const stripUnit = v => String(v).replace(/\s*(ha|tạ\/ha|tấn)$/, "");
-html += '<tr' + (CROP_SEASONS.includes(f.indicator) ? ' class="cropseason"' : "") + '><td><span class="badge ' + f.level.toLowerCase() + '">' + esc(f.level) + '</span>'
-+ '<span class="projectname">' + esc(c.name) + '</span>'
+html += '<tr' + (CROP_SEASONS.includes(f.indicator) ? ' class="cropseason"' : "") + '><td><span class="projectname">' + esc(c.name) + '</span>'
 + (c.bearingArea ? '<div class="projectdetail">Diện tích cho sản phẩm: ' + esc(c.bearingArea) + '</div>' : "")
 + (c.note && c.note !== "Số sơ bộ 2025" ? '<div class="cropnote">' + esc(c.note) + '</div>' : "")
-+ (source ? '<div class="projectdetail projectsource">Nguồn: ' + esc(source.title) + '</div>' : "")
-+ adminEditHtml(f) + feedbackHtml(f) + '</td>'
++ adminEditHtml(f) + '</td>'
 + '<td class="num">' + esc(stripUnit(c.area)) + '</td>'
 + '<td class="num">' + esc(stripUnit(c.yield)) + '</td>'
 + '<td class="num">' + esc(stripUnit(c.production)) + '</td></tr>';
 }
-return html + '</tbody></table></div></details>';
+return html + '</tbody></table></div>'
++ '<p class="cropsource"><span class="badge p1">P1</span>' + feedbackHtml(rows[0].f)
++ 'Nguồn: Niên giám thống kê tỉnh Quảng Ngãi — Bảng 137–171 (cây hàng năm), Bảng 174–204 (cây lâu năm); số sơ bộ 2025.</p></details>';
+}
+function communeMapHtml(){
+return '<details class="fold projectfold" id="ban-do-xa"><summary>Bản đồ địa bàn<span class="hint">Bấm để mở</span></summary>'
++ '<div class="commune-map"><img data-src="assets/ban-do-xa/ban-do-' + esc(XA_SLUG) + '.webp" alt="Bản đồ ' + esc(DB.location ? DB.location.name : "") + ' và các xã giáp ranh" loading="lazy" decoding="async"></div>'
++ '<p class="cropsource">Đường, nhà và nhãn địa danh: © OpenStreetMap contributors. Ranh giới xã chính viền đỏ, xã giáp ranh ghi tên quanh mép; ranh giới tham khảo, không thay hồ sơ địa giới chính thức.</p></details>';
+}
+function setupCommuneMap(){
+const box = document.getElementById("ban-do-xa");
+if (!box || box.dataset.bound) return;
+box.dataset.bound = "1";
+box.addEventListener("toggle", () => {
+if (!box.open) return;
+const img = box.querySelector("img[data-src]");
+if (img){ img.src = img.dataset.src; img.removeAttribute("data-src"); }
+});
 }
 function render(){
 renderStats();
@@ -830,14 +849,15 @@ for (const f of items){
 const locked = f.is_p1_locked === true;
 html += '<li class="fact' + (locked ? " locked" : "") + '">'
 + '<span class="badge ' + f.level.toLowerCase() + '">' + f.level + '</span>'
++ feedbackHtml(f)
 + (locked ? '<span class="locktag">ĐÃ KHÓA P1</span>' : "")
 + '<span class="facttext">' + esc(f.value_text) + '</span>'
 + '<div class="factmeta">' + esc(f.period_label || "") + (f.source_id ? ' · Nguồn: ' + esc(sourceName(f.source_id)) : '') + '</div>'
 + adminEditHtml(f)
-+ feedbackHtml(f)
 + '</li>';
 }
 html += '</ul>';
+if (sec.n === 1 && XA_SLUG) html += communeMapHtml();
 if (sec.n === 3) html += projectTableHtml(projects) + energyTableHtml(energyFacts) + cropTableHtml(cropFacts);
 if (sec.n === 3 && !XA_SLUG){
 const tpl = document.getElementById("bangDuAnLonTpl");
@@ -881,6 +901,7 @@ html += '<section class="blk foldblk" id="xa-phuong"><h2><span class="no">▦</s
 const openFolds = [...document.querySelectorAll("details.fold[open]")].map(d => d.id).filter(Boolean);
 $("#profileRoot").innerHTML = html;
 openFolds.forEach(id => { const d = document.getElementById(id); if (d) d.open = true; });
+setupCommuneMap();
 openFoldTarget(location.hash, false);
 
 let map96SvgText=null, map96Loading=false, map96View=null, mapRoadsOn=true;
