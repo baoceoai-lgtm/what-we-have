@@ -479,10 +479,9 @@ async function loadAll(){
 restoreSession();
 await ensureFreshSession();
 const FACT_COLS = "id,section,indicator,value_text,value_numeric,unit,period_label,level,status,source_id,is_p1_locked,created_at";
-const [locs, feedback, sources] = await Promise.all([
+const [locs, feedback] = await Promise.all([
 api("locations?slug=eq." + encodeURIComponent(XA_SLUG || "quang-ngai") + "&select=id,name,slug"),
-api("feedback?select=id,fact_id,reader_name,category,content,status,created_at&order=created_at.asc"),
-api("sources?select=id,title,publisher,url&order=retrieved_at.asc&limit=5000")
+api("feedback?select=id,fact_id,reader_name,category,content,status,created_at&order=created_at.asc")
 ]);
 if (!locs || !locs.length){
 if (!XA_SLUG) throw new Error("Không tìm thấy địa phương quang-ngai");
@@ -492,7 +491,7 @@ await loadIdentity(); render(); return;
 }
 DB.location = locs[0];
 DB.feedback = feedback;
-DB.sources = sources;
+DB.sources = [];
 const id = DB.location.id;
 const [facts, profs] = await Promise.all([
 api("facts?location_id=eq." + id + "&status=eq.approved&select=" + FACT_COLS + "&order=section.asc,created_at.asc"),
@@ -503,6 +502,10 @@ DB.profile = profs && profs.length ? profs[0] : null;
 await loadIdentity();
 DB.queue = isAdmin
 ? await api("facts?location_id=eq." + id + "&status=in.(draft,pending_review)&select=" + FACT_COLS + "&order=created_at.asc")
+: [];
+const sourceIds = [...new Set([...DB.facts, ...DB.queue].map(f => f.source_id).filter(Boolean))];
+DB.sources = sourceIds.length
+? await api("sources?id=in.(" + sourceIds.join(",") + ")&select=id,title,publisher,url&order=retrieved_at.asc")
 : [];
 render();
 }
