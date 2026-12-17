@@ -221,7 +221,7 @@ section.blk{padding:16px}
       <a href="./#danh-sach-xa">96 xã, phường, đặc khu</a>
       <a href="./#ban-do">Bản đồ</a>
     </nav>
-    <p class="philosophy">Mỗi địa phương 5 phần thống nhất, đọc 3–5 phút · <strong>P1</strong> chủ sở hữu duyệt · <strong>P2</strong> đã xác minh · <strong>P3</strong> chưa đủ chứng cứ</p>
+    <p class="philosophy">Mỗi địa phương 5 phần thống nhất, đọc 3–5 phút · <strong>P1</strong> Quản lý trang duyệt · <strong>P2</strong> đã xác minh · <strong>P3</strong> chưa đủ chứng cứ</p>
   </div>
 </header>
 
@@ -234,8 +234,6 @@ section.blk{padding:16px}
   </div>
 
   <div class="statusbar">
-    <span class="chip" id="connChip">Đang kết nối dữ liệu…</span>
-    <span class="chip" id="countChip"></span>
     <button class="smallbtn" id="adminBtn" type="button" hidden>Quản trị</button>
   </div>
 
@@ -557,7 +555,7 @@ return true;
 }
 function lockIconHtml(f){
 if (!f || f.is_p1_locked !== true) return "";
-const label = "Đã khóa P1 — thông tin do chủ sở hữu phê duyệt";
+const label = "Đã khóa P1 — Quản lý trang duyệt";
 const keyIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9"/><path d="m16 7 3 3"/><path d="m13.5 9.5 2.5 2.5"/></svg>';
 return '<span class="locktag" role="img" title="' + label + '" aria-label="' + label + '">' + keyIcon + '</span>';
 }
@@ -590,7 +588,7 @@ function adminEditHtml(f){
 if (!isAdmin) return "";
 const locked = f.is_p1_locked === true;
 const num = (f.value_numeric === null || f.value_numeric === undefined) ? "" : f.value_numeric;
-return (locked ? '<div class="adminnote">P1 do chủ sở hữu duyệt — chỉ tài khoản quản trị sửa được thông tin này.</div>' : "")
+return (locked ? '<div class="adminnote">P1 Quản lý trang duyệt — chỉ tài khoản quản trị sửa được thông tin này.</div>' : "")
 + '<button class="smallbtn editbtn" type="button" data-edit-fact="' + f.id + '">Sửa</button>'
 + '<form class="editform" id="editform-' + f.id + '" data-edit-form="' + f.id + '" hidden>'
 + '<label>Nội dung thông tin<textarea name="value_text" rows="3">' + esc(f.value_text || "") + '</textarea></label>'
@@ -599,7 +597,7 @@ return (locked ? '<div class="adminnote">P1 do chủ sở hữu duyệt — ch�
 + '<div class="row"><label>Kỳ / giai đoạn<input name="period_label" required value="' + esc(f.period_label || "") + '"></label>'
 + '<label>Mức xác minh<select name="level">'
 + (locked
-? '<option value="P1" selected>P1 – Chủ sở hữu duyệt (cố định)</option>'
+? '<option value="P1" selected>P1 – Quản lý trang duyệt (cố định)</option>'
 : '<option value="P2"' + (f.level === "P2" ? " selected" : "") + '>P2 – Đã xác minh</option>'
 + '<option value="P3"' + (f.level === "P3" ? " selected" : "") + '>P3 – Chưa đủ chứng cứ</option>')
 + '</select></label></div>'
@@ -823,12 +821,6 @@ if (img){ img.src = img.dataset.src; img.removeAttribute("data-src"); }
 }
 function render(){
 renderStats();
-const chip = $("#connChip");
-chip.textContent = "Đã kết nối Supabase · " + new Date().toLocaleTimeString("vi-VN");
-chip.classList.add("ok"); chip.classList.remove("err");
-const c = { P1: 0, P2: 0, P3: 0 };
-DB.facts.forEach(f => c[f.level]++);
-$("#countChip").textContent = DB.facts.length + " thông tin · " + c.P1 + " P1 · " + c.P2 + " P2 · " + c.P3 + " P3";
 const adminBtn = $("#adminBtn");
 adminBtn.hidden = !(session || adminMode());
 adminBtn.textContent = session ? (isAdmin ? "Quản trị · Đăng xuất" : "Đăng xuất") : "Quản trị";
@@ -840,7 +832,7 @@ html += XA_SLUG
 : '<div class="secsub">Tỉnh Quảng Ngãi · Địa giới hành chính từ 01/7/2025 (sáp nhập Kon Tum và Quảng Ngãi cũ theo Nghị quyết 202/2025/QH15)</div>';
 html += '<div class="filters" id="filters">'
 + '<button data-f="all">Tất cả</button>'
-+ '<button data-f="p1">Chỉ P1 chủ sở hữu duyệt</button>'
++ '<button data-f="p1">Chỉ P1 Quản lý trang duyệt</button>'
 + '<button data-f="p1p2">P1 + P2 đã xác minh</button>'
 + '<button data-f="p2">Chỉ P2</button>'
 + '<button data-f="p3">Chỉ P3</button></div></section>';
@@ -1205,9 +1197,6 @@ if (emailInput) emailInput.focus();
 }
 });
 loadAll().catch(e => {
-const chip = $("#connChip");
-chip.textContent = "Không kết nối được tới Supabase";
-chip.classList.add("err");
 $("#loadingMsg").textContent = "Không tải được dữ liệu: " + e.message;
 });</script>
 </body>
