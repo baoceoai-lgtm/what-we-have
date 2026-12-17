@@ -99,6 +99,9 @@ section.blk.foldblk{padding:10px 22px}
 .projectdetail{color:var(--muted);font-size:13px;margin-top:3px}
 .projectsource{color:var(--muted)}
 .projectsource a{color:var(--accent)}
+.energytable{min-width:840px}
+.energytable td.energy-note{min-width:300px}
+.energy-label{font-weight:700;color:var(--deep)}
 .feedback{margin-top:8px}
 .feedback summary{cursor:pointer;color:var(--muted);font-size:13.5px;width:max-content}
 .feedback summary:hover{color:var(--accent)}
@@ -682,6 +685,54 @@ html += '<tr><td><div class="projectname">' + esc(p.name) + '</div>'
 }
 return html + '</tbody></table></div></details>';
 }
+function isEnergyFact(f){
+return Boolean(XA_SLUG) && f.section === 3 && typeof f.indicator === "string" && f.indicator.startsWith("nang_luong_");
+}
+function parseEnergyFact(f){
+const parts = String(f.value_text || "").split(" · ").map(x => x.trim()).filter(Boolean);
+const energy = { name: parts.shift() || "Dự án năng lượng", type: "", owner: "Chưa công bố", capacity: "Chưa công bố", label: "", note: "" };
+for (const part of parts){
+const splitAt = part.indexOf(":");
+const label = splitAt > 0 ? part.slice(0, splitAt).trim() : "";
+const value = splitAt > 0 ? part.slice(splitAt + 1).trim() : "";
+if (label === "Loại") energy.type = value;
+else if (label === "Công ty sở hữu") energy.owner = value || "Chưa công bố";
+else if (label === "Công suất") energy.capacity = value || "Chưa công bố";
+else if (label === "Nhãn") energy.label = value;
+else if (label === "Ghi chú") energy.note = value;
+else if (label) energy.note = (energy.note ? energy.note + "; " : "") + label + ": " + value;
+else energy.note = (energy.note ? energy.note + "; " : "") + part;
+}
+return energy;
+}
+const ENERGY_LABEL_ORDER = { "Đang vận hành": 0, "Đang thi công": 1, "Đã chấp thuận, chuẩn bị đầu tư": 2, "Mới chuẩn bị đầu tư": 3 };
+function energyTableHtml(energyFacts){
+if (!energyFacts.length) return "";
+const rows = energyFacts.map(f => ({ f, e: parseEnergyFact(f) })).sort((a, b) => {
+const la = ENERGY_LABEL_ORDER[a.e.label] ?? 4;
+const lb = ENERGY_LABEL_ORDER[b.e.label] ?? 4;
+if (la !== lb) return la - lb;
+return (Number(b.f.value_numeric) || 0) - (Number(a.f.value_numeric) || 0);
+});
+let html = '<details class="fold projectfold" id="thuy-dien-dien-mat-troi"><summary>Thủy điện và điện mặt trời trên địa bàn (' + rows.length + ')<span class="hint">Bấm để mở</span></summary>'
++ '<p class="projectnote">Thủy điện tính theo xã đặt tuabin/nhà máy, điện mặt trời theo xã đặt nhà máy; dự án mới ghi Mới chuẩn bị đầu tư, chi tiết ở cột Ghi chú.</p>'
++ '<div class="projecttablewrap"><table class="projecttable energytable"><thead><tr>'
++ '<th>Tên dự án</th><th>Công ty đang sở hữu</th><th>Công suất</th><th>Ghi chú</th>'
++ '</tr></thead><tbody>';
+for (const { f, e } of rows){
+const source = DB.sources.find(s => s.id === f.source_id);
+const sourceUrl = source && /^https?:\/\//i.test(source.url || "") ? source.url : "";
+html += '<tr><td><span class="badge ' + f.level.toLowerCase() + '">' + esc(f.level) + '</span>'
++ '<span class="projectname">' + esc(e.name) + '</span>'
++ (e.type ? '<div class="projectdetail">' + esc(e.type) + '</div>' : "")
++ (source ? '<div class="projectdetail projectsource">Nguồn: ' + (sourceUrl ? '<a href="' + esc(sourceUrl) + '" target="_blank" rel="noopener">' + esc(source.title) + '</a>' : esc(source.title)) + '</div>' : "")
++ adminEditHtml(f) + feedbackHtml(f) + '</td>'
++ '<td>' + esc(e.owner) + '</td>'
++ '<td>' + esc(e.capacity) + '</td>'
++ '<td class="energy-note">' + (e.label ? '<span class="energy-label">' + esc(e.label) + '.</span> ' : "") + esc(e.note) + '</td></tr>';
+}
+return html + '</tbody></table></div></details>';
+}
 function render(){
 renderStats();
 const chip = $("#connChip");
@@ -712,9 +763,10 @@ html += '<nav class="sections"><div class="wrap" style="padding-left:0;padding-r
 for (const sec of SECTIONS){
 const sectionFacts = DB.facts.filter(f => f.section === sec.n && factVisible(f));
 const projects = sectionFacts.filter(isProjectFact);
-const items = sectionFacts.filter(f => !isProjectFact(f));
+const energyFacts = sectionFacts.filter(isEnergyFact);
+const items = sectionFacts.filter(f => !isProjectFact(f) && !isEnergyFact(f));
 html += '<section class="blk" id="phan-' + sec.n + '"><h2><span class="no">0' + sec.n + '</span> ' + esc(sec.name) + '</h2><ul class="facts">';
-if (!items.length && !projects.length) html += '<li class="fact"><span class="facttext" style="color:var(--muted)">' + (XA_SLUG && filterMode === "all" ? "Đang cập nhật dữ liệu." : "Chưa có thông tin ở mức lọc này.") + '</span></li>';
+if (!items.length && !projects.length && !energyFacts.length) html += '<li class="fact"><span class="facttext" style="color:var(--muted)">' + (XA_SLUG && filterMode === "all" ? "Đang cập nhật dữ liệu." : "Chưa có thông tin ở mức lọc này.") + '</span></li>';
 for (const f of items){
 const locked = f.is_p1_locked === true;
 html += '<li class="fact' + (locked ? " locked" : "") + '">'
@@ -727,7 +779,7 @@ html += '<li class="fact' + (locked ? " locked" : "") + '">'
 + '</li>';
 }
 html += '</ul>';
-if (sec.n === 3) html += projectTableHtml(projects);
+if (sec.n === 3) html += projectTableHtml(projects) + energyTableHtml(energyFacts);
 if (sec.n === 3 && !XA_SLUG){
 const tpl = document.getElementById("bangDuAnLonTpl");
 if (tpl) html += tpl.innerHTML;
