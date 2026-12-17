@@ -102,6 +102,11 @@ section.blk.foldblk{padding:10px 22px}
 .energytable{min-width:840px}
 .energytable td.energy-note{min-width:300px}
 .energy-label{font-weight:700;color:var(--deep)}
+.croptable{min-width:560px}
+.croptable th.num,.croptable td.num{text-align:right;white-space:nowrap}
+.croptable tr.cropgroup td{background:var(--accent-soft);font-weight:700;color:var(--deep)}
+.croptable tr.cropseason td:first-child{padding-left:30px}
+.croptable .cropnote{color:var(--muted);font-size:12.5px;margin-top:3px;max-width:340px}
 .feedback{margin-top:8px}
 .feedback summary{cursor:pointer;color:var(--muted);font-size:13.5px;width:max-content}
 .feedback summary:hover{color:var(--accent)}
@@ -736,6 +741,56 @@ html += '<tr><td><span class="badge ' + f.level.toLowerCase() + '">' + esc(f.lev
 }
 return html + '</tbody></table></div></details>';
 }
+function isCropFact(f){
+return f.section === 3 && typeof f.indicator === "string" && f.indicator.startsWith("cay_trong_");
+}
+function parseCropFact(f){
+const parts = String(f.value_text || "").split(" · ").map(x => x.trim()).filter(Boolean);
+const crop = { name: parts.shift() || "Cây trồng", group: "", area: "Chưa công bố", bearingArea: "", yield: "Chưa công bố", production: "Chưa công bố", note: "" };
+for (const part of parts){
+const splitAt = part.indexOf(":");
+const label = splitAt > 0 ? part.slice(0, splitAt).trim() : "";
+const value = splitAt > 0 ? part.slice(splitAt + 1).trim() : "";
+if (label === "Nhóm") crop.group = value;
+else if (label === "Diện tích") crop.area = value || "Chưa công bố";
+else if (label === "Diện tích cho sản phẩm") crop.bearingArea = value;
+else if (label === "Năng suất") crop.yield = value || "Chưa công bố";
+else if (label === "Sản lượng") crop.production = value || "Chưa công bố";
+else if (label === "Ghi chú") crop.note = value;
+}
+return crop;
+}
+const CROP_ORDER = ["cay_trong_lua_ca_nam","cay_trong_lua_dong_xuan","cay_trong_lua_he_thu","cay_trong_lua_mua","cay_trong_ngo","cay_trong_khoai_lang","cay_trong_san","cay_trong_rau_cac_loai","cay_trong_dau_cac_loai","cay_trong_mia","cay_trong_lac","cay_trong_vung","cay_trong_dau_tuong","cay_trong_thuoc_la","cay_trong_cao_su","cay_trong_ho_tieu","cay_trong_dieu","cay_trong_dua","cay_trong_ca_phe","cay_trong_buoi","cay_trong_xoai","cay_trong_chuoi","cay_trong_mit","cay_trong_sau_rieng","cay_trong_cam","cay_trong_nhan_vai","cay_trong_dua_thom","cay_trong_chom_chom","cay_trong_mac_ca"];
+const CROP_SEASONS = ["cay_trong_lua_dong_xuan","cay_trong_lua_he_thu","cay_trong_lua_mua"];
+function cropTableHtml(cropFacts){
+if (!cropFacts.length) return "";
+const rows = cropFacts.map(f => ({ f, c: parseCropFact(f) })).sort((a, b) =>
+(CROP_ORDER.indexOf(a.f.indicator) - CROP_ORDER.indexOf(b.f.indicator)));
+let html = '<details class="fold projectfold" id="cay-trong-dia-ban"><summary>Cây trồng trên địa bàn (' + rows.length + ')<span class="hint">Bấm để mở</span></summary>'
++ '<p class="projectnote">Diện tích, năng suất, sản lượng năm 2025 (sơ bộ) theo Niên giám thống kê tỉnh Quảng Ngãi; chỉ hiện cây có số liệu của địa bàn này. Cây lâu năm: diện tích là diện tích hiện có, diện tích cho sản phẩm ghi dưới tên cây, năng suất là số tính toán (sản lượng / diện tích cho sản phẩm).</p>'
++ '<div class="projecttablewrap"><table class="projecttable croptable"><thead><tr>'
++ '<th>Cây trồng</th><th class="num">Diện tích (ha)</th><th class="num">Năng suất (tạ/ha)</th><th class="num">Sản lượng (tấn)</th>'
++ '</tr></thead><tbody>';
+let lastGroup = "";
+for (const { f, c } of rows){
+if (c.group && c.group !== lastGroup){
+lastGroup = c.group;
+html += '<tr class="cropgroup"><td colspan="4">' + esc(c.group === "Cây hàng năm" ? "I. Cây hàng năm" : "II. Cây lâu năm") + '</td></tr>';
+}
+const source = DB.sources.find(s => s.id === f.source_id);
+const stripUnit = v => String(v).replace(/\s*(ha|tạ\/ha|tấn)$/, "");
+html += '<tr' + (CROP_SEASONS.includes(f.indicator) ? ' class="cropseason"' : "") + '><td><span class="badge ' + f.level.toLowerCase() + '">' + esc(f.level) + '</span>'
++ '<span class="projectname">' + esc(c.name) + '</span>'
++ (c.bearingArea ? '<div class="projectdetail">Diện tích cho sản phẩm: ' + esc(c.bearingArea) + '</div>' : "")
++ (c.note && c.note !== "Số sơ bộ 2025" ? '<div class="cropnote">' + esc(c.note) + '</div>' : "")
++ (source ? '<div class="projectdetail projectsource">Nguồn: ' + esc(source.title) + '</div>' : "")
++ adminEditHtml(f) + feedbackHtml(f) + '</td>'
++ '<td class="num">' + esc(stripUnit(c.area)) + '</td>'
++ '<td class="num">' + esc(stripUnit(c.yield)) + '</td>'
++ '<td class="num">' + esc(stripUnit(c.production)) + '</td></tr>';
+}
+return html + '</tbody></table></div></details>';
+}
 function render(){
 renderStats();
 const chip = $("#connChip");
@@ -767,9 +822,10 @@ for (const sec of SECTIONS){
 const sectionFacts = DB.facts.filter(f => f.section === sec.n && factVisible(f));
 const projects = sectionFacts.filter(isProjectFact);
 const energyFacts = sectionFacts.filter(isEnergyFact);
-const items = sectionFacts.filter(f => !isProjectFact(f) && !isEnergyFact(f));
+const cropFacts = sectionFacts.filter(isCropFact);
+const items = sectionFacts.filter(f => !isProjectFact(f) && !isEnergyFact(f) && !isCropFact(f));
 html += '<section class="blk" id="phan-' + sec.n + '"><h2><span class="no">0' + sec.n + '</span> ' + esc(sec.name) + '</h2><ul class="facts">';
-if (!items.length && !projects.length && !energyFacts.length) html += '<li class="fact"><span class="facttext" style="color:var(--muted)">' + (XA_SLUG && filterMode === "all" ? "Đang cập nhật dữ liệu." : "Chưa có thông tin ở mức lọc này.") + '</span></li>';
+if (!items.length && !projects.length && !energyFacts.length && !cropFacts.length) html += '<li class="fact"><span class="facttext" style="color:var(--muted)">' + (XA_SLUG && filterMode === "all" ? "Đang cập nhật dữ liệu." : "Chưa có thông tin ở mức lọc này.") + '</span></li>';
 for (const f of items){
 const locked = f.is_p1_locked === true;
 html += '<li class="fact' + (locked ? " locked" : "") + '">'
@@ -782,7 +838,7 @@ html += '<li class="fact' + (locked ? " locked" : "") + '">'
 + '</li>';
 }
 html += '</ul>';
-if (sec.n === 3) html += projectTableHtml(projects) + energyTableHtml(energyFacts);
+if (sec.n === 3) html += projectTableHtml(projects) + energyTableHtml(energyFacts) + cropTableHtml(cropFacts);
 if (sec.n === 3 && !XA_SLUG){
 const tpl = document.getElementById("bangDuAnLonTpl");
 if (tpl) html += tpl.innerHTML;
