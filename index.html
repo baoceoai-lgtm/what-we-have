@@ -86,6 +86,19 @@ li.fact.locked{background:linear-gradient(90deg,var(--p1-bg),rgba(253,240,208,0)
 section.blk.foldblk{padding:10px 22px}
 .fold.sub{border-top:1px solid var(--line);margin-top:6px}
 .fold.sub>summary{font-size:17px;padding:12px 0}
+.projectfold{background:#fbfcfd;border:1px solid var(--line);border-radius:16px;padding:12px 18px;margin:18px 0 0}
+.projectfold>summary{font-size:17px}
+.projectnote{color:var(--muted);font-size:13.5px;margin:6px 0 12px}
+.projecttablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.projecttable{border-collapse:collapse;width:100%;min-width:760px;font-size:14.5px;line-height:1.45}
+.projecttable th{background:var(--deep);color:#fff;text-align:left;padding:10px 12px}
+.projecttable td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}
+.projecttable tbody tr:nth-child(even){background:#f4f7f9}
+.projecttable tbody tr:hover{background:var(--accent-soft)}
+.projectname{font-weight:700}
+.projectdetail{color:var(--muted);font-size:13px;margin-top:3px}
+.projectsource{color:var(--muted)}
+.projectsource a{color:var(--accent)}
 .feedback{margin-top:8px}
 .feedback summary{cursor:pointer;color:var(--muted);font-size:13.5px;width:max-content}
 .feedback summary:hover{color:var(--accent)}
@@ -625,6 +638,50 @@ html += '<div class="queueitem"><div>' + esc(x.content) + '</div>'
 }
 return html + '</section>';
 }
+function isProjectFact(f){
+return Boolean(XA_SLUG) && f.section === 3 && typeof f.indicator === "string" && f.indicator.startsWith("du_an_");
+}
+function parseProjectFact(f){
+const parts = String(f.value_text || "").split(" · ").map(x => x.trim()).filter(Boolean);
+const project = { name: parts.shift() || "Dự án trên địa bàn", field: "", investment: "Chưa công bố", status: "", details: [] };
+for (const part of parts){
+const splitAt = part.indexOf(":");
+const label = splitAt > 0 ? part.slice(0, splitAt).trim() : "";
+const value = splitAt > 0 ? part.slice(splitAt + 1).trim() : "";
+if (label === "Lĩnh vực") project.field = value;
+else if (label === "Tổng mức đầu tư") project.investment = value || "Chưa công bố";
+else if (label === "Trạng thái") project.status = value;
+else if (label === "Mốc") project.details.push("Mốc: " + value);
+else if (label) project.details.push(label + ": " + value);
+else project.details.push(part);
+}
+return project;
+}
+function projectTableHtml(projects){
+if (!projects.length) return "";
+let html = '<details class="fold projectfold" id="du-an-dia-ban"><summary>Dự án trên địa bàn (' + projects.length + ')<span class="hint">Bấm để mở</span></summary>'
++ '<p class="projectnote">Dự án đang triển khai hoặc sắp triển khai trên địa bàn; số chưa có ghi Chưa công bố.</p>'
++ '<div class="projecttablewrap"><table class="projecttable"><thead><tr>'
++ '<th>Tên dự án</th><th>Tổng mức đầu tư</th><th>Trạng thái</th><th>Kiểm chứng</th><th>Nguồn</th>'
++ '</tr></thead><tbody>';
+for (const f of projects){
+const p = parseProjectFact(f);
+const source = DB.sources.find(s => s.id === f.source_id);
+const sourceUrl = source && /^https?:\/\//i.test(source.url || "") ? source.url : "";
+const detail = [p.field ? "Lĩnh vực: " + p.field : "", ...p.details].filter(Boolean).join(" · ");
+html += '<tr><td><div class="projectname">' + esc(p.name) + '</div>'
++ (detail ? '<div class="projectdetail">' + esc(detail) + '</div>' : "")
++ adminEditHtml(f) + feedbackHtml(f) + '</td>'
++ '<td>' + esc(p.investment) + '</td>'
++ '<td>' + esc(p.status || "Chưa công bố") + '</td>'
++ '<td><span class="badge ' + f.level.toLowerCase() + '">' + esc(f.level) + '</span></td>'
++ '<td class="projectsource">' + (source
+? (sourceUrl ? '<a href="' + esc(sourceUrl) + '" target="_blank" rel="noopener">' + esc(source.title) + '</a>' : esc(source.title))
+: "Chưa công bố")
++ (f.period_label ? '<div class="projectdetail">' + esc(f.period_label) + '</div>' : "") + '</td></tr>';
+}
+return html + '</tbody></table></div></details>';
+}
 function render(){
 renderStats();
 const chip = $("#connChip");
@@ -653,9 +710,11 @@ html += '<nav class="sections"><div class="wrap" style="padding-left:0;padding-r
 + '<a href="#dieu-can-nho">5 điều cần nhớ</a><a href="#nguon">Nguồn dữ liệu</a>'
 + (XA_SLUG ? '' : '<a href="#danh-sach-xa">96 xã, phường</a><a href="#ban-do">Bản đồ</a>') + '</div></nav>';
 for (const sec of SECTIONS){
-const items = DB.facts.filter(f => f.section === sec.n && factVisible(f));
+const sectionFacts = DB.facts.filter(f => f.section === sec.n && factVisible(f));
+const projects = sectionFacts.filter(isProjectFact);
+const items = sectionFacts.filter(f => !isProjectFact(f));
 html += '<section class="blk" id="phan-' + sec.n + '"><h2><span class="no">0' + sec.n + '</span> ' + esc(sec.name) + '</h2><ul class="facts">';
-if (!items.length) html += '<li class="fact"><span class="facttext" style="color:var(--muted)">' + (XA_SLUG && filterMode === "all" ? "Đang cập nhật dữ liệu." : "Chưa có thông tin ở mức lọc này.") + '</span></li>';
+if (!items.length && !projects.length) html += '<li class="fact"><span class="facttext" style="color:var(--muted)">' + (XA_SLUG && filterMode === "all" ? "Đang cập nhật dữ liệu." : "Chưa có thông tin ở mức lọc này.") + '</span></li>';
 for (const f of items){
 const locked = f.is_p1_locked === true;
 html += '<li class="fact' + (locked ? " locked" : "") + '">'
@@ -668,6 +727,7 @@ html += '<li class="fact' + (locked ? " locked" : "") + '">'
 + '</li>';
 }
 html += '</ul>';
+if (sec.n === 3) html += projectTableHtml(projects);
 if (sec.n === 3 && !XA_SLUG){
 const tpl = document.getElementById("bangDuAnLonTpl");
 if (tpl) html += tpl.innerHTML;
