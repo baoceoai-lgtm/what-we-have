@@ -158,6 +158,7 @@
     if (!statsBar) return false;
     statsBar.insertAdjacentElement("afterend", section);
     statsBar.hidden = true;
+    statsBar.style.display = "none";
     return true;
   }
 
