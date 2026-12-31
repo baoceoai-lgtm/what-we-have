@@ -1,6 +1,5 @@
 (() => {
   const slug = new URLSearchParams(location.search).get("xa");
-  if (slug && slug !== "mo-duc") return;
 
   const style = document.createElement("style");
   style.textContent = `
@@ -48,7 +47,7 @@
       <div class="ig-bar" role="img" aria-label="${esc(title)}">${valid.map(segment =>
         `<div class="ig-seg" style="width:${segment[1]}%;background:${segment[2]}"></div>`).join("")}</div>
       <div class="ig-legend">${valid.map(segment =>
-        `<span><i class="ig-dot" style="background:${segment[2]}"></i>${esc(segment[0])} <b>${fmt(segment[1], "%")}</b></span>`).join("")}</div>`;
+        `<span><i class="ig-dot" style="background:${segment[2]}"></i>${esc(segment[0])} <b>${fmt(segment[1]) + "%"}</b></span>`).join("")}</div>`;
   }
 
   function provinceData() {
@@ -80,7 +79,7 @@
         ["Thuế sản phẩm trừ trợ cấp", percentAfter("thuế sản phẩm trừ trợ cấp sản phẩm"), "#64748b"]
       ],
       points: [
-        ["Tăng trưởng", `GRDP năm 2025 ước tăng ${fmt(growth?.value_numeric, "%")}.`],
+        ["Tăng trưởng", `GRDP năm 2025 ước tăng ${fmt(growth?.value_numeric) + "%"}.`],
         ["Công nghiệp", "Dung Quất là cực công nghiệp trọng điểm của tỉnh."],
         ["Không gian", "Biển đảo, đồng bằng, miền núi và cao nguyên trong cùng một tỉnh."]
       ],
@@ -106,9 +105,46 @@
     const homestead = hectaresAfter("đất ở");
     const other = total - forestry - agriculture - special - homestead;
     const share = value => Number.isFinite(total) && total > 0 ? value / total * 100 : NaN;
+    const ordinary = item => item && typeof item.indicator === "string" &&
+      !item.indicator.startsWith("du_an_") &&
+      !item.indicator.startsWith("nang_luong_") &&
+      !item.indicator.startsWith("cay_trong_");
+    const shorten = (value, limit = 190) => {
+      const clean = String(value || "").replace(/\s+/g, " ").trim();
+      if (clean.length <= limit) return clean;
+      const cut = clean.slice(0, limit);
+      const stop = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("; "), cut.lastIndexOf(", "));
+      return (stop > 90 ? cut.slice(0, stop) : cut.trim()) + "…";
+    };
+    const pick = section => {
+      const candidates = DB.facts.filter(item => item.section === section && ordinary(item) && item.value_text);
+      return candidates.find(item => item.value_text.length <= 230) || candidates[0] || null;
+    };
+    const geography = DB.facts.find(item => item.section === 1 && ordinary(item) &&
+      /giáp|nằm|phía|địa hình|sông|biển|núi|cao nguyên/i.test(item.value_text || ""));
+    const name = DB.location && DB.location.name ? DB.location.name : "Địa phương";
+    const points = [
+      ["Kinh tế", pick(3)],
+      ["Văn hóa – xã hội", pick(4)],
+      ["Đặc điểm nổi bật", pick(5)]
+    ].filter(item => item[1]).map(item => [item[0], shorten(item[1].value_text)]);
+    const remember = DB.profile && Array.isArray(DB.profile.five_things_to_remember)
+      ? DB.profile.five_things_to_remember : [];
+    while (points.length < 3 && remember.length > points.length) {
+      points.push(["Điều cần nhớ", shorten(remember[points.length])]);
+    }
+    let sub = geography ? shorten(geography.value_text, 220) :
+      name + " thuộc tỉnh Quảng Ngãi, địa giới hành chính từ 01/7/2025.";
+    if (slug === "mo-duc") {
+      sub = "Đồng bằng ven biển phía Đông tỉnh, phía Tây có núi, sông Thoa chảy qua địa bàn.";
+      points.splice(0, points.length,
+        ["Kinh tế", "Tổng giá trị sản phẩm năm 2025 ước đạt hơn 1.491 tỷ đồng."],
+        ["Văn hóa", "Quê hương Thủ tướng Phạm Văn Đồng, có khu lưu niệm của ông."],
+        ["Điểm nhấn", "Sông Thoa, cây đa di sản, lễ hội ngày mùa và lễ hội úp nơm."]);
+    }
     return {
-      title: "Xã Mộ Đức có gì?",
-      sub: "Đồng bằng ven biển phía Đông tỉnh, phía Tây có núi, sông Thoa chảy qua địa bàn.",
+      title: name + " có gì?",
+      sub,
       kpis: [
         [fmt(area?.value_numeric, "km²"), "Diện tích tự nhiên"],
         [fmt(population?.value_numeric), "Dân số trung bình 2025"],
@@ -123,11 +159,7 @@
         ["Đất ở", share(homestead), "#c2413b"],
         ["Loại đất khác", share(other), "#64748b"]
       ],
-      points: [
-        ["Kinh tế", "Tổng giá trị sản phẩm năm 2025 ước đạt hơn 1.491 tỷ đồng."],
-        ["Văn hóa", "Quê hương Thủ tướng Phạm Văn Đồng, có khu lưu niệm của ông."],
-        ["Điểm nhấn", "Sông Thoa, cây đa di sản, lễ hội ngày mùa và lễ hội úp nơm."]
-      ],
+      points,
       source: "Số liệu năm 2025 · Nguồn: Niên giám thống kê tỉnh Quảng Ngãi và hồ sơ địa phương."
     };
   }
